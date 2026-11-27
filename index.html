@@ -955,6 +955,33 @@ header.top .medal{width:34px;height:34px}
 @media (prefers-color-scheme:dark){:root[data-xmas][data-xmas][data-xmas][data-xmas]:not([data-theme="light"]) .mythbadge{background:linear-gradient(135deg,#4A4226,#1F3A2C);color:#F5EBD3}}
 :root[data-xmas][data-xmas][data-xmas][data-xmas][data-theme="dark"] .mythbadge{background:linear-gradient(135deg,#4A4226,#1F3A2C);color:#F5EBD3}
 /*XMAS2-END*/
+/*AA-START*/
+.aahub .les.next{border-color:var(--accent)}
+.aaplayer h1{margin:.2rem 0}
+.aanow{display:flex;align-items:center;gap:12px;min-height:54px;margin:12px 0 6px;padding:10px 14px;border-radius:18px;background:var(--soft);font-weight:700}
+.aaico{font-size:1.4rem;line-height:1}
+.aaspin{width:22px;height:22px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:aaspin .9s linear infinite;flex:none}
+@keyframes aaspin{to{transform:rotate(360deg)}}
+.aawait{--p:0%;position:relative;flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) var(--p),var(--line) 0)}
+.aawait::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--surface)}
+.aawait b{position:relative;font-size:1.25rem;font-variant-numeric:tabular-nums}
+.aabar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}.aabar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .4s linear}
+.aatime{display:flex;justify-content:space-between;margin:4px 2px 0;font-variant-numeric:tabular-nums}
+.aactl{display:flex;align-items:center;justify-content:center;gap:22px;margin:14px 0 6px}
+.aab{width:54px;height:54px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:var(--shadow)}
+.aab svg{width:24px;height:24px}.aab.big{width:76px;height:76px;background:var(--accent);color:var(--on-accent);border-color:transparent}.aab.big svg{width:34px;height:34px;fill:currentColor}
+.aab:active{transform:scale(.95)}
+.aaready{display:block;margin:6px auto}
+.aastart{display:grid;gap:10px;margin:14px 0}
+.aaset{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.aaset label{display:flex;align-items:center;gap:6px;font-weight:700;font-size:.9rem}.aaset select{font:inherit;padding:8px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);min-height:44px}
+.aatx{display:grid;gap:6px;max-height:42vh;overflow:auto;padding-right:4px;position:relative}
+.aaln{padding:8px 12px;border-radius:12px;color:var(--muted);font-size:.95rem}.aaln.n{background:transparent}
+.aaln.r,.aaln.m{color:var(--ink);font-weight:700;font-size:1.05rem;background:var(--soft)}.aaln.m{border-left:4px solid var(--accent)}.aaln.m small{display:block;font-weight:700;font-size:.7rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.aaln.p{font-size:.78rem;opacity:.7}.aaln.p span::before{content:"· "}
+.aaln.on{outline:2px solid var(--accent);outline-offset:1px}
+@media (prefers-reduced-motion:reduce){.aaspin{animation:none}.aabar i{transition:none}}
+/*AA-END*/
 /*END-BUNOVA-SKIN*/
 </style>
 </head><body>
@@ -1700,6 +1727,290 @@ PHRASES.push(
 ["Что вы посоветуете?","shto vy pa-sa-VYEH-too-ee-tyeh","What would you recommend?","Что вы посоветуете на второе?","What would you recommend for the main course?"]
 ]]
 );
+/* ---------- GUIDED AUDIO ACADEMY: lesson data and the builder that turns it into a script of timed segments ----------
+   Pure data and pure functions (no page, no storage), so the audio allow-list script can read it too.
+   A lesson is a list of blocks. The builder adds the delayed-recall questions by itself:
+     teach  -> the item comes back 3 and 9 blocks later in the same lesson (expanding retrieval)
+     recycle-> items from earlier lessons are woven in every few blocks
+   Segment kinds in the finished script:
+     n = English narrator   r = Russian heard   m = Russian model answer after a silence   p = silence for the learner to answer */
+const AA_LANG='ru';
+/* block helpers */
+const aT=(id,en,ru,v,alt,note)=>['teach',id,en,ru,v||'',alt||'',note||''];      /* teach an item; alt = the feminine form when the sentence changes with gender (ru is then the masculine form) */
+const aQ=(en,ru,v,alt)=>['q',en,ru,v||'',alt||''];                                 /* a substitution or variation prompt */
+const aR=(v,q,ans,alt)=>['rp',v,q,ans,alt||''];                                    /* role-play: a Russian speaker asks, you answer */
+const aS=t=>['say',t];                                                             /* narrator */
+const aD=(lines,gist)=>['dlg',lines,gist||''];                                     /* a conversation: [voice, russian, english] */
+
+const AA_RAW=[
+{id:'aa1',n:1,title:'Hello, my name is…',blurb:'Greet people, give your name, say where you are from and keep a first conversation going.',support:2,recycle:[],blocks:[
+ aS('Welcome to Bunova Audio Academy. This is lesson one: meeting people. You will speak out loud in every lesson. When you hear a silence, that is your turn. Say your answer, then listen to the model. Mistakes are fine. Let us begin.'),
+ aS('First, listen to two people meeting for the first time. Do not try to understand every word.'),
+ aD([['f','Здравствуйте! Меня зовут Анна.','Hello! My name is Anna.'],['m','Здравствуйте, Анна. Меня зовут Дмитрий.','Hello, Anna. My name is Dmitri.'],['f','Очень приятно.','Nice to meet you.'],['m','Очень приятно.','Nice to meet you.']]),
+ aT('hello','Hello, formal','Здравствуйте.','f',0,'Use this with people you do not know, and to be polite.'),
+ aT('hi','Hi, informal','Привет.','m',0,'This one is for friends and people of your age.'),
+ aT('name','My name is Tom','Меня зовут Том.','f',0,'Use your own name instead of Tom. Literally, this means: they call me Tom.'),
+ aT('whatname','What is your name? Formal','Как вас зовут?','m'),
+ aT('nice','Nice to meet you','Очень приятно.','f'),
+ aQ('Hello. My name is Tom. Nice to meet you.','Здравствуйте. Меня зовут Том. Очень приятно.','m'),
+ aS('Now let us ask how someone is.'),
+ aT('howare','How are things?','Как дела?','f',0,'This is friendly and common. It works with almost everyone.'),
+ aT('fine','Fine, thank you','Хорошо, спасибо.','m'),
+ aT('andyou','And you? Formal','А у вас?','f'),
+ aT('andyou2','And you? Informal','А у тебя?','m'),
+ aD([['g','Привет! Я Маша. А как тебя зовут?','Hi! I am Masha. And what is your name?'],['m','Привет, Маша. Я Дима. Как дела?','Hi, Masha. I am Dima. How are you?'],['g','Хорошо, спасибо. А у тебя?','Fine, thank you. And you?'],['m','Тоже хорошо.','Also fine.']]),
+ aT('where','Where are you from? Formal','Откуда вы?','m'),
+ aT('fromeng','I am from England','Я из Англии.','f',0,'Replace the country with your own. Listen to some more.'),
+ aQ('I am from America','Я из Америки.','m'),
+ aQ('I am from Canada','Я из Канады.','f'),
+ aQ('I am from Ireland','Я из Ирландии.','m'),
+ aQ('I am from Australia','Я из Австралии.','f'),
+ aQ('I am from London','Я из Лондона.','m'),
+ aQ('I am from New York','Я из Нью-Йорка.','f'),
+ aT('speak','I speak a little Russian','Я немного говорю по-русски.','f'),
+ aT('speakq','Do you speak Russian?','Вы говорите по-русски?','m'),
+ aQ('Yes, a little','Да, немного.','f'),
+ aT('und','I understand','Я понимаю.','m'),
+ aT('dont','I do not understand','Я не понимаю.','f'),
+ aT('please','Please, or you are welcome','Пожалуйста.','m'),
+ aT('thanks','Thank you','Спасибо.','f'),
+ aT('bye','Goodbye','До свидания.','m'),
+ aT('bye2','Bye, informal','Пока.','f'),
+ aS('Now you are in the conversation. A Russian speaker asks, and you answer.'),
+ aR('m','Как вас зовут?','Меня зовут Том.'),
+ aR('f','Откуда вы?','Я из Англии.'),
+ aR('m','Как дела?','Хорошо, спасибо. А у вас?'),
+ aR('f','Вы говорите по-русски?','Да, немного.'),
+ aR('m','Вы понимаете?','Да, я понимаю.'),
+]},
+{id:'aa2',n:2,title:'Asking for what you need',blurb:'Ask where things are, what they cost and what you need, and ask people to repeat or slow down.',support:2,recycle:['name','hello','howare','fine','speak','und','dont','thanks'],blocks:[
+ aS('Welcome back. This is lesson two. You can already introduce yourself. Now you will ask for what you need, and you will ask people to help when you do not understand.'),
+ aT('sorry','Excuse me','Извините.','f',0,'Use it to get attention, and to say sorry.'),
+ aT('wc','Where is the toilet?','Где туалет?','m',0,'Where is, is just one word in Russian. You do not need a word for is.'),
+ aQ('Where is the station?','Где вокзал?','f'),
+ aQ('Where is the bank?','Где банк?','m'),
+ aQ('Where is the metro?','Где метро?','f'),
+ aQ('Where is the pharmacy?','Где аптека?','m'),
+ aT('here','Here','Здесь.','m'),
+ aT('there','There','Там.','f'),
+ aT('right','To the right','Направо.','m'),
+ aT('left','To the left','Налево.','f'),
+ aT('straight','Straight ahead','Прямо.','m'),
+ aQ('The metro is there, on the right.','Метро там, направо.','f'),
+ aQ('The bank is straight ahead.','Банк прямо.','m'),
+ aD([['m','Извините, где метро?','Excuse me, where is the metro?'],['f','Метро там, налево.','The metro is there, on the left.'],['m','Спасибо большое.','Thank you very much.'],['f','Пожалуйста.','You are welcome.']]),
+ aT('what','What is this?','Что это?','f'),
+ aT('howmuch','How much is it?','Сколько это стоит?','m'),
+ aT('have','Do you have water?','У вас есть вода?','f',0,'Literally, this means: at you there is water.'),
+ aT('ofcourse','Yes, of course','Да, конечно.','m'),
+ aT('unfort','Unfortunately, no','К сожалению, нет.','f'),
+ aD([['f','Здравствуйте. У вас есть вода?','Hello. Do you have water?'],['m','Да, конечно.','Yes, of course.'],['f','Сколько это стоит?','How much is it?'],['m','Пятьдесят рублей.','Fifty roubles.'],['f','Спасибо.','Thank you.'],['m','Пожалуйста.','You are welcome.']]),
+ aT('want','I want water','Я хочу воду.','m'),
+ aQ('I want tea','Я хочу чай.','f'),
+ aQ('I want coffee','Я хочу кофе.','m'),
+ aQ('I want a ticket','Я хочу билет.','f'),
+ aQ('I want to sleep','Я хочу спать.','m'),
+ aT('needhelp','I need help','Мне нужна помощь.','f',0,'Notice that the word for need changes with the thing you need.'),
+ aQ('I need a doctor','Мне нужен врач.','m'),
+ aT('repeat','Please repeat','Повторите, пожалуйста.','m'),
+ aT('slower','Please speak more slowly','Говорите медленнее, пожалуйста.','f'),
+ aT('dontknow','I do not know','Я не знаю.','m'),
+ aT('means','What does it mean?','Что это значит?','f'),
+ aT('sayhow','How do you say thank you in Russian?','Как сказать «спасибо» по-русски?','m'),
+ aT('canhelp','Can you help me?','Вы можете мне помочь?','f'),
+ aS('Your turn to answer.'),
+ aR('m','Извините, где банк?','Банк прямо.'),
+ aR('f','Что вам нужно?','Мне нужна помощь.'),
+ aR('m','Что вы хотите?','Я хочу чай.'),
+ aR('f','У вас есть вода?','Да, конечно.'),
+ aR('m','Вы понимаете?','Нет, повторите, пожалуйста.'),
+]},
+{id:'aa3',n:3,title:'Food and hospitality',blurb:'Be a good guest and order in a café: accept, refuse politely, ask for more and ask for the bill.',support:1,recycle:['want','howmuch','repeat','canhelp','have','thanks','sorry','hello'],blocks:[
+ aS('Lesson three: food and hospitality. Russian hosts love to feed their guests, so this lesson is very useful. There will be a little less English from now on.'),
+ aT('comein','Come in, please','Проходите, пожалуйста.','f'),
+ aT('sitdown','Sit down, please','Садитесь, пожалуйста.','m'),
+ aT('wouldyou','Would you like some tea?','Хотите чаю?','f',0,'After a word for wanting, tea often takes a special ending, as in some tea.'),
+ aT('yeswith','Yes, with pleasure','Да, с удовольствием.','m'),
+ aT('nothanks','No, thank you','Нет, спасибо.','f'),
+ aD([['f','Проходите, пожалуйста. Садитесь. Хотите чаю?','Come in, please. Sit down. Would you like some tea?'],['m','Да, с удовольствием.','Yes, with pleasure.'],['f','С сахаром?','With sugar?'],['m','Нет, спасибо.','No, thank you.'],['f','Вот пирог. Угощайтесь.','Here is a pie. Help yourself.'],['m','Спасибо. Очень вкусно!','Thank you. It is very tasty!']],'A host invites a guest in, offers tea and a pie. The guest says yes to the tea, no to sugar, and enjoys the pie.'),
+ aT('helpself','Help yourself','Угощайтесь.','f'),
+ aT('delicious','It is very tasty','Очень вкусно.','m'),
+ aT('moreq','A little more?','Ещё немного?','f'),
+ aT('enough','That is enough, thank you','Достаточно, спасибо.','m'),
+ aT('cheers','Cheers','За ваше здоровье!','f',0,'This literally means: to your health.'),
+ aS('Now the café.'),
+ aT('whatwill','What will you have?','Что вы будете?','m'),
+ aT('iwillhave','I will have soup','Я буду суп.','f'),
+ aQ('I will have a salad','Я буду салат.','m'),
+ aQ('I will have bread','Я буду хлеб.','f'),
+ aQ('I will have tea with lemon','Я буду чай с лимоном.','m'),
+ aQ('I will have coffee with milk','Я буду кофе с молоком.','f'),
+ aQ('Water without gas, please','Воду без газа, пожалуйста.','m'),
+ aT('bill','The bill, please','Счёт, пожалуйста.','f'),
+ aD([['m','Добрый вечер. Что вы будете?','Good evening. What will you have?'],['f','Я буду суп и чай с лимоном.','I will have soup and tea with lemon.'],['m','Хорошо. Что-нибудь ещё?','Good. Anything else?'],['f','Нет, спасибо. Счёт, пожалуйста.','No, thank you. The bill, please.']],'A waiter takes an order. The customer has soup and tea, wants nothing else, and asks for the bill.'),
+ aT('hungry','I am hungry','Я голодный.','m','Я голодная.','Adjectives change with gender. Listen to the man, then the woman.'),
+ aT('thirsty','I am thirsty','Я хочу пить.','f'),
+ aT('full','I am full','Я наелся.','m','Я наелась.'),
+ aT('nomeat','I do not eat meat','Я не ем мясо.','f'),
+ aT('wasdel','Thank you, it was delicious','Спасибо, было очень вкусно.','m'),
+ aS('Your turn to answer.'),
+ aR('f','Хотите чаю?','Да, с удовольствием.'),
+ aR('m','Что вы будете?','Я буду суп.'),
+ aR('f','Ещё немного?','Нет, спасибо. Очень вкусно.'),
+ aR('m','Что-нибудь ещё?','Нет, спасибо. Счёт, пожалуйста.'),
+ aR('f','Вы голодны?','Да, я хочу есть.'),
+]},
+{id:'aa4',n:4,title:'Talking about your day',blurb:'Say what you did today, yesterday and tomorrow, with the right form for a man or a woman, and give times.',support:1,recycle:['hello','howare','whatname','want','iwillhave','delicious','cheers','canhelp'],blocks:[
+ aS('Lesson four: your day. You will talk about the past and the future. In the past tense, Russian verbs change for a man and a woman, so you will hear both forms. Say the one that fits you.'),
+ aT('today','Today','Сегодня.','f'),
+ aT('yesterday','Yesterday','Вчера.','m'),
+ aT('tomorrow','Tomorrow','Завтра.','f'),
+ aT('morning','In the morning','Утром.','m'),
+ aT('evening','In the evening','Вечером.','m'),
+ aT('whatdo','What did you do today?','Что вы делали сегодня?','f'),
+ aT('worked','I worked','Я работал.','m','Я работала.','A woman\'s form has an extra sound at the end.'),
+ aT('athome','I was at home','Я был дома.','m','Я была дома.'),
+ aT('shopped','I went to the shop','Я ходил в магазин.','m','Я ходила в магазин.'),
+ aT('met','I met a friend','Я встретил друга.','m','Я встретила друга.'),
+ aT('film','I watched a film','Я смотрел фильм.','m','Я смотрела фильм.'),
+ aT('book','I read a book','Я читал книгу.','m','Я читала книгу.'),
+ aT('tired','I was very tired','Я очень устал.','m','Я очень устала.'),
+ aD([['f','Привет! Что ты делал сегодня?','Hi! What did you do today?'],['m','Утром я работал, а вечером ходил в магазин.','In the morning I worked, and in the evening I went to the shop.'],['f','А завтра?','And tomorrow?'],['m','Завтра я работаю до шести часов.','Tomorrow I am working until six o\'clock.']],'Two friends talk about their day: the man worked, then went shopping, and tomorrow he works until six.'),
+ aT('goodday','It was a good day','Это был хороший день.','f'),
+ aT('howwas','How was your day?','Как прошёл ваш день?','m'),
+ aT('getup','I get up at seven o\'clock','Я встаю в семь часов.','f'),
+ aT('gowork','I am going to work','Я иду на работу.','f'),
+ aT('gohome','I am going home','Я иду домой.','m'),
+ aT('whattime','At what time?','Во сколько?','m'),
+ aT('atnine','At nine o\'clock','В девять часов.','f'),
+ aQ('At eight o\'clock','В восемь часов.','m'),
+ aQ('At ten o\'clock','В десять часов.','f'),
+ aS('Your turn to answer.'),
+ aR('f','Что вы делали сегодня?','Утром я работал, а вечером был дома.','Утром я работала, а вечером была дома.'),
+ aR('m','Как прошёл ваш день?','Это был хороший день.'),
+ aR('f','Во сколько вы встаёте?','Я встаю в семь часов.'),
+ aR('m','Что вы делаете завтра?','Завтра я работаю.'),
+ aR('f','Вы устали?','Да, я очень устал.','Да, я очень устала.'),
+]},
+{id:'aa5',n:5,title:'Opinions and feelings',blurb:'Say what you like, what you think and how you feel, agree or disagree politely, and give a reason.',support:0,recycle:['whatdo','worked','film','tired','delicious','whattime','dontknow','means','goodday'],blocks:[
+ aS('Lesson five: opinions and feelings. From now on the narrator says very little, so listen carefully to the cues.'),
+ aT('like','I like it','Мне нравится.','f',0,'Literally: it pleases me.'),
+ aT('likefilm','I like this film','Мне нравится этот фильм.','m'),
+ aT('dislike','I do not like it','Мне не нравится.','f'),
+ aT('love','I love music','Я люблю музыку.','m'),
+ aQ('I love tea','Я люблю чай.','f'),
+ aQ('I love my city','Я люблю свой город.','m'),
+ aQ('I love to read','Я люблю читать.','f'),
+ aQ('I love to walk','Я люблю гулять.','m'),
+ aT('interesting','It is interesting','Это интересно.','f'),
+ aT('boring','It is boring','Это скучно.','m'),
+ aT('verygood','It is very good','Это очень хорошо.','f'),
+ aT('think','I think that it is good','Я думаю, что это хорошо.','f'),
+ aT('opinion','In my opinion, it is interesting','По-моему, это интересно.','m'),
+ aT('agree','I agree','Я согласен.','m','Я согласна.'),
+ aT('disagree','I do not agree','Я не согласен.','m','Я не согласна.'),
+ aT('really','Really?','Правда?','f'),
+ aT('why','Why?','Почему?','m'),
+ aT('because','Because it is interesting','Потому что это интересно.','f'),
+ aD([['f','Ты смотрел новый фильм?','Have you seen the new film?'],['m','Да, смотрел. Мне очень понравился.','Yes, I have. I liked it a lot.'],['f','Правда? А почему?','Really? And why?'],['m','Потому что он интересный и смешной.','Because it is interesting and funny.']]),
+ aT('happy','I am happy','Я рад.','m','Я рада.'),
+ aT('sad','I am sad','Мне грустно.','f'),
+ aT('worry','I am worried','Я волнуюсь.','m'),
+ aQ('I do not like coffee','Мне не нравится кофе.','f'),
+ aQ('In my opinion, it is bad','По-моему, это плохо.','m'),
+ aQ('I think that it is boring','Я думаю, что это скучно.','f'),
+ aS('Your turn to answer.'),
+ aR('f','Вам нравится этот город?','Да, мне очень нравится.'),
+ aR('m','Что вы думаете об этом?','Я думаю, что это интересно.'),
+ aR('f','Вы согласны?','Да, я согласен.','Да, я согласна.'),
+ aR('m','Вы любите музыку?','Да, я люблю музыку.'),
+ aR('f','Как вы себя чувствуете?','Спасибо, хорошо. Но я немного устал.','Спасибо, хорошо. Но я немного устала.'),
+]},
+{id:'aa6',n:6,title:'Natural conversations',blurb:'Catch up with a friend, make plans, accept or decline, react naturally and repair a conversation when you get stuck.',support:0,recycle:['howare','whatdo','iwillhave','think','agree','repeat','sayhow','worked'],blocks:[
+ aS('Lesson six: natural conversations. You will make plans, react like a Russian speaker, and repair the conversation when you get stuck.'),
+ aT('new','What is new?','Что нового?','f'),
+ aT('nothing','Nothing special','Ничего особенного.','m'),
+ aT('longtime','Long time no see','Давно не виделись.','f'),
+ aT('weather','The weather is nice today','Сегодня хорошая погода.','f'),
+ aT('free','Are you free tomorrow? Informal','Ты завтра свободен?','m',0,'With friends, Russians use the informal word for you. The formal word for you is also the plural.'),
+ aT('letsgo','Let us go to a cafe','Давай пойдём в кафе.','f'),
+ aT('goodidea','Good idea','Хорошая идея.','m'),
+ aT('lovethat','I would love to','С удовольствием.','f'),
+ aT('cant','Unfortunately I cannot','К сожалению, я не могу.','m'),
+ aT('busy','I am busy','Я занят.','m','Я занята.'),
+ aD([['f','Привет, Дима! Давно не виделись!','Hi, Dima! Long time no see!'],['m','Привет, Маша! Как дела? Что нового?','Hi, Masha! How are you? What is new?'],['f','Всё хорошо. Ты завтра свободен?','All good. Are you free tomorrow?'],['m','Да, свободен. А что?','Yes, I am free. Why?'],['f','Давай пойдём в кафе.','Let us go to a cafe.'],['m','Хорошая идея! С удовольствием.','Good idea! With pleasure.']]),
+ aT('seeyou','See you tomorrow','До завтра.','m'),
+ aT('thanksfor','Thank you for the invitation','Спасибо за приглашение.','m'),
+ aS('Now the phrases that rescue a conversation.'),
+ aT('forgot','I forgot the word','Я забыл слово.','m','Я забыла слово.'),
+ aT('otherway','Can you say it differently?','Скажите, пожалуйста, по-другому.','f'),
+ aT('didnthear','I did not catch that','Я не расслышал.','m','Я не расслышала.'),
+ aS('Now the reactions that make you sound natural.'),
+ aT('wow','Wow!','Ничего себе!','f'),
+ aT('isee','I see','Понятно.','m'),
+ aT('great','That is great!','Здорово!','f'),
+ aD([['m','Добрый день! Как ваши дела?','Good afternoon! How are you?'],['f','Спасибо, хорошо. Сегодня хорошая погода.','Fine, thank you. The weather is nice today.'],['m','Да, очень. Вы свободны в субботу?','Yes, very. Are you free on Saturday?'],['f','К сожалению, в субботу я занята. Может быть, в воскресенье?','Unfortunately I am busy on Saturday. Maybe on Sunday?'],['m','Конечно. До воскресенья!','Of course. See you on Sunday!']]),
+ aQ('I am busy tomorrow','Завтра я занят.','m','Завтра я занята.'),
+ aQ('Let us go to a cafe on Sunday','Давай пойдём в кафе в воскресенье.','f'),
+ aS('Your turn to answer.'),
+ aR('f','Привет! Что нового?','Ничего особенного. А у тебя?'),
+ aR('m','Ты завтра свободен?','Да, свободен.','Да, свободна.'),
+ aR('f','Давай пойдём в кафе.','Хорошая идея! С удовольствием.'),
+ aR('m','Вы свободны в субботу?','К сожалению, в субботу я занят.','К сожалению, в субботу я занята.'),
+ aR('f','Как ваша семья?','Спасибо, хорошо.'),
+ aR('m','Что вы делали вчера?','Вчера я работал, а вечером смотрел фильм.','Вчера я работала, а вечером смотрела фильм.'),
+]},
+];
+
+/* ---------- the builder ---------- */
+const aaWords=s=>String(s).trim().split(/\s+/).filter(Boolean).length;
+const aaEnSay=en=>{const m=en.match(/^(.*?)[?.!]?\s+(Formal|Informal)$/);return m?m[1]+', '+m[2].toLowerCase():en.replace(/[.?!]+$/,'');};
+const aaPause=ru=>Math.max(4,Math.min(10,Math.round(3+aaWords(ru)*.95)));
+const AA_FRAMES=[['How do you say: {e}?','Now say: {e}.','Can you say: {e}?'],['Say: {e}.','Try: {e}.','And: {e}.'],['{e}.','{e}?','And: {e}.']];
+function aaBuild(raw){
+ const BANK={},lessons=[];
+ raw.forEach(L=>{
+  const segs=[],starts=[],pend=[];let bn=0,fr=0,qn=0,tn=0,rpFirst=true;
+  const n=t=>segs.push({k:'n',t}),ru=(v,t)=>segs.push({k:'r',v,t}),mo=(v,t)=>segs.push({k:'m',v,t}),pa=s=>segs.push({k:'p',s});
+  const begin=()=>starts.push(segs.length);
+  const frame=en=>{const f=AA_FRAMES[L.support][fr++%3];return f.replace('{e}',aaEnSay(en));};
+  const model=it=>{mo(it.v,it.ru);if(it.alt)mo('f',it.alt);};
+  const pauseOf=it=>Math.min(10,Math.max(aaPause(it.ru),it.alt?aaPause(it.ru)+1:0));
+  const askItem=it=>{begin();n(frame(it.en));pa(pauseOf(it));model(it);};
+  const regVoice=(id,v)=>v||(['f','m'][(id.length+qn)%2]);
+  const flush=due=>{pend.sort((a,b)=>a.due-b.due);while(pend.length&&pend[0].due<=due){askItem(BANK[pend.shift().id]);}};
+  L.blocks.forEach(b=>{
+   if(L.recycle.length&&[4,9,15,21,27,33,39].includes(bn)){const id=L.recycle[Math.floor([4,9,15,21,27,33,39].indexOf(bn))%L.recycle.length];if(!BANK[id])throw new Error('unknown recycle id '+id);askItem(BANK[id]);}
+   flush(bn);
+   const kind=b[0];
+   if(kind==='say'){begin();n(b[1]);}
+   else if(kind==='teach'){const [,id,en,rus,v,alt,note]=b;const it={id,en,ru:rus,v:regVoice(id,v),alt,lid:L.id};if(BANK[id])throw new Error('duplicate id '+id);BANK[id]=it;
+    begin();n('Here is how you say: '+aaEnSay(en)+'.');
+    if(alt){n('A man says:');ru('m',rus);n('A woman says:');ru('f',alt);}else ru(it.v,rus);
+    if(note)n(note);
+    n(alt?'Now say the form that fits you.':'Now you say it.');pa(pauseOf(it));model(it);
+    pend.push({due:bn+3,id});if(tn++%2===0)pend.push({due:bn+10,id});}
+   else if(kind==='q'){const [,en,rus,v,alt]=b;const id=L.id+'q'+(++qn);const it={id,en,ru:rus,v:regVoice(id,v),alt,lid:L.id};BANK[id]=it;askItem(it);if(qn%3===0)pend.push({due:bn+6,id});}
+   else if(kind==='rp'){const [,v,q,ans,alt]=b;begin();if(rpFirst){rpFirst=false;if(L.support>=1)n('Listen to the question, then answer in Russian.');}
+    ru(v,q);pa(Math.min(10,Math.max(aaPause(ans)+1,5)));if(alt){mo('m',ans);mo('f',alt);}else mo(v==='m'?'f':'m',ans);}
+   else if(kind==='dlg'){const [,lines,gist]=b;begin();
+    n(L.support===2?'Listen to this conversation.':L.support===1?'Listen to this conversation and follow the gist.':'Listen.');
+    lines.forEach(l=>ru(l[0],l[1]));
+    if(L.support===2){n('Here is what they said.');lines.forEach(l=>n(l[2]));}
+    else if(L.support===1&&gist)n(gist);
+    n('Listen again.');lines.forEach(l=>ru(l[0],l[1]));}
+   else throw new Error('unknown block '+kind);
+   bn++;});
+  flush(bn+1);
+  begin();n('That is the end of lesson '+L.n+'. Well done. Come back to it tomorrow, and speak every answer out loud.');
+  lessons.push({id:L.id,n:L.n,title:L.title,blurb:L.blurb,support:L.support,segs,starts});});
+ lessons.forEach(l=>{l.est=aaEstimate(l.segs);});
+ return lessons;}
+/* a careful estimate of the running time at normal speed: narrator about 2.6 words a second, Russian about 14 letters a second, plus the silences */
+function aaDur(s,pm){pm=pm||1;return s.k==='p'?s.s*pm:s.k==='n'?aaWords(s.t)/2.6+.45:s.t.length/14+.7;}
+function aaEstimate(segs,pm){return Math.round(segs.reduce((a,s)=>a+aaDur(s,pm),0));}
+const AA_LESSONS=aaBuild(AA_RAW);
+const AA_BY={};AA_LESSONS.forEach(l=>AA_BY[l.id]=l);
 /* Grammar notes for the original 100 vocabulary entries (new entries carry their own note) */
 const NOTE={
 "и":"conjunction","но":"conjunction","а":"conjunction · softer contrast than но","или":"conjunction","потому что":"conjunction · answers почему","поэтому":"adverb · result, not reason","если":"conjunction · real conditions: Если хочешь, пойдём.","когда":"conjunction and question word","что":"pronoun and conjunction · pronounced shto","как":"question word and conjunction","где":"question word · location","куда":"question word · movement (+ в/на + accusative)","откуда":"question word · origin (+ из/с + genitive)","почему":"question word · why","кто":"question word · who","какой":"question word · agrees: какая, какое, какие","сколько":"question word · + genitive: сколько времени","тоже":"adverb · also (same as the subject)","ещё":"adverb · still, more, yet","уже":"adverb · already","очень":"adverb · very","только":"adverb · only","вместе":"adverb · together","без":"preposition + genitive","в":"preposition · + prepositional (location), + accusative (direction)","на":"preposition · + prepositional (location), + accusative (direction)","для":"preposition + genitive",
@@ -2933,7 +3244,7 @@ function paintEp(){const st=aState.st;document.querySelectorAll('.eplayer').forE
  const m=lp.querySelector('.lp-status');if(m&&m.textContent!==msg)m.textContent=msg;
  const b=lp.querySelector('.bigspk');if(b){b.classList.toggle('loading',s==='loading');b.classList.toggle('playing',s==='playing'||s==='paused');}
  const pb=lp.querySelector('[data-act="aPause"]');if(pb){const can=s==='playing'||s==='paused';pb.disabled=!can;const html=s==='paused'?ICON.resume+'<span>Resume</span>':ICON.pause+'<span>Pause</span>';if(pb.innerHTML!==html)pb.innerHTML=html;}});}
-function stopAudio(){aGroup=null;aGapResume=null;aGapPaused=false;spk++;if(player){try{player.pause();}catch(e){}}if(aState.st!=='idle'||aState.t!==null){aState.st='idle';aState.t=null;paintAudio();}}
+function stopAudio(){try{if(typeof aaStopForeign==='function')aaStopForeign();}catch(e){}aGroup=null;aGapResume=null;aGapPaused=false;spk++;if(player){try{player.pause();}catch(e){}}if(aState.st!=='idle'||aState.t!==null){aState.st='idle';aState.t=null;paintAudio();}}
 function playOne(text,slow,who,tok){return new Promise(resolve=>{
  const sl=slowOf(slow);let done=false;const fin=st=>{if(done)return;done=true;if(tok===spk)aSet(st||'idle');resolve(st);};
  aSet('loading',text,sl);
@@ -3794,7 +4105,7 @@ function lsRow(e,rec){const d=S.eps[e.id],ready=lsReady(e);
  return `<button class="les${rec?' next':''}" data-act="epStart" data-id="${e.id}">${epArt(e.id)?`<span class="epic">${epArt(e.id)}${d?'<i class="epdone">✓</i>':''}</span>`:`<span class="num${d?' done':''}">${d?'✓':e.kind==='story'?ruIc(4):(LESSONS.findIndex(l=>l.id===e.lid)>=0?ruIc(LESSONS.findIndex(l=>l.id===e.lid)+1):ruIc(0))}</span>`}<span class="grow"><b>${esc(e.t)}</b>${rec?' <span class="tag">Suggested</span>':''}<br><span class="small muted">${esc(e.theme)} · ${d?'Best score '+d.s+'%':ready?(e.kind==='story'&&e.parts?'about '+epMinutes(e)+' min · '+e.parts.length+' scenes':e.lines.length+' lines'):'best after lesson '+(lsIdx(e)+1)}</span></span></button>`;}
 function listenHubHTML(){const ab=listenAbility(),nx=listenNext();
  const bars=[1,2,3,4].map(k=>{const all=EPISODES2.filter(e=>e.lvl===k),d=all.filter(lsDone).length;return `<div class="lsbar${k===ab.lv?' on':''}"><b>${k}</b><span>${esc(LISTEN_LV[k][0])}</span><i style="--p:${all.length?Math.round(d/all.length*100):0}%"></i><small>${d}/${all.length}</small></div>`;}).join('');
- let h=`<section class="card">${buniBanner('listen','Understand the main idea first. You do not need every word.')}<h1>Listen</h1><div class="eyebrow">Your listening path · Level ${ab.lv} · ${esc(LISTEN_LV[ab.lv][0])}</div><p>${esc(ab.why)}</p><p class="small muted">${esc(LISTEN_LV[ab.lv][1])}</p>
+ let h=aaHubHTML()+`<section class="card">${buniBanner('listen','Understand the main idea first. You do not need every word.')}<h1>Listen</h1><div class="eyebrow">Your listening path · Level ${ab.lv} · ${esc(LISTEN_LV[ab.lv][0])}</div><p>${esc(ab.why)}</p><p class="small muted">${esc(LISTEN_LV[ab.lv][1])}</p>
  ${nx?`<button class="btn big" data-act="epStart" data-id="${nx.id}">Listen: ${esc(nx.t)}</button>`:'<p class="muted">Everything at your level is finished. Replay a favourite below, or complete more lessons to unlock the next pieces.</p>'}<div class="lsbars">${bars}</div></section>`;
  h+=[1,2,3,4].map(k=>{const es=EPISODES2.filter(e=>e.lvl===k);return `<section class="card"><div class="eyebrow">Level ${k} · ${esc(LISTEN_LV[k][0])}</div><div class="list">${es.map(e=>lsRow(e,nx&&nx.id===e.id)).join('')}</div></section>`;}).join('');
  const heard=EPISODES.filter(e=>S.eps[e.id]).sort((a,b)=>S.eps[b.id].t-S.eps[a.id].t).slice(0,6);
@@ -3803,6 +4114,141 @@ function listenHubHTML(){const ab=listenAbility(),nx=listenNext();
  ${heard.length?`<div class="eyebrow">Shadow a conversation you have heard</div><div class="list">${heard.map(e=>`<div class="les static"><span class="num">🗣️</span><span class="grow"><b>${esc(e.t)}</b><div class="row wrap shopts"><button class="btn quiet" data-act="lsShadow" data-id="${e.id}">Sentence by sentence</button>${epPassages(e).length?`<button class="btn quiet" data-act="lsPass" data-id="${e.id}">Longer passages</button>`:''}${roleVoices(e).map(v=>`<button class="btn quiet" data-act="lsRole" data-id="${e.id}" data-role="${v}">Be ${esc(roleName(e,v))}</button>`).join('')}</div></span></div>`).join('')}</div>`:'<p class="small muted">Finish an episode and it will appear here for shadowing.</p>'}</section>`;
  h+=`<section class="card"><h2>Just listen</h2><p class="muted">Stories to enjoy like an audiobook. No questions. Play the whole story or one scene at a time, and open the transcript only if you want it.</p><div class="list">${EPISODES3.map(e=>`<button class="les" data-act="lsBook" data-id="${e.id}"><span class="num">📖</span><span class="grow"><b>${esc(e.t)}</b><br><span class="small muted">Level ${e.lvl} · about ${epMinutes(e)} min · ${e.parts.length} scenes</span></span></button>`).join('')}</div></section>`;
  return h;}
+/* ---------- GUIDED AUDIO ACADEMY: the player ----------
+   One continuous, hands-free script: narrator (English), Russian speakers, silences for you to answer and model answers.
+   Uses the same voice service, caching and fetch/retry code as the rest of the app. Progress lives in its own storage key
+   (bunova.aa.v1), so the main progress key is never touched. During a silence a silent clip keeps the audio session alive,
+   and the countdown is driven by media events, so it keeps time when the screen is off or the tab is in the background
+   on browsers that allow background audio. */
+const AA_KEY='bunova.aa.v1',AA_RATES=[.85,1,1.15],AA_PAUSES=[['Shorter',.7],['Normal',1],['Longer',1.5],['Much longer',2]];
+let AAS=(()=>{let o=null;try{o=JSON.parse(localStorage.getItem(AA_KEY));}catch(e){}
+ o=o&&typeof o==='object'?o:{};const l={};if(o.l&&typeof o.l==='object')Object.keys(o.l).forEach(k=>{const v=o.l[k];if(AA_BY[k]&&v&&typeof v==='object')l[k]={i:Math.max(0,Math.min(AA_BY[k].segs.length-1,v.i|0)),done:!!v.done,plays:Math.max(0,v.plays|0),t:+v.t||0};});
+ const s=o.set&&typeof o.set==='object'?o.set:{};return {l,set:{rate:AA_RATES.includes(s.rate)?s.rate:1,pm:Math.max(0,Math.min(AA_PAUSES.length-1,(s.pm==null?1:s.pm)|0)),tr:s.tr!==false}};})();
+function aaSaveStore(){try{localStorage.setItem(AA_KEY,JSON.stringify(AAS));}catch(e){}}
+const AA={id:null,L:null,i:0,st:'idle',tok:0,paused:false,left:0,total:0,last:0,el:null,timer:0,silent:null,cache:new Map(),cum:[],err:'',resume:null,gen:0};
+function aaEl(){if(!AA.el){const e=new Audio();e.preload='auto';try{e.setAttribute('playsinline','');}catch(x){}AA.el=e;}return AA.el;}
+function aaSilentUrl(){if(AA.silent)return AA.silent;const sr=8000,n=sr,b=new Uint8Array(44+n),w=(o,s)=>{for(let i=0;i<s.length;i++)b[o+i]=s.charCodeAt(i);},u32=(o,v)=>{b[o]=v&255;b[o+1]=(v>>8)&255;b[o+2]=(v>>16)&255;b[o+3]=(v>>24)&255;};
+ w(0,'RIFF');u32(4,36+n);w(8,'WAVE');w(12,'fmt ');u32(16,16);b[20]=1;b[22]=1;u32(24,sr);u32(28,sr);b[32]=1;b[34]=8;w(36,'data');u32(40,n);b.fill(128,44);
+ AA.silent=URL.createObjectURL(new Blob([b],{type:'audio/wav'}));return AA.silent;}
+const aaUrl=s=>AUDIO_URL+'?v='+(s.k==='n'?'f':s.v||'f')+'&s=0'+(s.k==='n'?'&l=en':'')+'&t='+encodeURIComponent(s.t);
+function aaGet(s){const u=aaUrl(s);if(!AA.cache.has(u)){const p=fetchBlob(u,1).then(b=>URL.createObjectURL(b));p.catch(()=>AA.cache.delete(u));AA.cache.set(u,p);}return AA.cache.get(u);}
+function aaPrefetch(from,n){if(!AA.L)return;for(let k=from;k<Math.min(AA.L.segs.length,from+n);k++){const s=AA.L.segs[k];if(s.k!=='p')aaGet(s).catch(()=>{});}}
+const aaBlock=i=>{let b=0;AA.L.starts.forEach((s,k)=>{if(s<=i)b=k;});return b;};
+const aaFmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
+function aaCum(L){const pm=AA_PAUSES[AAS.set.pm][1],c=[0];L.segs.forEach(s=>c.push(c[c.length-1]+aaDur(s,pm)));return c;}
+function aaSavePos(){if(!AA.id)return;const r=AAS.l[AA.id]||(AAS.l[AA.id]={i:0,done:false,plays:0,t:0});if(AA.st!=='done'){r.i=AA.L.starts[aaBlock(AA.i)]||0;}r.t=Date.now();aaSaveStore();}
+function aaMedia(){try{if(!('mediaSession' in navigator))return;const L=AA.L;navigator.mediaSession.metadata=new MediaMetadata({title:L.title,artist:'Audio Academy · lesson '+L.n,album:'Bunova'});
+ const h=(a,f)=>{try{navigator.mediaSession.setActionHandler(a,f);}catch(e){}};
+ h('play',()=>aaToggle(true));h('pause',()=>aaToggle(false));h('previoustrack',()=>aaSkip(-1));h('nexttrack',()=>aaSkip(1));h('seekbackward',()=>aaSkip(-1));h('seekforward',()=>aaSkip(1));}catch(e){}}
+/* ---- the run loop ---- */
+function aaOpen(id,mode){const L=AA_BY[id];if(!L)return;if(S.set.speech===false){toast('Speech is turned off. Turn it on in Settings, under Audio.');return;}
+ if(AA.id&&AA.id!==id)aaClose(true);
+ if(AA.id!==id){AA.id=id;AA.L=L;AA.cum=aaCum(L);AA.i=0;AA.st='idle';AA.paused=false;AA.err='';}
+ ui.aa=id;AA.resume=(AAS.l[id]&&AAS.l[id].i>0&&!AAS.l[id].done)?AAS.l[id].i:0;
+ if(mode==='resume'&&AA.resume){aaStart(AA.resume);}else if(mode==='start'){aaStart(0);}else{render();top();}}
+function aaStart(i){stopAudio();AA.tok++;AA.i=Math.max(0,i|0);AA.paused=false;AA.err='';AA.resume=0;AA.st='loading';aaMedia();AAS.l[AA.id]=AAS.l[AA.id]||{i:0,done:false,plays:0,t:0};
+ try{navigator.mediaSession&&(navigator.mediaSession.playbackState='playing');}catch(e){}
+ render();aaLoop(AA.tok);}
+async function aaLoop(tok){const L=AA.L;
+ while(tok===AA.tok&&AA.i<L.segs.length){const s=L.segs[AA.i];aaPrefetch(AA.i+1,6);AA.st=s.k==='p'?'wait':'loading';aaPaint();
+  const r=s.k==='p'?await aaSilence(s.s*AA_PAUSES[AAS.set.pm][1]*1000,tok):await aaClip(s,tok);
+  if(tok!==AA.tok)return;if(r==='err'){AA.st='error';aaPaint();return;}
+  AA.i++;if(AA.i<L.segs.length&&L.starts.includes(AA.i)){aaSavePos();}}
+ if(tok===AA.tok)aaFinish();}
+function aaClip(s,tok){return new Promise(resolve=>{const el=aaEl();AA.st='loading';aaPaint();
+ const to=setTimeout(()=>{if(tok===AA.tok&&AA.st==='loading'){AA.st='loading';aaPaint(true);}},1500);
+ aaGet(s).then(url=>{clearTimeout(to);if(tok!==AA.tok)return resolve('stop');audioMode='natural';voiceErr=null;
+  el.loop=false;el.onended=()=>{if(tok===AA.tok){AA.act=null;resolve('ok');}};el.ontimeupdate=null;
+  el.onerror=()=>{if(tok===AA.tok){voiceFail({status:0,decode:1});resolve('err');}};
+  el.src=url;try{el.defaultPlaybackRate=AAS.set.rate;el.playbackRate=AAS.set.rate;if('preservesPitch' in el)el.preservesPitch=true;}catch(e){}el.volume=speechVol();
+  AA.act=()=>{if(tok!==AA.tok)return;const q=el.play();if(q&&q.then)q.then(()=>{if(tok===AA.tok&&!AA.paused){AA.st='playing';aaPaint();}}).catch(err=>{if(tok!==AA.tok)return;if(err&&err.name==='NotAllowedError'){AA.paused=true;AA.st='blocked';aaPaint();}else if(!err||err.name!=='AbortError'){voiceFail({status:0,decode:1});resolve('err');}});};
+  if(AA.paused){AA.st='paused';aaPaint();}else AA.act();
+ }).catch(err=>{clearTimeout(to);if(tok!==AA.tok)return resolve('stop');voiceFail(err);AA.err=voiceErr||'The voice could not be reached.';resolve('err');});});}
+function aaSilence(ms,tok){return new Promise(resolve=>{const el=aaEl();AA.total=ms;AA.left=ms;AA.last=Date.now();AA.st='wait';
+ el.onended=null;el.loop=true;el.src=aaSilentUrl();try{el.playbackRate=1;}catch(e){}el.volume=0;
+ const play=()=>{const q=el.play();if(q&&q.catch)q.catch(()=>{});};
+ let done=false;const fin=()=>{if(done)return;done=true;clearInterval(AA.timer);el.ontimeupdate=null;AA.skip=null;AA.act=null;el.volume=speechVol();resolve('ok');};
+ const tick=()=>{if(tok!==AA.tok){if(!done){done=true;clearInterval(AA.timer);el.ontimeupdate=null;resolve('stop');}return;}
+  const n=Date.now();if(!AA.paused)AA.left-=n-AA.last;AA.last=n;if(AA.left<=0){fin();return;}aaPaintWait();};
+ AA.skip=()=>{AA.left=0;tick();};AA.act=()=>{AA.last=Date.now();play();};
+ if(AA.paused){AA.st='paused';aaPaint();}else play();
+ el.ontimeupdate=tick;clearInterval(AA.timer);AA.timer=setInterval(tick,250);aaPaint();});}
+function aaFinish(){AA.st='done';const r=AAS.l[AA.id]||(AAS.l[AA.id]={i:0,done:false,plays:0,t:0});r.done=true;r.i=0;r.plays++;r.t=Date.now();aaSaveStore();
+ try{aaEl().pause();navigator.mediaSession&&(navigator.mediaSession.playbackState='paused');}catch(e){}render();}
+function aaToggle(play){if(!AA.id||AA.st==='idle'||AA.st==='done'||AA.st==='error')return;const want=play===undefined?!AA.paused:!play;if(want===AA.paused)return;
+ AA.paused=want;const el=aaEl();
+ if(AA.paused){try{el.pause();}catch(e){}AA.st='paused';aaSavePos();try{navigator.mediaSession&&(navigator.mediaSession.playbackState='paused');}catch(e){}}
+ else{AA.st=AA.L.segs[AA.i].k==='p'?'wait':'playing';AA.last=Date.now();if(AA.act)AA.act();try{navigator.mediaSession&&(navigator.mediaSession.playbackState='playing');}catch(e){}}
+ aaPaint();}
+function aaSeekTo(i){if(!AA.id)return;AA.tok++;clearInterval(AA.timer);const el=aaEl();try{el.pause();el.ontimeupdate=null;}catch(e){}AA.i=Math.max(0,Math.min(AA.L.segs.length-1,i));AA.paused=false;AA.err='';aaSavePos();aaLoop(AA.tok);}
+function aaSkip(d){if(!AA.id||AA.st==='idle'||AA.st==='done')return;const b=aaBlock(AA.i),cur=AA.L.starts[b];let t;
+ if(d<0){t=(AA.i-cur>2||b===0)?cur:AA.L.starts[b-1];}else t=AA.L.starts[Math.min(AA.L.starts.length-1,b+1)];aaSeekTo(t);}
+function aaReady(){if(AA.skip&&AA.st==='wait')AA.skip();}
+function aaClose(keep){AA.tok++;clearInterval(AA.timer);try{const el=aaEl();el.pause();el.ontimeupdate=null;el.onended=null;}catch(e){}if(AA.id&&AA.st!=='done')aaSavePos();
+ AA.cache.forEach(p=>p.then(u=>{try{URL.revokeObjectURL(u);}catch(e){}}).catch(()=>{}));AA.cache.clear();AA.id=null;AA.L=null;AA.st='idle';AA.paused=false;ui.aa=null;if(!keep){try{navigator.mediaSession&&(navigator.mediaSession.metadata=null);}catch(e){}}}
+/* other audio in the app (a lesson, a word) takes over: pause the academy where it is, and keep the place */
+function aaStopForeign(){if(AA.id&&AA.st!=='idle'&&AA.st!=='done'&&!AA.paused){AA.paused=true;AA.st='paused';try{aaEl().pause();}catch(e){}aaSavePos();}}
+function aaLeave(){if(AA.id&&!AA.paused&&(AA.st==='playing'||AA.st==='wait'||AA.st==='loading')){aaToggle(false);}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)aaSavePos();});window.addEventListener('pagehide',()=>{aaSavePos();});
+/* ---- views ---- */
+function aaMin(L){return Math.round(L.est/60);}
+function aaNextLesson(){return AA_LESSONS.find(l=>!(AAS.l[l.id]&&AAS.l[l.id].done))||null;}
+function aaHubHTML(){const nx=aaNextLesson(),done=AA_LESSONS.filter(l=>AAS.l[l.id]&&AAS.l[l.id].done).length;
+ return `<section class="card aahub"><div class="eyebrow">Guided Audio Academy · ${done} of ${AA_LESSONS.length} done</div><h2>Speak out loud, hands-free</h2>
+ <p class="muted">Short interactive audio lessons, like a podcast that waits for you. A narrator guides you, Russian speakers talk, and every silence is your turn to answer before you hear the model. No tapping needed once it starts.</p>
+ <div class="list">${AA_LESSONS.map(l=>{const r=AAS.l[l.id]||{},go=r.i>0&&!r.done;return `<button class="les${nx&&nx.id===l.id?' next':''}" data-act="aaOpen" data-id="${l.id}"><span class="num${r.done?' done':''}">${r.done?'✓':l.n}</span><span class="grow"><b>${esc(l.title)}</b>${nx&&nx.id===l.id?' <span class="tag">Next</span>':''}<br><span class="small muted">${aaMin(l)} min${go?' · saved at '+aaFmt(aaCumAt(l,r.i)):''}${r.plays?' · played '+r.plays+(r.plays>1?' times':' time'):''}</span></span></button>`;}).join('')}</div></section>`;}
+function aaCumAt(l,i){const c=aaCum(l);return c[Math.min(i,c.length-1)];}
+function aaView(){const L=AA.L||AA_BY[ui.aa];if(!L){ui.aa=null;return '';}if(!AA.L){AA.id=L.id;AA.L=L;AA.cum=aaCum(L);}
+ const r=AAS.l[L.id]||{},st=AA.st,idle=st==='idle',done=st==='done';
+ const tx=AAS.set.tr?`<div class="aatx" id="aaTx">${L.segs.map((s,i)=>{if(s.k==='p')return `<div class="aaln p" data-i="${i}"><span>Your turn</span></div>`;
+  return s.k==='n'?`<div class="aaln n" data-i="${i}">${esc(s.t)}</div>`:`<div class="aaln ${s.k}" data-i="${i}">${s.k==='m'?'<small>Model answer</small>':''}<span lang="ru" class="ru">${esc(stressify(s.t))}</span></div>`;}).join('')}</div>`:'';
+ const ctl=idle?`<div class="aastart">${AA.resume?`<button class="btn big" data-act="aaStart" data-m="resume">Resume from ${aaFmt(AA.cum[AA.resume]||0)}</button><button class="btn alt big" data-act="aaStart" data-m="start">Start from the beginning</button>`:`<button class="btn big" data-act="aaStart" data-m="start">Start the lesson</button>`}</div>`
+  :done?`<div class="aastart"><p><b>Lesson complete.</b> Replay it tomorrow: the second time you will answer faster.</p>${AA_LESSONS[L.n]?`<button class="btn big" data-act="aaOpen" data-id="${AA_LESSONS[L.n].id}" data-m="start">Next: ${esc(AA_LESSONS[L.n].title)}</button>`:''}<button class="btn alt big" data-act="aaStart" data-m="start">Play it again</button></div>`
+  :`<div class="aactl"><button class="aab" data-act="aaPrev" aria-label="Back to the start of this phrase or the one before"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5L9 12l10 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
+  <button class="aab big" id="aaPlay" data-act="aaPause" aria-label="Pause or resume"></button>
+  <button class="aab" data-act="aaNext" aria-label="Next phrase"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7L5 19z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></button></div>
+  <button class="btn quiet aaready" id="aaReady" data-act="aaReady" hidden>I am ready, play the answer</button>`;
+ return `<section class="card aaplayer"><div class="row sp"><button class="btn quiet" data-act="aaBack">‹ All lessons</button><span class="tag">Lesson ${L.n} of ${AA_LESSONS.length}</span></div>
+ <h1>${esc(L.title)}</h1><p class="muted">${esc(L.blurb)}</p>
+ <div class="aanow" id="aaNow" aria-live="polite"></div>
+ <div class="aabar" aria-hidden="true"><i id="aaBar"></i></div><div class="aatime small muted"><span id="aaT1">0:00</span><span id="aaT2">${aaFmt(AA.cum[AA.cum.length-1])}</span></div>
+ ${ctl}
+ <div class="aaset"><label>Speed<select id="aaRate" data-act="aaRate">${AA_RATES.map(x=>`<option value="${x}"${x===AAS.set.rate?' selected':''}>${x}×</option>`).join('')}</select></label>
+ <label>Silences<select id="aaPm" data-act="aaPm">${AA_PAUSES.map((p,i)=>`<option value="${i}"${i===AAS.set.pm?' selected':''}>${p[0]}</option>`).join('')}</select></label>
+ <button class="btn quiet" data-act="aaTr" aria-pressed="${AAS.set.tr}">${AAS.set.tr?'Hide':'Show'} transcript</button></div>
+ <p class="small muted">Say each answer out loud during the silence. Bunova does not listen or grade your speech: the model answer is for you to compare with.</p></section>${tx?`<section class="card"><h2>Transcript</h2>${tx}</section>`:''}`;}
+function aaPaintWait(){const w=document.getElementById('aaNow');if(!w||AA.st!=='wait')return;const sec=Math.max(0,Math.ceil(AA.left/1000)),p=AA.total?1-AA.left/AA.total:0;
+ const h=`<span class="aawait" style="--p:${Math.round(p*100)}%"><b>${sec}</b></span><span>Your turn. Say it out loud.</span>`;if(w.dataset.h!==h){w.dataset.h=h;w.innerHTML=h;}}
+function aaPaint(slow){try{if(!AA.id||!document.getElementById('aaNow'))return;const L=AA.L,s=L.segs[Math.min(AA.i,L.segs.length-1)],now=document.getElementById('aaNow'),pb=document.getElementById('aaPlay'),rd=document.getElementById('aaReady');
+ let h='';const st=AA.st;
+ if(st==='wait')return aaPaintWaitInit();
+ if(st==='loading')h=`<span class="aaspin"></span><span>${slow?'Getting the voices ready. This can take a few seconds the first time.':'Loading…'}</span>`;
+ else if(st==='playing')h=s.k==='n'?`<span class="aaico">🎙️</span><span>Narrator</span>`:s.k==='m'?`<span class="aaico">✅</span><span>Model answer</span>`:`<span class="aaico">🗣️</span><span>Listen to the Russian</span>`;
+ else if(st==='paused')h=`<span class="aaico">⏸</span><span>Paused. Your place is saved.</span>`;
+ else if(st==='blocked')h=`<span class="aaico">▶</span><span>Your browser blocked autoplay. Tap the play button.</span>`;
+ else if(st==='error')h=`<span class="aaico">⚠️</span><span>${esc(AA.err||voiceErr||'Voice problem. See Settings, Audio, Test the voice.')}</span> <button class="btn quiet" data-act="aaRetry">Try again</button>`;
+ if(now.dataset.h!==h){now.dataset.h=h;now.innerHTML=h;}
+ if(pb){const pl=st==='paused'||st==='blocked';const ic=pl?ICON.resume:ICON.pause;if(pb.innerHTML!==ic)pb.innerHTML=ic;pb.classList.toggle('paused',pl);}
+ if(rd)rd.hidden=true;
+ aaProgress();aaTx();}catch(e){}}
+function aaPaintWaitInit(){const rd=document.getElementById('aaReady'),pb=document.getElementById('aaPlay');if(rd)rd.hidden=false;if(pb){const ic=ICON.pause;if(pb.innerHTML!==ic)pb.innerHTML=ic;pb.classList.remove('paused');}aaPaintWait();aaProgress();aaTx();}
+function aaProgress(){const b=document.getElementById('aaBar');if(!b||!AA.cum.length)return;const t=AA.cum[Math.min(AA.i,AA.cum.length-1)],tot=AA.cum[AA.cum.length-1];b.style.width=Math.min(100,t/tot*100)+'%';const e=document.getElementById('aaT1');if(e)e.textContent=aaFmt(t);}
+function aaTx(){const tx=document.getElementById('aaTx');if(!tx)return;const cur=tx.querySelector('.aaln.on');if(cur&&+cur.dataset.i===AA.i)return;if(cur)cur.classList.remove('on');const n=tx.querySelector(`.aaln[data-i="${AA.i}"]`);if(n){n.classList.add('on');try{tx.scrollTo({top:Math.max(0,n.offsetTop-tx.offsetTop-tx.clientHeight/2+n.offsetHeight/2),behavior:'smooth'});}catch(e){}}}
+/* ---- actions ---- */
+function aaAct(act,d){switch(act){
+ case 'aaOpen':aaOpen(d.id,d.m);return true;
+ case 'aaStart':aaStart(d.m==='resume'?AA.resume:0);return true;
+ case 'aaPause':aaToggle();return true;
+ case 'aaPrev':aaSkip(-1);return true;case 'aaNext':aaSkip(1);return true;
+ case 'aaReady':aaReady();return true;
+ case 'aaRetry':aaSeekTo(AA.i);return true;
+ case 'aaBack':aaClose();render();top();return true;
+ case 'aaTr':AAS.set.tr=!AAS.set.tr;aaSaveStore();render();return true;
+ case 'aaRate':return true;case 'aaPm':return true;}
+ return false;}
+document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset)return;
+ if(t.dataset.act==='aaRate'){const v=parseFloat(t.value);if(AA_RATES.includes(v)){AAS.set.rate=v;aaSaveStore();try{const el=aaEl();if(AA.st==='playing'){el.defaultPlaybackRate=v;el.playbackRate=v;}}catch(x){}}}
+ if(t.dataset.act==='aaPm'){const v=parseInt(t.value,10);if(v>=0&&v<AA_PAUSES.length){AAS.set.pm=v;aaSaveStore();if(AA.L)AA.cum=aaCum(AA.L);aaProgress();const tt=document.getElementById('aaT2');if(tt&&AA.cum.length)tt.textContent=aaFmt(AA.cum[AA.cum.length-1]);}}});
 /* ---------- VISUAL AND REAL-LIFE PRACTICE: picture match, scene listening, social situations, choose-your-reply ---------- */
 const visSeen=w=>{const it=ITEMS.find(i=>i.ru===w[0]);return !!(it&&S.cards[it.id]&&S.cards[it.id].seen);};
 const visAfter=(ru,en,hook)=>()=>`<div class="row sp small"><span><b lang="ru">${esc(ru)}</b> · ${esc(en)}</span><span class="row nowrap">${sayBtns(ru)}</span></div>${hook?`<div class="hook">💡 ${esc(hook)}</div>`:''}`;
@@ -4058,6 +4504,7 @@ function vWords(){const p=ui.prac;
 const lineWho=(pg,l)=>pg.v?(pg.v[l[0]]||pg.v['']||'f'):undefined;
 const glossFor=(pg,w)=>pg.gloss[nr(w)];
 function vRead(){
+ if(ui.aa)return aaView();
  if(ui.passage)return vPassage();
  const lv=['A1','A2','B1'];
  const eps=listenHubHTML()+`<section class="card"><h2>Episodes by lesson</h2><p class="muted">One short audio episode for each lesson. Listen for the general meaning first, answer a few questions, then read the transcript, practise useful lines and reply yourself.</p></section>`+
@@ -7390,6 +7837,7 @@ function ansKeep(){const a=document.getElementById('ans');if(a&&!a.disabled&&a.s
 ['input','keyup','click','select','focus','blur','touchend','pointerup'].forEach(ev=>document.addEventListener(ev,e=>{if(e.target&&e.target.id==='ans')ansKeep();},true));
 document.addEventListener('selectionchange',()=>{const a=document.activeElement;if(a&&a.id==='ans')ansKeep();});
 function render(){
+ if(ui.route!=='read'&&typeof aaLeave==='function')aaLeave();
  const app=$('#app');document.body.classList.toggle('running',!!ui.run||langRunning());
  app.innerHTML=ui.run?vRunner():(langViewB(ui.route)||((ui.route==='learn'&&ui.lesson?sceneBanner(lessonSceneKey(LESSONS.find(x=>x.id===ui.lesson)),'Lesson scene'):areaBanner(ui.route))+(VIEWS[ui.route]||vToday)()));
  document.body.classList.toggle('no-ph',!S.set.ph);
@@ -7403,7 +7851,7 @@ function render(){
   else if(t.ep&&t.epAuto){st.auto=1;if(go)epPlay(t.ep,false,true);}
   else if(t.k==='learn'&&t.v==='word'){st.auto=1;if(go)say(BY[t.id].ru,false,1,undefined,true);}
   else if(t.k==='type'&&t.say){st.auto=1;if(go)say(t.say,false,1,t.sayW,true);}}}
- paintAudio();worldAfterRender();langPaint();langAfterRender();if(ui.route==='today'&&!ui.run)houseLife();
+ paintAudio();if(ui.aa&&typeof aaPaint==='function')aaPaint();worldAfterRender();langPaint();langAfterRender();if(ui.route==='today'&&!ui.run)houseLife();
  if(ui.run&&!ui.run.done){const a=$('#ans');if(a&&!a.disabled){try{const k=ansSel&&ansSel[2]===a.value?ansSel:null;a.focus({preventScroll:true});const n=a.value.length;a.setSelectionRange(k?Math.min(k[0],n):n,k?Math.min(k[1],n):n);}catch(e){}}}
 }
 function top(){try{window.scrollTo(0,0);}catch(e){}}
@@ -7445,6 +7893,7 @@ document.addEventListener('click',e=>{
  if(act==='goTest'){e.preventDefault();navigate('test');return;}
  if(worldAct(act,d))return;
  if(langAct(act,d))return;
+ if(aaAct(act,d))return;
  const r=ui.run;
  switch(act){
  case 'say':SAYLANG=d.l||'';try{say(d.t,!!d.slow,false,d.who||undefined);}finally{SAYLANG='';}return;
