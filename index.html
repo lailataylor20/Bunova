@@ -982,6 +982,60 @@ header.top .medal{width:34px;height:34px}
 .aaln.on{outline:2px solid var(--accent);outline-offset:1px}
 @media (prefers-reduced-motion:reduce){.aaspin{animation:none}.aabar i{transition:none}}
 /*AA-END*/
+/*SHELL-START*/
+/* The page scrolls inside the body, not the browser window. iPhone Safari moves its toolbars while a page scrolls and that left the bottom bar floating mid-screen; with a fixed shell nothing resizes, so the bar stays at the bottom edge on every phone, tablet and desktop. */
+html{height:100%;overflow:hidden;background:var(--bg)}
+body{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:none;min-height:0;padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+body.running{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+header.top{padding-left:0;padding-right:0}
+@media (max-width:819px){.tabs{position:fixed;left:0;right:0;bottom:0;width:100%;transform:translateZ(0)}}
+.edstage{min-height:300px}
+.edrail{max-height:calc(100% - 12px);overflow-y:auto;overflow-x:hidden;scrollbar-width:none;z-index:3}
+.edrail::-webkit-scrollbar{display:none}
+@media (max-height:640px){.edav{height:min(36vh,260px)}}
+/*SHELL-END*/
+/*BG-START*/
+.edstage,.mestage{position:relative;isolation:isolate;overflow:hidden}
+.bgart{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;border-radius:inherit}
+.edstage>.edav{position:relative;z-index:1}
+.mestage>:not(.bgart):not(.mepet){position:relative;z-index:1}
+.bggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.bgb{display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px;border-radius:16px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
+.bgb.on{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.bgt{display:block;width:100%;aspect-ratio:5/6;border-radius:11px;overflow:hidden;position:relative;background:var(--soft)}
+.bgt .bgart{border-radius:0}
+.bgnone{position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 40%,var(--soft2),var(--soft))}
+.bgb .itl{font-size:.74rem;font-weight:700;text-align:center;line-height:1.15}
+/*BG-END*/
+/*PLAN-START*/
+.plan .psteps{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
+.pstep{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px;border-radius:16px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
+.pstep b{display:block;font-weight:700;line-height:1.25}
+.pstep small{display:block;color:var(--muted);font-size:.78rem;line-height:1.3;margin-top:2px}
+.pstep.next{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.pstep.done{opacity:.62}.pstep.done b{text-decoration:line-through;text-decoration-thickness:1.5px}
+.pchk{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--muted)}
+.pchk .ic,.pchk svg{width:20px;height:20px}
+.pstep.done .pchk{background:var(--accent);color:var(--on-accent)}
+.pmin{flex:none;font-size:.72rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.plan .how{margin-top:10px}.plan .how .seg{margin:8px 0}
+.plan .psteps li{border:0!important;padding:0!important;background:none!important;box-shadow:none!important;margin:0!important;display:block}
+.plan>.row.sp{flex-wrap:nowrap;align-items:flex-start;gap:12px}.plan>.row.sp .gring{flex:none}
+.plan>.btn.big{white-space:normal;line-height:1.25}
+/*PLAN-END*/
+/*DRESS-START*/
+/* Dressing room on phones: the picture sits edge to edge at the top of the card and the options scroll in their own area below it, so the two can never overlap or leave gaps. */
+@media (max-width:899px){
+.edcard{display:flex!important;flex-direction:column;gap:0;padding:0!important;overflow:hidden;overflow:clip;height:calc(100vh - 142px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));height:calc(100dvh - 142px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:440px}
+.edcard>.edstage{position:relative!important;top:auto!important;flex:none;margin:0!important;border-radius:0!important;padding:10px 56px 8px 8px!important;min-height:340px;border-bottom:1px solid var(--line);box-shadow:0 10px 14px -12px rgba(0,0,0,.35);z-index:2}
+.edcard .edav{height:min(34vh,290px);height:min(34dvh,290px)}
+.edcard>.edpanel{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px 16px 10px}
+.edcard>.row{flex:none;padding:10px 16px 14px;margin:0;border-top:1px solid var(--line);background:var(--surface)}
+.edcard .edrail{right:10px}
+.bggrid{padding:3px}
+}
+@media (max-width:899px) and (max-height:759px){.edcard{height:auto;min-height:0;overflow:visible}.edcard>.edstage{min-height:300px;border-radius:21px 21px 0 0!important}.edcard .edav{height:min(38vh,260px)}.edcard>.edpanel{overflow:visible;flex:none;padding-bottom:6px}.edcard>.row{border-top:0;background:none}}
+/*DRESS-END*/
 /*END-BUNOVA-SKIN*/
 </style>
 </head><body>
@@ -3154,7 +3208,7 @@ function grade(id,g,mode){if(!BY[id])return;const now=Date.now(),c=S.cards[id]||
 function status(id){const c=S.cards[id];if(!c||!c.seen)return 'new';if(c.b>=4&&c.pr>=3)return 'confident';if(c.pr>=2)return 'recalled';if(c.rg>=2)return 'recognised';return 'learning';}
 const STAT_ORDER=['new','learning','recognised','recalled','confident'];
 const atLeast=(id,s)=>STAT_ORDER.indexOf(status(id))>=STAT_ORDER.indexOf(s);
-function logHist(k,n,ok){try{logActivity(k);}catch(e){}S.hist.unshift({t:Date.now(),k,n,ok});S.hist=S.hist.slice(0,60);}
+function logHist(k,n,ok){try{logActivity(k);}catch(e){}try{planTick(k);}catch(e){}S.hist.unshift({t:Date.now(),k,n,ok});S.hist=S.hist.slice(0,60);}
 const catMastery=cat=>cat.ids.reduce((s,id)=>s+mast(id),0)/cat.ids.length;
 const overall=()=>ITEMS.reduce((s,i)=>s+mast(i.id),0)/ITEMS.length;
 
@@ -3254,16 +3308,18 @@ function playOne(text,slow,who,tok){return new Promise(resolve=>{
    if(p.src!==url)p.src=url;else{try{p.currentTime=0;}catch(e){}}
    try{const rt=sl?0.9:speechRate();p.defaultPlaybackRate=rt;p.playbackRate=rt;if('preservesPitch' in p)p.preservesPitch=true;}catch(e){}
    p.volume=speechVol();const q=p.play();
-   if(q&&q.catch)q.catch(err=>{if(tok!==spk)return fin('stopped');const n=err&&err.name;if(n==='NotAllowedError')fin('blocked');else if(n!=='AbortError'){voiceFail({status:0,decode:1});fin('error');}});
+   if(q&&q.catch)q.catch(err=>{if(tok!==spk)return fin('stopped');const n=err&&err.name;if(n==='NotAllowedError'){fin('blocked');if(!document.querySelector('.lplayer'))toast('Your phone blocked the sound. Tap the speaker again.');}else if(n!=='AbortError'){voiceFail({status:0,decode:1});fin('error');}});
   }).catch(err=>{clearTimeout(waitT);if(tok!==spk)return fin('stopped');voiceFail(err);fin('error');});}
  catch(e){clearTimeout(waitT);voiceFail(e);fin('error');}});}
 let lastTap=0;
+/* Every tap on a speaker re-arms the shared player inside the tap itself. iPhones can take that permission back (after the microphone was used, or a call), and then a clip that arrives after the download would stay silent. */
+function gesturePrime(){try{const p=getPlayer();if(p.paused||p.ended){p.src=SILENT;p.volume=0;const q=p.play();if(q&&q.catch)q.catch(()=>{});}}catch(e){}}
 /* auto=true only for listening questions starting; everything else plays from a tap */
 function say(text,slow,once,who,auto){
  if(S.set.speech===false){if(!auto)toast('Speech is turned off. Turn it on in Settings, under Audio.');return;}
  const sl=slowOf(slow);
  if(!auto&&aState.t===text&&aState.slow===sl&&(aState.st==='loading'||Date.now()-lastTap<400))return;   /* ignore rapid repeat taps */
- lastTap=Date.now();stopAudio();playOne(text,slow,who,spk);}
+ lastTap=Date.now();stopAudio();if(!auto)gesturePrime();playOne(text,slow,who,spk);}
 function sayAll(list,slow,grp,auto){if(S.set.speech===false){if(!auto)toast('Speech is turned off. Turn it on in Settings, under Audio.');return;}stopAudio();const tok=spk;aGroup=grp||null;aLastGrp=grp||null;aGi=0;aGn=list.length;let i=0;
  const go=()=>{if(tok!==spk)return;if(aGroup&&aState.st==='paused'){aGapResume=go;return;}if(i>=list.length){if(grp&&aGroup===grp){aGroup=null;paintAudio();}return;}
   const it=list[i++];aGi=i;if(list[i])prefetch(list[i].t,list[i].w,slow);
@@ -3333,6 +3389,21 @@ function tasksForTag(tag,n){
  const bank=shuffle(ALLX[tag]||[]),out=[],seen=new Set();for(const a of bank){const k=JSON.stringify(a);if(seen.has(k))continue;seen.add(k);const t=mkX(a);const ts=Array.isArray(t)?t:[t];
  if(ts.length>1&&ts[0].tag==='conv'){ts.forEach(x=>out.push(x));}else out.push(ts[0]);if(out.length>=n)break;}return out.slice(0,Math.max(n,1)).map(t=>Object.assign({},t,{focus:tag}));}
 const lessonItems=l=>[...new Set(l.v.flatMap(k=>CATBY[k]?CATBY[k].ids:[]))];
+/* What the learner has actually met: the lessons up to the one being learned now, plus anything already seen. A few items from the next lessons are mixed in as a stretch, never a jump. */
+let _lessonOf=null;
+function itemLessonIdx(id){if(!_lessonOf){_lessonOf={};LESSONS.forEach((l,i)=>lessonItems(l).forEach(x=>{if(_lessonOf[x]===undefined)_lessonOf[x]=i;}));}return _lessonOf[id]===undefined?999:_lessonOf[id];}
+function practicePool(filter,size,stretchShare){const r=tipReached(),f=filter||(()=>true);
+ const known=i=>f(i)&&(itemLessonIdx(i.id)<=r||(S.cards[i.id]&&S.cards[i.id].seen)),core=ITEMS.filter(known);
+ const ahead=ITEMS.filter(i=>f(i)&&!known(i)&&itemLessonIdx(i.id)<=r+2).sort((a,b)=>itemLessonIdx(a.id)-itemLessonIdx(b.id));
+ const want=Math.max(0,Math.round((size||10)*(stretchShare==null?.15:stretchShare)));
+ if(core.length>=Math.max(6,(size||10)-want))return {core,stretch:ahead.slice(0,want)};
+ /* not enough met yet: take the nearest upcoming items rather than anything at all */
+ const rest=ITEMS.filter(i=>f(i)&&!known(i)&&!ahead.includes(i)).sort((a,b)=>itemLessonIdx(a.id)-itemLessonIdx(b.id));
+ return {core,stretch:ahead.concat(rest).slice(0,Math.max(want,(size||10)-core.length))};}
+/* a session list: weakest and due first from what is known, with the stretch items spread through it */
+function practiceIds(filter,size,order){const {core,stretch}=practicePool(filter,size),ord=order||((a,b)=>(isDue(b.id)?1:0)-(isDue(a.id)?1:0)||mast(a.id)-mast(b.id));
+ const main=shuffle(core).sort(ord).slice(0,Math.max(0,size-stretch.length)).map(i=>i.id),st=stretch.slice(0,size).map(i=>i.id);
+ const out=main.slice();st.forEach((id,k)=>out.splice(Math.min(out.length,3+k*3),0,id));return out.slice(0,size);}
 function blocks(ts){const bl=[];ts.forEach(t=>{if(t.scene&&bl.length&&bl[bl.length-1][0].scene&&bl[bl.length-1][0].lid===t.lid&&t.scene>1)bl[bl.length-1].push(t);else bl.push([t]);});return [].concat(...shuffle(bl));}
 /* A lesson runs in stages: Meet (see and hear new language in context, ungraded) -> Recognise (hear or read it, choose
    the meaning, match) -> Recall (choose the Russian, build sentences) -> Produce (type, fill gaps, dictation, conversations)
@@ -3702,13 +3773,46 @@ function flipEnd(){const f=ui.flip;f.phase='end';f.score=Math.max(5,30-(f.moves-
  if(f.newBest){sfx('win');confetti();}}
 
 /* ---------- speaking: microphone (browser speech recognition), conversation partner, shadowing ---------- */
-const SRC=(typeof window!=='undefined'&&(window.SpeechRecognition||window.webkitSpeechRecognition))||null;
+const SRC_NATIVE=(typeof window!=='undefined'&&(window.SpeechRecognition||window.webkitSpeechRecognition))||null;
+/* Where the phone's own recogniser is missing or refuses (a home-screen app on iPhone, Dictation switched off), Bunova records a few seconds and the Worker turns them into text with Azure. */
+const CLOUD_OK=(typeof window!=='undefined'&&!!(window.AudioContext||window.webkitAudioContext)&&!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia));
+const SRC=SRC_NATIVE||(CLOUD_OK?{cloud:1}:null);
 let recog=null,MIC_LANG='';
 /* Listen once in Russian. onText(alternatives[]) gets what was heard; onState(state, info) reports listening / interim / error / nothing. */
-function micListen(onText,onState){if(!SRC)return false;stopAudio();try{if(recog)recog.abort();}catch(e){}
+const cloudPref=()=>{try{return localStorage.getItem('bunova.cloudmic')==='1';}catch(e){return false;}};
+const cloudSet=()=>{try{localStorage.setItem('bunova.cloudmic','1');}catch(e){}};
+const micStandalone=()=>{try{return !!navigator.standalone||(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches);}catch(e){return false;}};
+let cloudStop=null;
+function wav16(chunks,rate){let n=0;chunks.forEach(c=>n+=c.length);const all=new Float32Array(n);let o=0;chunks.forEach(c=>{all.set(c,o);o+=c.length;});
+ const ratio=rate/16000,m=Math.floor(n/ratio),pcm=new Int16Array(m);for(let i=0;i<m;i++){const x=i*ratio,a=Math.floor(x),f=x-a,v=(all[a]||0)*(1-f)+(all[a+1]||0)*f;pcm[i]=Math.max(-1,Math.min(1,v))*32767;}
+ const b=new ArrayBuffer(44+m*2),d=new DataView(b),w=(p,t)=>{for(let i=0;i<t.length;i++)d.setUint8(p+i,t.charCodeAt(i));};
+ w(0,'RIFF');d.setUint32(4,36+m*2,true);w(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,16000,true);d.setUint32(28,32000,true);d.setUint16(32,2,true);d.setUint16(34,16,true);w(36,'data');d.setUint32(40,m*2,true);
+ for(let i=0;i<m;i++)d.setInt16(44+i*2,pcm[i],true);return new Blob([b],{type:'audio/wav'});}
+/* Record until the learner stops talking (or 10 s), then ask the Worker what was said. No grading of pronunciation happens anywhere: this only turns speech into words. */
+function cloudListen(onText,onState){if(!CLOUD_OK)return false;stopAudio();try{if(cloudStop)cloudStop(true);}catch(e){}
+ const AC0=window.AudioContext||window.webkitAudioContext;let over=false,stream=null,ctx=null,node=null,src=null,gain=null,chunks=[],rate=44100,heard=false,quiet=0,floor=0,nb=0;const t0=Date.now();let lastVoice=0;
+ const cleanup=()=>{over=true;try{node&&(node.onaudioprocess=null,node.disconnect());}catch(e){}try{src&&src.disconnect();}catch(e){}try{gain&&gain.disconnect();}catch(e){}try{stream&&stream.getTracks().forEach(t=>t.stop());}catch(e){}try{ctx&&ctx.close();}catch(e){}if(cloudStop===stopFn)cloudStop=null;};
+ const stopFn=async(abort)=>{if(over)return;cleanup();if(abort)return;
+  if(!heard||!chunks.length)return onState('nothing','');
+  onState('interim','Working out what you said…');
+  try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),14000);const r=await fetch('/api/stt?l='+encodeURIComponent(MIC_LANG||'ru-RU'),{method:'POST',headers:{'Content-Type':'audio/wav'},body:wav16(chunks,rate),signal:ac.signal});clearTimeout(to);
+   if(r.status===503)return onState('error','cloud-config');if(!r.ok)return onState('error','network');
+   const j=await r.json();if(j.alts&&j.alts.length)onText(j.alts);else onState('nothing','');}catch(e){onState('error','network');}};
+ cloudStop=stopFn;
+ navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,channelCount:1}}).then(st=>{if(cloudStop!==stopFn){st.getTracks().forEach(t=>t.stop());return;}stream=st;
+  try{ctx=new AC0();rate=ctx.sampleRate;try{ctx.resume();}catch(e){}src=ctx.createMediaStreamSource(st);node=ctx.createScriptProcessor(4096,1,1);gain=ctx.createGain();gain.gain.value=0;
+   node.onaudioprocess=e=>{if(over)return;const d=e.inputBuffer.getChannelData(0);chunks.push(new Float32Array(d));let sum=0;for(let i=0;i<d.length;i++)sum+=d[i]*d[i];const rms=Math.sqrt(sum/d.length),now=Date.now();
+    if(nb<3){floor=nb?Math.min(floor,rms):rms;nb++;if(rms>0.03){heard=true;lastVoice=now;}return;}
+    const th=Math.min(0.05,Math.max(0.015,floor*2.5));if(rms>th){heard=true;lastVoice=now;}
+    if(heard&&now-lastVoice>1200)stopFn();else if(now-t0>10000)stopFn();else if(!heard&&now-t0>7000)stopFn();};
+   src.connect(node);node.connect(gain);gain.connect(ctx.destination);onState('listening','');}catch(e){cleanup();onState('error','audio-capture');}
+ }).catch(e=>{cleanup();onState('error',e&&(e.name==='NotAllowedError'||e.name==='SecurityError')?'not-allowed':'audio-capture');});
+ return true;}
+function micListen(onText,onState){if(!SRC)return false;if(!SRC_NATIVE||cloudPref()||micStandalone())return cloudListen(onText,onState);stopAudio();try{if(recog)recog.abort();}catch(e){}
  let r;try{r=new SRC();}catch(e){return false;}recog=r;r.lang=MIC_LANG||'ru-RU';r.interimResults=true;r.maxAlternatives=4;r.continuous=false;let alts=null,interim='',over=false,wd=0,hard=0;
  /* finish exactly once, whatever the browser does: some phones never send "end" */
  const finish=(kind,info)=>{if(over)return;over=true;clearTimeout(wd);clearTimeout(hard);if(recog===r)recog=null;try{r.abort();}catch(e){}
+  if(kind==='error'&&(info==='service-not-allowed'||info==='language-not-supported'||info==='network')&&CLOUD_OK){cloudSet();if(cloudListen(onText,onState))return;}
   if(kind==='error')onState('error',info);else if(alts&&alts.length)onText(alts);else if(interim)onText([interim]);else onState('nothing','');};
  const arm=ms=>{clearTimeout(wd);wd=setTimeout(()=>{try{r.stop();}catch(e){}hard=setTimeout(()=>finish('end'),1500);},ms);};
  r.onresult=e=>{arm(2500);const res=e.results[e.results.length-1];if(res.isFinal){alts=[];for(let k=0;k<res.length;k++)alts.push(res[k].transcript);finish('end');}else{interim=res[0].transcript;onState('interim',interim);}};
@@ -3716,8 +3820,8 @@ function micListen(onText,onState){if(!SRC)return false;stopAudio();try{if(recog
  r.onspeechend=()=>{try{r.stop();}catch(e){}};
  r.onend=()=>finish('end');
  try{r.start();}catch(e){return false;}arm(9000);onState('listening','');return true;}
-function micStop(){try{if(recog){const r=recog;r.stop();setTimeout(()=>{try{r.abort();}catch(e){}},1200);}}catch(e){}}
-const MIC_ERR={'not-allowed':'Microphone access is blocked. Allow it in your browser settings, or type instead.','service-not-allowed':'Speech recognition is not available here. You can type instead.','no-speech':"I didn't hear anything. Tap the microphone and speak after the beep.",'audio-capture':'No microphone was found. You can type instead.','network':'Speech recognition needs an internet connection.'};
+function micStop(){try{if(cloudStop)cloudStop();}catch(e){}try{if(recog){const r=recog;r.stop();setTimeout(()=>{try{r.abort();}catch(e){}},1200);}}catch(e){}}
+const MIC_ERR={'cloud-config':'The speech service is not switched on yet. Add the Azure key and region to the Worker, or type instead.','network':'Could not reach the speech service. Check your connection, or type instead.','not-allowed':'Microphone access is blocked. Allow it in your browser settings, or type instead.','service-not-allowed':'Speech recognition is not available here. You can type instead.','no-speech':"I didn't hear anything. Tap the microphone and speak after the beep.",'audio-capture':'No microphone was found. You can type instead.','network':'Speech recognition needs an internet connection.'};
 const MIC_NOTE='Your browser cannot listen to speech here. Type instead, or tap the microphone on your phone keyboard after adding a Russian keyboard.';
 
 /* comparing replies: lower case, ё as е, no punctuation. \b in patterns means a Cyrillic-aware word edge. */
@@ -4173,7 +4277,7 @@ function aaSilence(ms,tok){return new Promise(resolve=>{const el=aaEl();AA.total
  AA.skip=()=>{AA.left=0;tick();};AA.act=()=>{AA.last=Date.now();play();};
  if(AA.paused){AA.st='paused';aaPaint();}else play();
  el.ontimeupdate=tick;clearInterval(AA.timer);AA.timer=setInterval(tick,250);aaPaint();});}
-function aaFinish(){AA.st='done';const r=AAS.l[AA.id]||(AAS.l[AA.id]={i:0,done:false,plays:0,t:0});r.done=true;r.i=0;r.plays++;r.t=Date.now();aaSaveStore();
+function aaFinish(){AA.st='done';try{planTick('audio');}catch(e){}const r=AAS.l[AA.id]||(AAS.l[AA.id]={i:0,done:false,plays:0,t:0});r.done=true;r.i=0;r.plays++;r.t=Date.now();aaSaveStore();
  try{aaEl().pause();navigator.mediaSession&&(navigator.mediaSession.playbackState='paused');}catch(e){}render();}
 function aaToggle(play){if(!AA.id||AA.st==='idle'||AA.st==='done'||AA.st==='error')return;const want=play===undefined?!AA.paused:!play;if(want===AA.paused)return;
  AA.paused=want;const el=aaEl();
@@ -4315,9 +4419,7 @@ function vToday(){
    <button class="ts tsb" data-act="goRoute" data-r="study"><span class="tsi">${ico('star')}</span><div><b>${due}</b><small>due to review</small></div></button></div>
   <div class="week mini" aria-label="Last seven days">${weekDots()}</div></section>`;
  a+=journeyHTML();
- if(plan)a+=`<section class="card tplan"><div class="row sp"><div><div class="eyebrow">Daily session</div><h2>${S.set.len} minutes, picked for you</h2></div></div><div class="seg" role="group" aria-label="Session length">${[5,10,20,30].map(m=>`<button data-act="setLen" data-v="${m}" aria-pressed="${S.set.len===m}">${m} min<small>${LEN_LABEL[m]}</small></button>`).join('')}</div>
-  <details class="how"><summary>What is in it${due?' · '+due+' due':''}</summary><ol class="plan">${plan.lines.map(x=>`<li><b>${esc(x[0])}</b><span class="small muted">${esc(x[1])}</span></li>`).join('')}</ol></details>
-  <button class="btn big" data-act="startPlan">Start session</button></section>`;
+ if(plan)a+=planHTML();
  else if(!journeyHTML())a+=`<section class="card tplan"><h2>Welcome to Bunova</h2><p class="muted">Start with the course. As you learn, this page builds a daily session from what is due, what you find hard and what to learn next.</p>${nx?`<button class="btn big" data-act="openLesson" data-id="${nx.id}">Start Lesson ${LESSONS.indexOf(nx)+1}: ${esc(nx.t)}</button>`:''}</section>`;
  a+=hubHTML();
  c+=greetBar()+houseHTML(true);
@@ -5450,6 +5552,30 @@ const SCENE_LAB={cafe:'A café',train:'A station',shop:'A market',weather:'The w
 function runSceneKey(r){if(!r||r.mode==='exam'||r.mode==='place'||r.kind==='flash'||r.kind==='test')return '';if(r.sceneKey!==undefined)return r.sceneKey;const l=r.mode==='lesson'?LESSONS.find(x=>x.id===r.lid):null,ep=r.kind==='episode'&&r.eid?EPBY[r.eid]:null;
  r.sceneKey=sceneFor([r.title,l&&l.t,l&&l.obj,ep&&ep.t,ep&&ep.theme].filter(Boolean).join(' '));return r.sceneKey;}
 function lessonSceneKey(l){return l?sceneFor([l.t,l.obj].join(' ')):'';}
+/* ---------- character backdrops: the picture behind your character in the dressing room and on your profile ---------- */
+const bgRnd=seed=>{let h=seed*2654435761>>>0;return()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return(h>>>0)/4294967296;};};
+const bgDots=(n,seed,y0,y1,rMin,rMax,fill,op)=>{const r=bgRnd(seed);let s='';for(let i=0;i<n;i++)s+=`<circle cx="${(r()*300).toFixed(0)}" cy="${(y0+r()*(y1-y0)).toFixed(0)}" r="${(rMin+r()*(rMax-rMin)).toFixed(1)}" fill="${fill}" opacity="${(op[0]+r()*(op[1]-op[0])).toFixed(2)}"/>`;return s;};
+const bgGrad=(id,stops,x2,y2)=>`<linearGradient id="bg${id}" x1="0" y1="0" x2="${x2||0}" y2="${y2==null?1:y2}">${stops.map((s,i)=>`<stop offset="${s[0]}" stop-color="${s[1]}"/>`).join('')}</linearGradient>`;
+const bgFill=id=>`<rect width="300" height="360" fill="url(#bg${id})"/>`;
+const bgPine=(x,y,s,lights)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-4" y="0" width="8" height="14" fill="#5b3a29"/><path d="M0-62L-24-26H-12L-30 0H30L12-26H24Z" fill="#1f5a3c"/><path d="M0-62L-24-26H-12L-30 0H30L12-26H24Z" fill="#2f7a50" opacity=".45" transform="translate(-3 0) scale(.9 1)"/><path d="M-30 0H30L22-4H-22Z" fill="#fff" opacity=".85"/><path d="M-12-26h24l-4-4h-16z" fill="#fff" opacity=".8"/>${lights?`<circle cx="-9" cy="-10" r="2.6" fill="#ff5a5a"/><circle cx="8" cy="-16" r="2.6" fill="#ffd25a"/><circle cx="-4" cy="-32" r="2.4" fill="#6ad0ff"/><circle cx="6" cy="-42" r="2.4" fill="#ff5a5a"/><circle cx="0" cy="-56" r="3" fill="#ffd25a"/>`:''}</g>`;
+const BG_SCENES={
+ beach:()=>`<defs>${bgGrad('beachA',[[0,'#7fd0ff'],[.55,'#c8ecff'],[1,'#fff1d6']])}${bgGrad('beachS',[[0,'#f6dca6'],[1,'#e8c27a']])}${bgGrad('beachW',[[0,'#3bb8d8'],[1,'#7fdcdc']])}</defs><rect width="300" height="360" fill="url(#bgbeachA)"/><circle cx="238" cy="62" r="30" fill="#ffe27a"/><circle cx="238" cy="62" r="42" fill="#ffe27a" opacity=".25"/><path d="M20 70q14-8 28 0q14-8 28 0" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/><ellipse cx="90" cy="104" rx="38" ry="9" fill="#fff" opacity=".85"/><ellipse cx="120" cy="98" rx="26" ry="8" fill="#fff" opacity=".85"/><rect y="168" width="300" height="70" fill="url(#bgbeachW)"/><path d="M0 178q25-8 50 0t50 0t50 0t50 0t50 0t50 0" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/><path d="M0 196q25-8 50 0t50 0t50 0t50 0t50 0t50 0" stroke="#fff" stroke-width="2.4" fill="none" opacity=".5"/><path d="M0 236q40-14 80-4t90-2t130 6V360H0Z" fill="url(#bgbeachS)"/><path d="M0 236q40-14 80-4t90-2t130 6" stroke="#fff" stroke-width="4" fill="none" opacity=".75"/><g transform="translate(36 250)"><path d="M0 0Q4-60 14-96" stroke="#7a5a3a" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M14-96Q-6-112-30-100M14-96Q4-120-14-128M14-96Q32-120 52-110M14-96Q40-100 56-84" stroke="#2f9a5a" stroke-width="9" fill="none" stroke-linecap="round"/></g><g transform="translate(272 262) scale(.8)"><path d="M0 0Q-4-60-14-96" stroke="#7a5a3a" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-14-96Q6-112 30-100M-14-96Q-4-120 14-128M-14-96Q-32-120-52-110M-14-96Q-40-100-56-84" stroke="#2f9a5a" stroke-width="9" fill="none" stroke-linecap="round"/></g><path d="M214 330q10-14 22-2q-8 8-22 2z" fill="#ffb3c6"/><circle cx="60" cy="322" r="4" fill="#fff" opacity=".7"/>`,
+ wardrobe:()=>{const cl=['#e88fb0','#8fb6e8','#f2c66d','#a58be0','#ffffff','#7fcfb0','#e8788a'];const rail=(x,y,w)=>{let s=`<rect x="${x}" y="${y}" width="${w}" height="3.5" rx="1.7" fill="#c9a86a"/>`;const r=bgRnd(x+y);for(let i=0;i<Math.floor(w/11);i++){const c=cl[Math.floor(r()*cl.length)],px=x+6+i*11;s+=`<path d="M${px} ${y+3}l-4 7h8z" fill="none" stroke="#b9975a" stroke-width="1"/><path d="M${px-5} ${y+9}h10l1 ${34+Math.floor(r()*14)}h-12z" fill="${c}" opacity=".92"/>`;}return s;};
+  return `<defs>${bgGrad('wardW',[[0,'#f6e7d8'],[1,'#e8cfb8']])}${bgGrad('wardF',[[0,'#caa57a'],[1,'#a47e55']])}<radialGradient id="bgwardL" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#fff6dc" stop-opacity=".9"/><stop offset="1" stop-color="#fff6dc" stop-opacity="0"/></radialGradient></defs><rect width="300" height="360" fill="url(#bgwardW)"/><rect x="0" y="252" width="300" height="108" fill="url(#bgwardF)"/><path d="M0 252H300" stroke="#8d6a45" stroke-width="3"/><rect x="104" y="40" width="92" height="190" rx="46" fill="#fff" opacity=".55"/><rect x="104" y="40" width="92" height="190" rx="46" fill="none" stroke="#d6b982" stroke-width="5"/><path d="M130 70l20 150M170 60l-18 80" stroke="#fff" stroke-width="6" opacity=".6" stroke-linecap="round"/>${rail(8,70,86)}${rail(8,138,86)}${rail(206,70,86)}${rail(206,138,86)}<rect x="8" y="208" width="86" height="40" rx="4" fill="#fff" opacity=".6"/><rect x="206" y="208" width="86" height="40" rx="4" fill="#fff" opacity=".6"/><g><rect x="14" y="214" width="26" height="14" rx="2" fill="#e88fb0"/><rect x="44" y="214" width="26" height="14" rx="2" fill="#a58be0"/><rect x="212" y="214" width="26" height="14" rx="2" fill="#f2c66d"/><rect x="242" y="214" width="26" height="14" rx="2" fill="#8fb6e8"/></g><rect width="300" height="200" fill="url(#bgwardL)"/><ellipse cx="150" cy="18" rx="46" ry="8" fill="#fff6dc"/><rect x="60" y="330" width="180" height="14" rx="7" fill="#fff" opacity=".25"/>`;},
+ night:()=>`<defs>${bgGrad('nightA',[[0,'#0f1640'],[.6,'#2b2468'],[1,'#5a3a86']])}</defs>${bgFill('nightA')}${bgDots(46,7,0,230,.6,1.8,'#fff',[.5,1])}<circle cx="232" cy="64" r="26" fill="#fff3c2"/><circle cx="242" cy="58" r="22" fill="#2b2468" opacity=".0"/><circle cx="232" cy="64" r="40" fill="#fff3c2" opacity=".14"/><path d="M60 40l3 7 7 1-5 5 1 8-6-4-6 4 1-8-5-5 7-1z" fill="#ffe9a8"/><path d="M0 276q60-44 120-18t110-14t70 8V360H0Z" fill="#171a44"/><path d="M0 300q70-34 140-10t160-14V360H0Z" fill="#10133a"/>`,
+ xmas:()=>`<defs>${bgGrad('xmA',[[0,'#13234f'],[.7,'#2c3f7d'],[1,'#566aa6']])}${bgGrad('xmS',[[0,'#ffffff'],[1,'#dbe6f7']])}</defs>${bgFill('xmA')}<circle cx="236" cy="56" r="22" fill="#fff6d6"/><circle cx="236" cy="56" r="36" fill="#fff6d6" opacity=".14"/>${bgDots(26,3,0,200,.6,1.4,'#fff',[.5,1])}${bgPine(34,262,1.25,true)}${bgPine(268,258,1.1,true)}${bgPine(82,244,.8,false)}${bgPine(222,242,.75,false)}<path d="M0 252q50-16 110-6t120-2t70 8V360H0Z" fill="url(#bgxmS)"/><path d="M0 252q50-16 110-6t120-2t70 8" stroke="#fff" stroke-width="3" fill="none"/><g transform="translate(246 292)"><circle cx="0" cy="0" r="22" fill="#fff"/><circle cx="0" cy="-30" r="15" fill="#fff"/><circle cx="-5" cy="-34" r="1.9" fill="#222"/><circle cx="5" cy="-34" r="1.9" fill="#222"/><path d="M0-30l11 3-11 2z" fill="#f08a30"/><path d="M-15-21q15 9 30 0v6q-15 9-30 0z" fill="#d63a4a"/><path d="M9-15l4 16" stroke="#d63a4a" stroke-width="5" stroke-linecap="round"/><circle cx="0" cy="-4" r="2" fill="#333"/><circle cx="0" cy="6" r="2" fill="#333"/><path d="M-15-45h30l-3-12h-24z" fill="#2b2b3a"/><path d="M-22 0l-16-10M22 0l16-10" stroke="#6b4a2a" stroke-width="3" stroke-linecap="round"/></g>${bgDots(48,11,0,360,1,2.6,'#fff',[.55,.95])}`,
+ garden:()=>`<defs>${bgGrad('gdA',[[0,'#ffe3ee'],[1,'#fff7f0']])}${bgGrad('gdG',[[0,'#b9e3a0'],[1,'#86c97e']])}</defs>${bgFill('gdA')}<ellipse cx="60" cy="70" rx="34" ry="9" fill="#fff" opacity=".8"/><g><path d="M30 270Q36 190 62 140" stroke="#7a5238" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M62 140Q40 124 36 100" stroke="#7a5238" stroke-width="5" fill="none" stroke-linecap="round"/>${bgDots(40,5,70,160,9,17,'#ffb3cd',[.75,.95])}${bgDots(18,6,80,150,5,9,'#ff8fb8',[.7,.9])}</g><g><path d="M262 276Q256 196 232 150" stroke="#7a5238" stroke-width="8" fill="none" stroke-linecap="round"/>${bgDots(34,9,84,170,8,15,'#ffc2d6',[.75,.95])}${bgDots(14,10,96,160,5,8,'#ff8fb8',[.7,.9])}</g><path d="M0 262q80-20 150-6t150-8V360H0Z" fill="url(#bggdG)"/>${bgDots(22,13,266,350,2,3.4,'#fff',[.8,1])}${bgDots(30,14,0,330,1.6,3,'#ffb3cd',[.5,.9])}`,
+ library:()=>{const bk=['#b5524a','#4a6fa5','#d9a441','#5b8c5a','#8a5aa8','#c97b4a','#3f8a8c'];const row=(y,seed)=>{const r=bgRnd(seed);let x=6,s='';while(x<294){const w=7+r()*8,h=34+r()*16;s+=`<rect x="${x.toFixed(0)}" y="${(y-h).toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" rx="1.5" fill="${bk[Math.floor(r()*bk.length)]}"/>`;x+=w+1.5;}return s+`<rect x="0" y="${y}" width="300" height="6" fill="#5a3b24"/>`;};
+  return `<defs>${bgGrad('libW',[[0,'#7a5236'],[1,'#5c3b26']])}<radialGradient id="bglibL" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#ffd27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs>${bgFill('libW')}${row(66,21)}${row(132,22)}${row(198,23)}<rect y="262" width="300" height="98" fill="#6b4630"/><rect y="262" width="300" height="5" fill="#4a2f1d"/><rect width="300" height="360" fill="url(#bglibL)"/><g transform="translate(250 220)"><rect x="-2" y="0" width="4" height="46" fill="#3a2a1a"/><path d="M-18 0l8-26h20l8 26z" fill="#ffe2a0"/><ellipse cx="0" cy="0" rx="18" ry="4" fill="#fff4cf"/></g>`;},
+ sunset:()=>`<defs>${bgGrad('suA',[[0,'#ff9a6a'],[.5,'#ffb88a'],[1,'#ffe3b0']])}</defs>${bgFill('suA')}<circle cx="150" cy="190" r="52" fill="#fff2b8"/><circle cx="150" cy="190" r="74" fill="#fff2b8" opacity=".25"/><path d="M0 230l50-52 36 34 44-62 52 80 38-48 80 70V360H0Z" fill="#b25a7a"/><path d="M0 262l70-46 52 36 40-34 70 50 68-30V360H0Z" fill="#7a3f68"/><path d="M0 300q80-34 160-8t140-14V360H0Z" fill="#4a2a54"/><path d="M40 60q12-8 24 0q12-8 24 0M200 90q10-7 20 0q10-7 20 0" stroke="#7a3f68" stroke-width="2.4" fill="none" opacity=".6"/>`
+};
+const BG_COLOURS=[['blush','Blush','#fbe0ea','#f5b9d0'],['lilac','Lilac','#e6dcfb','#bfa8ef'],['mint','Mint','#d9f5e8','#9fdcc0'],['sky','Sky','#d8ecfb','#9fcdf2'],['butter','Butter','#fff2c4','#f6d77f'],['peach','Peach','#ffe2d2','#f8b497'],['plum','Plum','#4a2a54','#2b1736'],['slate','Slate','#394a5c','#1c2733']];
+const BG_LIST=[['none','Soft glow'],['beach','Beach'],['wardrobe','Walk-in wardrobe'],['night','Night sky'],['xmas','Christmas'],['garden','Blossom garden'],['library','Cosy library'],['sunset','Sunset hills']].concat(BG_COLOURS.map(c=>[c[0],c[1]]));
+const BGBY=Object.fromEntries(BG_LIST.map(b=>[b[0],b]));
+function bgSVG(id){if(!id||id==='none'||!BGBY[id])return '';let inner='';
+ if(BG_SCENES[id])inner=BG_SCENES[id]();
+ else{const c=BG_COLOURS.find(x=>x[0]===id);inner=`<defs>${bgGrad('c'+id,[[0,c[2]],[1,c[3]]])}</defs>${bgFill('c'+id)}<ellipse cx="150" cy="320" rx="120" ry="22" fill="#000" opacity=".08"/>`;}
+ return `<svg class="bgart" viewBox="0 0 300 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">${inner}</svg>`;}
 /* ================= personal space: profile, character, boutique, pets, orb, house ================= */
 const numOr=(x,d)=>typeof x==='number'&&isFinite(x)?x:d;
 const DECO=[['deco.lights','Fairy lights',150,'Twinkling lights along the Tea Room'],['deco.plant','Window plant',120,'A leafy plant in the Library'],['deco.samovar','Samovar',250,'A brass samovar for the Tea Room'],['deco.moon','Moon lamp',200,'A soft glow in My Room'],['deco.cactus','Cosy cactus',90,'A little cactus in the Review room'],['deco.beanbag','Bean bag',180,'A squishy seat in the Listen room'],['deco.globe','World globe',160,'A spinning globe in the Speak room'],['deco.bunting','Party bunting',140,'Pastel flags across My Room'],['deco.stars','Hanging stars',170,'A string of stars in the Listen room']];
@@ -5459,7 +5585,7 @@ function worldMe(m,num){m=m&&typeof m==='object'?m:{};const own={},pets={},deco=
  if(m.pets&&typeof m.pets==='object')Object.keys(m.pets).forEach(k=>{if(PETBY[k]&&m.pets[k])pets[k]=numOr(m.pets[k],1)||1;});
  if(m.deco&&typeof m.deco==='object')Object.keys(m.deco).forEach(k=>{if(DECOBY[k]&&m.deco[k])deco[k]=1;});
  PETS.forEach(p=>{if(p[4]==='start'&&!pets[p[0]])pets[p[0]]=1;});   /* the four starters are everyone's, added to whatever they already had */
- const av=avClean(m.av);const p1=PETBY[m.pet]&&pets[m.pet]?m.pet:'chi',pk=(k,ex)=>PETBY[m[k]]&&pets[m[k]]&&ex.indexOf(m[k])<0?m[k]:'',p2=pk('pet2',[p1]),p3=pk('pet3',[p1,p2]),p4=pk('pet4',[p1,p2,p3]);return {xmas:(m.xmas==='on'||m.xmas==='off')?m.xmas:'auto',av,own,pets,deco,pet:p1,slot2:!!m.slot2,pet2:p2,slot3:!!(m.slot3&&m.slot2),pet3:p3,slot4:!!(m.slot4&&m.slot3&&m.slot2),pet4:p4,cut:Math.max(-1e7,Math.min(1e7,num(m.cut,0))),sday:typeof m.sday==='string'?m.sday.slice(0,10):'',sruns:Math.max(0,Math.min(999,num(m.sruns,0))),spent:Math.max(0,num(m.spent,0)),orbs:Math.max(0,num(m.orbs,0)),pity:Math.max(0,Math.min(ORB_PITY,num(m.pity,0))),name:typeof m.name==='string'?m.name.slice(0,20):'',last:m.last&&PETBY[m.last.id]?{id:m.last.id,dup:!!m.last.dup,refund:Math.max(0,num(m.last.refund,0))}:null,vis:Math.max(0,num(m.vis,0)),bond:Math.max(0,Math.min(9999,num(m.bond,0))),bondDay:typeof m.bondDay==='string'?m.bondDay.slice(0,10):'',feedDay:typeof m.feedDay==='string'?m.feedDay.slice(0,10):'',feedDays:Math.max(0,Math.min(365,num(m.feedDays,0))),feedLog:Array.isArray(m.feedLog)?m.feedLog.filter(k=>typeof k==='string'&&k.length===10).slice(-45):[],learnDay:typeof m.learnDay==='string'?m.learnDay.slice(0,10):'',bondFloor:m.bondFloor!=null?Math.max(0,Math.min(99,num(m.bondFloor,0))):Math.floor(Math.max(0,Math.min(9999,num(m.bond,0)))/10),mythic:(()=>{const o={};if(m.mythic&&typeof m.mythic==='object')Object.keys(m.mythic).forEach(k=>{if(PETBY[k]&&m.mythic[k])o[k]=1;});return o;})()};}
+ const av=avClean(m.av);const p1=PETBY[m.pet]&&pets[m.pet]?m.pet:'chi',pk=(k,ex)=>PETBY[m[k]]&&pets[m[k]]&&ex.indexOf(m[k])<0?m[k]:'',p2=pk('pet2',[p1]),p3=pk('pet3',[p1,p2]),p4=pk('pet4',[p1,p2,p3]);return {xmas:(m.xmas==='on'||m.xmas==='off')?m.xmas:'auto',bg:BGBY[m.bg]?m.bg:'none',av,own,pets,deco,pet:p1,slot2:!!m.slot2,pet2:p2,slot3:!!(m.slot3&&m.slot2),pet3:p3,slot4:!!(m.slot4&&m.slot3&&m.slot2),pet4:p4,cut:Math.max(-1e7,Math.min(1e7,num(m.cut,0))),sday:typeof m.sday==='string'?m.sday.slice(0,10):'',sruns:Math.max(0,Math.min(999,num(m.sruns,0))),spent:Math.max(0,num(m.spent,0)),orbs:Math.max(0,num(m.orbs,0)),pity:Math.max(0,Math.min(ORB_PITY,num(m.pity,0))),name:typeof m.name==='string'?m.name.slice(0,20):'',last:m.last&&PETBY[m.last.id]?{id:m.last.id,dup:!!m.last.dup,refund:Math.max(0,num(m.last.refund,0))}:null,vis:Math.max(0,num(m.vis,0)),bond:Math.max(0,Math.min(9999,num(m.bond,0))),bondDay:typeof m.bondDay==='string'?m.bondDay.slice(0,10):'',feedDay:typeof m.feedDay==='string'?m.feedDay.slice(0,10):'',feedDays:Math.max(0,Math.min(365,num(m.feedDays,0))),feedLog:Array.isArray(m.feedLog)?m.feedLog.filter(k=>typeof k==='string'&&k.length===10).slice(-45):[],learnDay:typeof m.learnDay==='string'?m.learnDay.slice(0,10):'',bondFloor:m.bondFloor!=null?Math.max(0,Math.min(99,num(m.bondFloor,0))):Math.floor(Math.max(0,Math.min(9999,num(m.bond,0)))/10),mythic:(()=>{const o={};if(m.mythic&&typeof m.mythic==='object')Object.keys(m.mythic).forEach(k=>{if(PETBY[k]&&m.mythic[k])o[k]=1;});return o;})()};}
 worldReady=true;S.me=worldMe(S.me,numOr);
 /* Stars are the spending currency. XP still measures progress, but stars are earned on a slower, score-based scale:
    a perfect run pays roughly three times a scraped pass, and the same day's runs pay less after the sixth. S.me.cut is the
@@ -5694,14 +5820,14 @@ const ownedCount=()=>AV_SHOP.filter(i=>hasItem(i[0])).length;
 function meRow(ic,t,sub,attrs){return `<button class="merow" ${attrs}><span class="meic" aria-hidden="true">${ic}</span><span class="metx"><b>${t}</b><small>${sub}</small></span><span class="mego" aria-hidden="true">›</span></button>`;}
 function vMe(){worldAward();const n=ownedCount(),total=AV_SHOP.length,pc=Object.keys(S.me.pets).length;
  const done=doneCount(),words=ITEMS.filter(i=>atLeast(i.id,'recognised')).length;
- return `<section class="card mecard"><div class="mehead"><div class="mestage">${avatarSVG(S.me.av,'full')}${S.me.pet?`<div class="mepet">${petSVG(S.me.pet)}</div>`:''}</div><div class="meinfo"><label class="eyebrow" for="meName">Your name</label><input id="meName" class="tminput nm" maxlength="20" value="${esc(S.me.name||'')}" placeholder="Learner" autocomplete="off"><div class="stars big" aria-label="${stars()} stars">⭐ <b>${stars()}</b> <small>stars</small></div><p class="small muted">Stars come from real practice. They are never sold.</p></div></div>
+ return `<section class="card mecard"><div class="mehead"><div class="mestage">${bgSVG(S.me.bg)}${avatarSVG(S.me.av,'full')}${S.me.pet?`<div class="mepet">${petSVG(S.me.pet)}</div>`:''}</div><div class="meinfo"><label class="eyebrow" for="meName">Your name</label><input id="meName" class="tminput nm" maxlength="20" value="${esc(S.me.name||'')}" placeholder="Learner" autocomplete="off"><div class="stars big" aria-label="${stars()} stars">⭐ <b>${stars()}</b> <small>stars</small></div><p class="small muted">Stars come from real practice. They are never sold.</p></div></div>
  <div class="melist">${meRow('✂️','Edit Character','Girl or boy, hair, face, skin and eyes','data-act="edGo" data-tab="char"')}${meRow('👗','Wardrobe','Outfits, shoes, hats and extras · '+n+' of '+total+' special items owned','data-act="edGo" data-tab="outfit"')}${meRow('🐾','Pets','Choose a companion · '+pc+' of '+PETS.length+' discovered','data-act="goRoute" data-r="pets"')}${meRow('🛍️','Boutique','Spend Stars on clothes, dyes and house decorations','data-act="goRoute" data-r="shop"')}${meRow('🔮','Pet Discovery Orb','Open an orb for '+ORB_COST+' Stars. Odds shown first','data-act="goRoute" data-r="orb"')}${meRow('🏅','Achievements','See what you have unlocked','data-act="goRoute" data-r="progress"')}</div></section>
  <section class="card"><div class="eyebrow">Milestones</div><div class="sgrid">${statTile(done,'lessons done','of '+LESSONS.length)}${statTile(words,'words recognised','so far')}${statTile(streak(),'day streak','in a row')}</div><div class="row"><button class="btn alt grow" data-act="goRoute" data-r="session">Study history</button><button class="btn alt grow" data-act="goRoute" data-r="timer">Focus timer</button></div></section>
  <section class="card"><div class="eyebrow">Appearance</div><p class="muted small">The house, and every screen in Bunova, follows this.</p>${seg('setMode','mode',S.set.mode||'auto',[['auto','Match my device'],['light','☀ Day'],['dark','☾ Night']])}</section>`;}
 document.addEventListener('input',e=>{const a=e.target;if(a&&a.id==='meName'){S.me.name=a.value.slice(0,20);save();}});
 
 /* ---------- Edit Character and Wardrobe ---------- */
-const ED_TABS=[['char','Character','user'],['hair','Hair','hair'],['face','Face','smile'],['outfit','Wardrobe','shirt'],['shoes','Shoes','shoe'],['extras','Hats and extras','bow'],['items','Items','wand']];
+const ED_TABS=[['char','Character','user'],['hair','Hair','hair'],['face','Face','smile'],['outfit','Wardrobe','shirt'],['shoes','Shoes','shoe'],['extras','Hats and extras','bow'],['items','Items','wand'],['bg','Backdrop','picture']];
 const avHairOk=(id,g)=>avForG(AV_HAIR_ONLY,id,g||'f'),avFitOk=(id,g)=>avForG(AV_FIT_ONLY,id,g||'f');
 /* chosen style is always allowed; a few styles from the other side are offered under "More styles" */
 const avHairAny=(id,g)=>avHairOk(id,g)||(AV_HAIR_X[g||'f']||[]).includes(id),avFitAny=(id,g)=>avFitOk(id,g)||(AV_FIT_X[g||'f']||[]).includes(id);
@@ -5712,13 +5838,15 @@ function slotItems(slot,free,view){const cur=S.me.av[slot],g=S.me.av.g||'f',out=
  AV_SHOP.filter(i=>i[2]===slot).forEach(i=>{const id=i[0].split('.')[1],has=hasItem(i[0]);if(!has&&!okF(id))return;if(has)out.push(itemBtn(slot,id,i[1],view,cur,false));else if(i[8]||(i[6]?seasonOpen(i):shopAvailable(i[0])))out.push(itemBtn(slot,id,i[1],view,cur,true,i[3]||0));});
  return out.join('')+(more.length?`</div><div class="eyebrow edl">More styles</div><div class="itgrid">${more.join('')}`:'');}
 function vEdit(){worldAward();const t=ui.edTab||'char',a=S.me.av;const rail=ED_TABS.map(x=>`<button role="tab" aria-selected="${x[0]===t}" class="edtab${x[0]===t?' on':''}" data-act="edTab" data-v="${x[0]}" aria-label="${x[1]}" data-tip="${x[1]}">${ico(x[2])}</button>`).join('')+`<i class="edsep" aria-hidden="true"></i><button class="edtab" data-act="goRoute" data-r="pets" aria-label="Pets" data-tip="Pets">${ico('paw')}</button><button class="edtab" data-act="goRoute" data-r="shop" aria-label="Boutique" data-tip="Boutique">${ico('bag')}</button>`;
- let h=`<section class="card edcard"><div class="edstage"><div class="edav">${avatarSVG(a,'full')}</div><div class="edrail" role="tablist" aria-label="Customise">${rail}</div></div><div class="edpanel">`;
+ let h=`<section class="card edcard"><div class="edstage">${bgSVG(S.me.bg)}<div class="edav">${avatarSVG(a,'full')}</div><div class="edrail" role="tablist" aria-label="Customise">${rail}</div></div><div class="edpanel">`;
  const lab=s=>`<div class="eyebrow edl">${s}</div>`;
  if(t==='char'){const gv=g=>{const b=avClean(Object.assign({},a,{g,hs:g==='m'?'crop':'bun',fit:g==='m'?'shirt':'cardi'}));return `<button class="gcard${a.g===g?' on':''}" data-act="avGender" data-v="${g}" aria-pressed="${a.g===g}"><span class="gv">${avatarSVG(b,'bust')}</span><b>${g==='m'?'Boy':'Girl'}</b></button>`;};h+=lab('Character')+`<div class="gpick">${gv('f')}${gv('m')}</div><p class="small muted">Pick the look you like. You can change it any time, and everything you own stays yours.</p>`+lab('Skin tone')+`<div class="swrow">${AV_SKINS.map((c,i)=>swatchBtn('skin',i,a.skin,'Skin tone '+(i+1),c)).join('')}</div>`;}
  else if(t==='hair'){h+=lab('Hair style')+`<div class="itgrid">${AV_HAIR.filter(x=>avHairOk(x[0],a.g)).sort((p,q)=>((AV_HAIR_ONLY[p[0]]===(a.g||'f'))?0:1)-((AV_HAIR_ONLY[q[0]]===(a.g||'f'))?0:1)).map(x=>itemBtn('hs',x[0],x[1],'head',a.hs,false)).join('')}</div>`+lab('More styles')+`<div class="itgrid">${AV_HAIR.filter(x=>!avHairOk(x[0],a.g)&&(AV_HAIR_X[a.g||'f']||[]).concat(a.hs).includes(x[0])).map(x=>itemBtn('hs',x[0],x[1],'head',a.hs,false)).join('')}</div>`+lab('Fringe')+`<div class="itgrid">${AV_FRINGE.map(x=>itemBtn('fr',x[0],x[1],'head',a.fr,false)).join('')}</div>`+lab('Hair colour')+`<div class="swrow">${AV_HAIRC.map(c=>swatchBtn('hc',c[0],a.hc,c[1])).join('')}${Object.keys(AV_OMBRE).filter(k=>hasItem('hc.'+k)).map(k=>swatchBtn('hc','g:'+k,a.hc,AV_OMBRE[k][0],'linear-gradient('+AV_OMBRE[k][1]+','+AV_OMBRE[k][2]+')')).join('')}</div>`+(Object.keys(AV_OMBRE).some(k=>!hasItem('hc.'+k))?`<p class="small muted">Ombré dyes are in the <a href="#shop" data-act="goRoute" data-r="shop">Boutique</a>.</p>`:'');}
  else if(t==='face'){h+=lab('Skin tone')+`<div class="swrow">${AV_SKINS.map((c,i)=>swatchBtn('skin',i,a.skin,'Skin tone '+(i+1),c)).join('')}</div>`+lab('Eye style')+`<div class="itgrid">${AV_EYES.map(x=>itemBtn('eyes',x[0],x[1],'head',a.eyes,false)).join('')}</div>`+lab('Eye colour')+`<div class="swrow">${AV_EYEC.map(c=>swatchBtn('ec',c[0],a.ec,c[1])).join('')}</div>`+lab('Eye size')+`<div class="row">${AV_ESIZE.map(x=>`<button class="btn alt sm${a.es===x[0]?' on':''}" data-act="avSet" data-k="es" data-v="${x[0]}" aria-pressed="${a.es===x[0]}">${x[1]}</button>`).join('')}</div>`+lab('Mouth')+`<div class="itgrid">${AV_MOUTH.map(x=>itemBtn('mo',x[0],x[1],'head',a.mo,false)).join('')}</div>`+lab('Blush')+`<div class="itgrid">${AV_BLUSH.map(x=>itemBtn('bl',x[0],x[1],'head',a.bl,false)).join('')}</div>`;}
  else if(t==='outfit'){h+=lab('Outfit')+`<div class="itgrid">${slotItems('fit',AV_FITS,'full')}</div>`+lab('Main colour')+`<div class="swrow">${AV_FITC.map(c=>swatchBtn('fc',c,a.fc,'Colour')).join('')}</div>`+lab('Accent colour')+`<div class="swrow">${AV_FITC.map(c=>swatchBtn('fa',c,a.fa,'Accent')).join('')}</div>`;}
  else if(t==='shoes'){h+=lab('Shoes')+`<div class="itgrid">${slotItems('shoe',AV_SHOES,'full')}</div>`+lab('Colour')+`<div class="swrow">${AV_FITC.map(c=>swatchBtn('sc',c,a.sc,'Colour')).join('')}</div>`;}
+ else if(t==='bg'){const bb=id=>`<button class="bgb${(S.me.bg||'none')===id?' on':''}" data-act="bgSet" data-v="${id}" aria-pressed="${(S.me.bg||'none')===id}"><span class="bgt">${id==='none'?'<i class="bgnone"></i>':bgSVG(id)}</span><span class="itl">${esc(BGBY[id][1])}</span></button>`;
+  h+=lab('Scenes')+`<div class="bggrid">${BG_LIST.slice(0,8).map(x=>bb(x[0])).join('')}</div>`+lab('Colours')+`<div class="bggrid">${BG_LIST.slice(8).map(x=>bb(x[0])).join('')}</div><p class="small muted">The backdrop shows behind your character here and on your profile.</p>`;}
  else if(t==='items'){h+=lab('Hold something')+`<div class="itgrid">${AV_ITEMS.map(x=>itemBtn('it',x[0],x[1],'item',a.it,false)).join('')}</div><p class="small muted">Items sit in the character's right hand and work with every outfit.</p>`;}
  else{h+=lab('Hats and hair accessories')+`<div class="itgrid">${slotItems('hat',AV_HATS,'head')}</div>`+lab('Extras and jewellery')+`<div class="itgrid">${slotItems('acc',AV_ACCS,'bust')}</div>`;}
  h+=`</div><div class="row"><button class="btn alt grow" data-act="goRoute" data-r="shop">Boutique</button><button class="btn grow" data-act="goRoute" data-r="me">Done</button></div></section>`;return h;}
@@ -5801,6 +5929,7 @@ const orbSVG=()=>`<svg viewBox="0 0 200 200" class="orbsvg" role="img" aria-labe
 function worldAct2(act,d){switch(act){
  case 'edGo':ui.edTab=d.tab||'char';navigate('edit');return true;
  case 'edTab':ui.edTab=d.v;render();return true;
+ case 'bgSet':if(BGBY[d.v]){S.me.bg=d.v;save();render();}return true;
  case 'avGender':{const g=d.v==='m'?'m':'f',t=Object.assign({},S.me.av);if(t.g===g)return true;t.g=g;if(!avHairOk(t.hs,g))t.hs=g==='m'?'tcrop':'bun';t.fr='auto';if(!avFitOk(t.fit,g)){t.fit=g==='m'?'shirt':'cardi';}S.me.av=avClean(t);save();render();return true;}
  case 'avSet':{const k=d.k;if(!['skin','hs','hc','eyes','ec','fit','fc','fa','shoe','sc','hat','acc','it','fr','es','mo','bl'].includes(k))return true;const v=k==='skin'?+d.v:d.v,t=Object.assign({},S.me.av);t[k]=v;const c=avClean(t),ok=c[k]===v||(k==='skin'&&c.skin===v);if(!ok)return true;
   const slotId={fit:'fit.'+v,hat:'hat.'+v,acc:'acc.'+v,shoe:'shoe.'+v,hc:String(v).startsWith('g:')?'hc.'+String(v).slice(2):null}[k];if(slotId&&AVSH[slotId]&&!hasItem(slotId))return true;S.me.av=c;save();render();return true;}
@@ -7817,6 +7946,46 @@ function langViewB(route){const v=langView(route);if(!v)return v;
  if(LG.run||(LX.quiz&&!LX.quiz.done&&((route==='read'&&LX.story.id)||(route==='learn'&&LX.gram.id)))||LX.sh)return v;
  const k=AREA_ROOM[route],n=AREA_NAME[route],nat=(LX_AREA[LS.cur]||{})[route];if(!k||!n||typeof STRIP_SVG==='undefined'||!nat||LG.lid&&route==='learn')return v;
  return `<div class="areabn" data-area="${route}">${(typeof xmasOn==='function'&&xmasOn()&&typeof houseTint==='function')?houseTint(STRIP_SVG[k][isNight()?'night':'day'],isNight()):STRIP_SVG[k][isNight()?'night':'day']}<div class="areabn-t"><b>${n[0]}</b><span class="ru">${nat}</span></div></div>`+v;}
+/* ---------- Today's plan: a short, logical checklist for the day, ticked off as you finish each part ---------- */
+const PLAN_KEY='bunova.plan.v1';
+let PLAN=(()=>{try{const o=JSON.parse(localStorage.getItem(PLAN_KEY)||'{}');return o&&typeof o==='object'?o:{};}catch(e){return {};}})();
+const planSave=()=>{try{localStorage.setItem(PLAN_KEY,JSON.stringify(PLAN));}catch(e){}};
+/* which finished activity counts for which step */
+const PLAN_MAP={plan:'review',flash:'review',mixed:'review',targeted:'review',visual:'review',place:'review',lesson:'learn',listen:'listen',episode:'listen',sounds:'listen',read:'listen',talk:'speak',shadow:'speak',audio:'audio'};
+function planDay(){const d=dkey(Date.now());if(PLAN.d!==d)PLAN={d,done:{},len:0,steps:null,bonus:0};if(!PLAN.done)PLAN.done={};return PLAN;}
+function planTick(k){const id=PLAN_MAP[k];if(!id)return;const p=planDay();if(p.done[id])return;p.done[id]=Date.now();planSave();
+ try{if(p.steps&&p.steps.length&&p.steps.every(s=>p.done[s])&&!p.bonus){p.bonus=1;planSave();S.xp+=15;save();toast('Plan complete. +15 XP');}}catch(e){}}
+const PLAN_N={5:8,10:12,20:16,30:20};
+const PLAN_BASE={5:['review','listen'],10:['review','learn','speak'],20:['review','learn','listen','speak'],30:['review','learn','audio','listen','speak']};
+function planTalk(){const un=TALKS.filter(sc=>talkUnlocked(sc));if(!un.length)return null;return un.find(sc=>!S.talk[sc.id])||un.slice().sort((a,b)=>((S.talk[a.id]||{}).best||0)-((S.talk[b.id]||{}).best||0))[0];}
+function planAvail(id){if(id==='learn')return !!nextLesson();if(id==='audio')return !!aaNextLesson();if(id==='speak')return !!planTalk()||shadowTasksFromSeen(2).length>0;
+ if(id==='review')return ITEMS.some(i=>S.cards[i.id]&&S.cards[i.id].seen)||ITEMS.some(i=>isDue(i.id))||true;return true;}
+function planStep(id){const m=S.set.len||10,due=ITEMS.filter(i=>isDue(i.id)).length,N=PLAN_N[m]||12,weak=weakestSkill();
+ const s={id,done:!!planDay().done[id]};
+ if(id==='review'){const n=Math.min(Math.max(due,0),N);s.ic='shuffle';s.t=n?'Review '+n+' word'+(n>1?'s':'')+' that are due':'Warm up with what you know';s.sub='Answer from memory before you look. Reviewing just before you forget is the quickest way to keep words.';s.min=Math.max(3,Math.round(N/3));s.act='planReview';s.btn='Start';}
+ else if(id==='learn'){const nx=nextLesson();s.ic='book';s.t=nx?'Lesson '+(LESSONS.indexOf(nx)+1)+': '+nx.t:'Lesson';s.sub='New material in small steps, then used straight away.';s.min=8;s.act='openLesson';s.data={id:nx?nx.id:''};s.btn='Open';}
+ else if(id==='audio'){const l=aaNextLesson();s.ic='headphones';s.t=l?'Guided audio: '+l.title:'Guided audio';s.sub='Speak out loud. A narrator guides you, then you answer in the silence. Hands-free.';s.min=l?Math.round(l.est/60):13;s.act='planAudio';s.data={id:l?l.id:''};s.btn='Play';}
+ else if(id==='listen'){const e=typeof listenNext==='function'?listenNext():null;s.ic='headphones';s.t=e?'Listen: '+e.t:'Listening practice';s.sub=weak==='listening'?'Listening is your weakest skill right now, so this one matters most today.':'Understand the main idea first. You do not need every word.';s.min=6;if(e){s.act='epStart';s.data={id:e.id};}else{s.act='lStart';}s.btn='Listen';}
+ else{const sc=planTalk();s.ic='mic';s.min=5;s.sub=weak==='speaking'?'Speaking is your weakest skill right now, so this one matters most today.':'Say your answers out loud. Meaning matters more than perfect wording.';
+  if(sc){s.t='Conversation: '+sc.t;s.act='tOpen';s.data={id:sc.id};s.btn='Talk';}else{s.t='Say it aloud';s.act='planSpeak';s.btn='Start';}}
+ return s;}
+function planSteps(){const p=planDay(),m=S.set.len||10;
+ if(!p.steps||p.len!==m){p.steps=(PLAN_BASE[m]||PLAN_BASE[10]).filter(planAvail);p.len=m;planSave();}
+ const out=p.steps.map(planStep);const nxt=out.find(s=>!s.done);if(nxt)nxt.next=true;return out;}
+function planHTML(){const st=planSteps();if(!st.length)return '';const n=st.length,d=st.filter(s=>s.done).length,pc=Math.round(d/n*100),all=d===n,mins=st.filter(s=>!s.done).reduce((a,s)=>a+s.min,0),nx=st.find(s=>s.next);
+ const dat=s=>Object.keys(s.data||{}).map(k=>' data-'+k+'="'+esc(s.data[k])+'"').join('');
+ return `<section class="card tplan plan"><div class="row sp"><div><div class="eyebrow">Today's plan</div><h2>${all?'All done. Well done!':d+' of '+n+' done'}</h2><p class="small muted">${all?'Anything else you do today is a bonus.':'About '+mins+' minutes left. One step at a time, in this order.'}</p></div><div class="gring sm" style="--p:${pc}"><span>${ico(all?'trophy':'target')}</span></div></div>
+ <ol class="psteps">${st.map(s=>`<li><button class="pstep${s.done?' done':''}${s.next?' next':''}" data-act="${s.act}"${dat(s)}><span class="pchk" aria-hidden="true">${s.done?ico('check'):ico(s.ic)}</span><span class="grow"><b>${esc(s.t)}</b><small>${esc(s.sub)}</small></span><span class="pmin">${s.min} min</span></button></li>`).join('')}</ol>
+ ${nx?`<button class="btn big" data-act="${nx.act}"${dat(nx)}>Next: ${esc(nx.t)}</button>`:''}
+ <details class="how"><summary>Change how long you study</summary><div class="seg" role="group" aria-label="Session length">${[5,10,20,30].map(m=>`<button data-act="setLen" data-v="${m}" aria-pressed="${S.set.len===m}">${m} min<small>${LEN_LABEL[m]}</small></button>`).join('')}</div>
+ <p class="small muted">The plan changes with your length and your results: due words first, then something new, then listening and speaking.</p><button class="btn alt" data-act="startPlan">Or do one mixed ${S.set.len}-minute session</button></details></section>`;}
+function planAct(act,d){
+ if(act==='planReview'){const m=S.set.len||10,N=PLAN_N[m]||12;let ids=dueSorted().slice(0,N);if(ids.length<N)practiceIds(null,N).forEach(id=>{if(ids.length<N&&!ids.includes(id))ids.push(id);});
+  if(!ids.length){toast('Learn a few words first, then reviews appear here.');return true;}
+  if(startRun({title:"Today's review",tasks:shuffle(ids.map(id=>itemTask(id,step(id)>=2?'card-p':'card-r'))),mode:'mixed',kind:'flash'})){render();top();}return true;}
+ if(act==='planAudio'){const l=AA_BY[d.id];if(!l)return true;ui.route='read';setHash('read');ui.lesson=null;aaOpen(l.id,(AAS.l[l.id]&&AAS.l[l.id].i>0&&!AAS.l[l.id].done)?'resume':'start');return true;}
+ if(act==='planSpeak'){const t=shadowTasksFromSeen(4);if(!t.length){toast('Learn a few words first.');return true;}if(startRun({title:'Say it aloud',tasks:t,mode:'mixed',kind:'shadow'})){render();top();}return true;}
+ return false;}
 
 /* ---------- rewards: sound and confetti ---------- */
 let AC=null;
@@ -7854,7 +8023,7 @@ function render(){
  paintAudio();if(ui.aa&&typeof aaPaint==='function')aaPaint();worldAfterRender();langPaint();langAfterRender();if(ui.route==='today'&&!ui.run)houseLife();
  if(ui.run&&!ui.run.done){const a=$('#ans');if(a&&!a.disabled){try{const k=ansSel&&ansSel[2]===a.value?ansSel:null;a.focus({preventScroll:true});const n=a.value.length;a.setSelectionRange(k?Math.min(k[0],n):n,k?Math.min(k[1],n):n);}catch(e){}}}
 }
-function top(){try{window.scrollTo(0,0);}catch(e){}}
+function top(){try{window.scrollTo(0,0);document.body.scrollTo(0,0);}catch(e){}}
 let skipHash=false;
 function setHash(r){try{if(location.hash!=='#'+r){skipHash=true;location.hash=r;}}catch(e){}}
 function routeNow(){const h=(location.hash||'').replace('#','');return ROUTES.includes(h)?h:'today';}
@@ -7872,16 +8041,15 @@ function check(){const r=ui.run,t=cur(),st=r.st;if(st.checked)return;let val;
  commit(t,evalTask(t,val),val);sfx(ui.run.st.ok?'coin':'no');render();}
 function afterCheckScroll(){const f=document.querySelector('.fb');if(f&&f.scrollIntoView){try{f.scrollIntoView({block:'nearest',behavior:'smooth'});}catch(e){}}}
 function endRun(){ui.run=null;stopAudio();render();top();}
-function startFlash(){const p=ui.prac,pool=ITEMS.filter(topicFilter(p.col,p.topic));if(!pool.length)return;
+function startFlash(){const p=ui.prac,pp=practicePool(topicFilter(p.col,p.topic),p.size,.2),pool=pp.core.concat(pp.stretch);if(!pool.length)return;
  if(S.set.fo==='shuf'){const tasks=shuffle(pool).slice(0,p.size).map(i=>itemTask(i.id,p.dir==='recog'?'card-r':p.dir==='recall'?'card-p':(step(i.id)>=2?'card-p':'card-r')));
   startRun({title:'Flashcards (shuffled)',tasks,mode:'mixed',kind:'flash'});return;}
  const due=pool.filter(i=>isDue(i.id)).sort((a,b)=>S.cards[a.id].due-S.cards[b.id].due),fresh=pool.filter(i=>isNew(i.id)),rest=shuffle(pool.filter(i=>!isDue(i.id)&&!isNew(i.id))).sort((a,b)=>mast(a.id)-mast(b.id));
  const ids=due.concat(fresh.slice(0,Math.max(3,Math.ceil(p.size/3))),rest).map(i=>i.id).filter((x,i,a)=>a.indexOf(x)===i).slice(0,p.size);
  const tasks=ids.map(id=>{const k=p.dir==='recog'?'card-r':p.dir==='recall'?'card-p':(step(id)>=2?'card-p':'card-r');return itemTask(id,k);});
  startRun({title:'Flashcards',tasks:shuffle(tasks),mode:'mixed',kind:'flash'});}
-function startListen(){const p=ui.prac,pool=ITEMS.filter(topicFilter(p.col,p.topic));
- const ids=shuffle(pool).sort((a,b)=>(S.cards[a.id]?0:1)-(S.cards[b.id]?0:1)||mast(a.id)-mast(b.id)).slice(0,p.size);
- const tasks=ids.map((it,k)=>itemTask(it.id,k%3===2&&itemKinds(it.id).includes('dict')?'dict':'listen'));
+function startListen(){const p=ui.prac,ids=practiceIds(topicFilter(p.col,p.topic),p.size,(a,b)=>(S.cards[a.id]?0:1)-(S.cards[b.id]?0:1)||mast(a.id)-mast(b.id));
+ const tasks=ids.map((id,k)=>itemTask(id,k%3===2&&itemKinds(id).includes('dict')?'dict':'listen'));
  startRun({title:'Listening practice',tasks,mode:'mixed',kind:'listen'});}
 function startProduce(){const p=ui.prac;let ids=knownNotMade();if(ids.length<6){const seen=ITEMS.filter(i=>S.cards[i.id]&&S.cards[i.id].seen&&topicFilter(p.col,p.topic)(i)).map(i=>i.id);ids=ids.concat(shuffle(seen.filter(id=>!ids.includes(id))));}
  if(ids.length<1){toast('Learn a few words first, then production drills will unlock.');return;}
@@ -7894,6 +8062,7 @@ document.addEventListener('click',e=>{
  if(worldAct(act,d))return;
  if(langAct(act,d))return;
  if(aaAct(act,d))return;
+ if(planAct(act,d))return;
  const r=ui.run;
  switch(act){
  case 'say':SAYLANG=d.l||'';try{say(d.t,!!d.slow,false,d.who||undefined);}finally{SAYLANG='';}return;
