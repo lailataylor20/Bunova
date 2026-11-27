@@ -812,6 +812,32 @@ header.top .medal{width:34px;height:34px}
 .lflag{display:inline-block;width:1.7em;height:1.19em;vertical-align:-.2em;border-radius:4px}#tLangFlag .lflag{width:24px;height:17px;vertical-align:middle;margin-top:-4px}.langmenu .lf .lflag{width:34px;height:24px}
 @media (max-width:979px){.today>.tcol:nth-child(2){order:-1}}
 .lic{width:24px;height:24px;display:block;filter:drop-shadow(0 0 1px rgba(255,255,255,.75))}.lic.inl{display:inline-block;width:30px;height:30px;vertical-align:-6px;margin-right:4px}.lic.sm{display:inline-block;width:18px;height:18px;vertical-align:-4px;margin-right:4px}.num .lic{margin:auto}
+.lxb{max-width:92%;padding:10px 12px;border-radius:16px;margin:8px 0;border:1px solid var(--line)}
+.lxb.them{background:var(--blue-soft);border-top-left-radius:4px;margin-right:auto}
+.lxb.me{background:var(--good-soft);border-top-right-radius:4px;margin-left:auto;text-align:right}
+.lxin{gap:8px;align-items:center;margin:8px 0}.lxtext{flex:1;min-width:0;font:inherit;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.lxlisten{color:var(--accent);font-weight:700}.lxrules{margin:0;padding-left:20px;line-height:1.55}.lxrules li{margin:6px 0}
+.btn.mic.on{background:var(--mic-on,var(--accent));color:#fff}
+
+/* ---- raised, 3D-style boxes ---- */
+.gbar{display:flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;margin:0 0 8px;border-radius:16px;background:var(--surface);border:1.5px solid var(--line);border-bottom:3px solid color-mix(in srgb,var(--line) 60%,var(--accent));box-shadow:0 8px 14px -10px rgba(96,64,128,.4),inset 0 1.5px 0 rgba(255,255,255,.8);font-size:.98rem;line-height:1.2}
+.gbar .gic{display:inline-flex;width:24px;height:24px}.gbar svg{width:24px;height:24px}
+:root .card:not(.flat){border:1.5px solid var(--line);border-bottom:4px solid color-mix(in srgb,var(--line) 55%,var(--accent));box-shadow:0 14px 22px -16px rgba(96,64,128,.5),inset 0 1.5px 0 rgba(255,255,255,.85)}
+:root .card.flat{border:1.5px solid var(--line);border-bottom:3px solid var(--line);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6)}
+:root .les{border:1.5px solid var(--line);border-bottom:4px solid color-mix(in srgb,var(--line) 60%,var(--accent));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8),0 6px 10px -8px rgba(96,64,128,.4)}
+:root .les:active,:root .node:active{transform:translateY(2px);border-bottom-width:2px}
+:root .les.next{border-color:var(--accent);border-bottom-color:var(--accent-sh,var(--accent))}
+:root .tstats .ts,:root .lxb{border-bottom-width:3px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7)}
+:root .opt{border-bottom-width:4px}
+:root .num{box-shadow:inset 0 -3px 0 rgba(0,0,0,.14),inset 0 2px 0 rgba(255,255,255,.4)}
+:root .node .disc{box-shadow:0 6px 0 rgba(0,0,0,.16),inset 0 3px 0 rgba(255,255,255,.35)}
+:root .lvl .banner{box-shadow:0 5px 0 rgba(0,0,0,.14),inset 0 2px 0 rgba(255,255,255,.3)}
+:root .card.hero{background-image:linear-gradient(160deg,color-mix(in srgb,var(--soft) 70%,transparent),transparent 60%)}
+:root[data-theme="dark"] .gbar,:root[data-theme="dark"] .card:not(.flat),:root[data-theme="dark"] .les{border-bottom-color:#100D22;box-shadow:0 14px 22px -14px rgba(0,0,0,.75),inset 0 1.5px 0 rgba(255,255,255,.09)}
+:root[data-theme="dark"] .card.flat{border-bottom-color:#100D22;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.06)}
+:root[data-theme="dark"] .les.next{border-bottom-color:var(--accent-sh,var(--accent))}
+:root[data-theme="dark"] .tstats .ts,:root[data-theme="dark"] .lxb{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.07)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gbar,:root:not([data-theme="light"]) .card:not(.flat),:root:not([data-theme="light"]) .les{border-bottom-color:#100D22;box-shadow:0 14px 22px -14px rgba(0,0,0,.75),inset 0 1.5px 0 rgba(255,255,255,.09)}:root:not([data-theme="light"]) .card.flat{border-bottom-color:#100D22;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.06)}:root:not([data-theme="light"]) .les.next{border-bottom-color:var(--accent-sh,var(--accent))}}
 /*END-BUNOVA-SKIN*/
 </style>
 </head><body>
@@ -2385,12 +2411,15 @@ const vOf=t=>(hv(String(t))&1)?'m':'f';      /* the same text always gets the sa
 const opp=w=>w==='m'?'f':'m';
 function pickVoice(text,who){if(who&&who[0]==='!')return who[1];const p=S.set.vp;if(p==='m')return 'm';if(p==='f')return who==='g'?'g':'f';return who||vOf(text);}
 const audioUrl=(text,v,slow)=>AUDIO_URL+'?v='+v+'&s='+(slow?1:0)+(SAYLANG?'&l='+SAYLANG:'')+'&t='+encodeURIComponent(text);
-function fetchAudio(text,v,slow){const u=audioUrl(text,v,slow);
- if(!aCache.has(u)){const p=fetch(u).then(async r=>{
+/* a clip that has not arrived after 7 seconds is abandoned and asked for again once, so one stalled request can never leave a question stuck on "getting the voice ready" */
+function fetchBlob(u,tries){const ac=typeof AbortController!=='undefined'?new AbortController():null;let to=setTimeout(()=>{if(ac)ac.abort();},7000);
+ return fetch(u,ac?{signal:ac.signal}:undefined).then(async r=>{
    if(!r.ok){let info=null;try{info=await r.json();}catch(e){}const e=new Error('voice '+r.status);e.status=r.status;e.info=info;throw e;}
    const ct=(r.headers.get('content-type')||'').toLowerCase();
    if(!ct.startsWith('audio')){const e=new Error('not audio');e.status=200;e.notAudio=ct||'unknown';throw e;}
-   return r.blob();}).then(b=>URL.createObjectURL(b));p.catch(()=>aCache.delete(u));aCache.set(u,p);}
+   return r.blob();}).then(b=>{clearTimeout(to);return b;}).catch(err=>{clearTimeout(to);if(tries>0&&err.status===undefined)return fetchBlob(u,tries-1);throw err;});}
+function fetchAudio(text,v,slow){const u=audioUrl(text,v,slow);
+ if(!aCache.has(u)){const p=fetchBlob(u,1).then(b=>URL.createObjectURL(b));p.catch(()=>aCache.delete(u));aCache.set(u,p);}
  return aCache.get(u);}
 /* what went wrong with the voice, in plain words (never the key) */
 function voiceProblem(err){const st=err&&err.status,i=(err&&err.info)||{};
@@ -2845,9 +2874,9 @@ function fbHTML(t,st){const res=st.res||{},ok=st.ok;
  const ru=!(t.k==='read'||(t.k==='pick'&&!t.optRu&&t.k!=='pick'));
  const showAns=!ok||res.close;const isRu=!(t.k==='read'||t.k==='listen'||(t.k==='pick'&&!t.optRu)||t.k==='stress');
  return `<div class="fb ${ok?'good':'bad'}" role="status"><div class="fbh"><span class="fbi">${ok?ICON.check:'!'}</span><b>${ok?(res.close?'Almost! Check the spelling':(st.pr=st.pr||((ui.run.combo>=3?ui.run.combo+' in a row! 🔥':PRAISE[Math.floor(Math.random()*PRAISE.length)]))))+'':'Not quite. You will get it!'}</b>${ok&&!t.retry?'<span class="xpop">+10 XP</span>':''}</div>
- ${!ok?`<div class="yours">Your answer: <b${typeof st.val==='string'||Array.isArray(st.val)?` lang="${t.k==='read'||(t.k==='pick'&&!t.optRu)||t.k==='listen'?'en':'ru'}"`:''}>${(()=>{const v=showVal(t,st.val);return v&&String(v).trim()?esc(v):'<i>No answer</i>';})()}</b></div>`:''}
+ ${!ok?`<div class="yours">Your answer: <b${typeof st.val==='string'||Array.isArray(st.val)?` lang="${t.k==='read'||(t.k==='pick'&&!t.optRu)||t.k==='listen'?'en':'ru'}"`:''}>${(()=>{const v=showVal(t,st.val);return v&&String(v).trim()?esc(v):'<i>No answer</i>';})()}</b>${isRu&&(t.k==='pick'||t.k==='tiles')&&String(showVal(t,st.val)||'').trim()?` <button class="ib sm" data-act="say" data-t="${esc(showVal(t,st.val))}" aria-label="Play your answer">${ICON.play}</button>`:''}</div>`:''}
  ${showAns?`<div class="${ok?'':'right'}">${ok?'Exact form':'Correct answer'}: <b class="${isRu?'ru':''}" lang="${isRu?'ru':'en'}">${esc(res.ans)}</b> ${isRu?`<button class="ib sm" data-act="say" data-t="${esc(res.ans)}"${t.k==='tiles'&&t.say?' data-who="'+opp(vOf(t.say))+'"':''} aria-label="Play correct answer">${ICON.play}</button>`:''}</div>`:''}
- ${t.k==='cloze'&&!t.conj&&String(t.q).includes('___')?(()=>{const full=String(t.q).replace('___',String(t.ans).split('|')[0]);return `<div class="row sp small"><span>Hear the whole sentence</span><span class="row nowrap">${sayBtns(full)}</span></div>`;})():''}
+ ${t.k==='cloze'&&!t.conj&&String(t.q).includes('___')?(()=>{const full=String(t.q).replace(/\s*\([^)]*\)\s*$/,'').replace('___',String(t.ans).split('|')[0]);return `<div class="row sp small"><span>Hear the whole sentence</span><span class="row nowrap">${sayBtns(full)}</span></div>`;})():''}
  ${t.k==='tiles'&&t.en&&!t.say?`<div class="small muted">${esc(t.en)}</div>`:''}${!ok&&t.k==='tiles'?'<div class="small muted">Russian word order is flexible, but this is the most neutral order.</div>':''}
  ${!ok&&t.note?`<div class="small">${esc(t.note)}</div>`:''}
  ${t.after?t.after(st):''}
@@ -2896,10 +2925,10 @@ function flipEnd(){const f=ui.flip;f.phase='end';f.score=Math.max(5,30-(f.moves-
 
 /* ---------- speaking: microphone (browser speech recognition), conversation partner, shadowing ---------- */
 const SRC=(typeof window!=='undefined'&&(window.SpeechRecognition||window.webkitSpeechRecognition))||null;
-let recog=null;
+let recog=null,MIC_LANG='';
 /* Listen once in Russian. onText(alternatives[]) gets what was heard; onState(state, info) reports listening / interim / error / nothing. */
 function micListen(onText,onState){if(!SRC)return false;stopAudio();try{if(recog)recog.abort();}catch(e){}
- let r;try{r=new SRC();}catch(e){return false;}recog=r;r.lang='ru-RU';r.interimResults=true;r.maxAlternatives=4;r.continuous=false;let alts=null,interim='',over=false,wd=0,hard=0;
+ let r;try{r=new SRC();}catch(e){return false;}recog=r;r.lang=MIC_LANG||'ru-RU';r.interimResults=true;r.maxAlternatives=4;r.continuous=false;let alts=null,interim='',over=false,wd=0,hard=0;
  /* finish exactly once, whatever the browser does: some phones never send "end" */
  const finish=(kind,info)=>{if(over)return;over=true;clearTimeout(wd);clearTimeout(hard);if(recog===r)recog=null;try{r.abort();}catch(e){}
   if(kind==='error')onState('error',info);else if(alts&&alts.length)onText(alts);else if(interim)onText([interim]);else onState('nothing','');};
@@ -3295,7 +3324,7 @@ function listenAbility(){const a=tagAcc(['listen','stress']),pc=a.acc==null?null
  return {lv,acc:a.acc,n:a.n,pc,why};}
 function listenNext(){const ab=listenAbility();for(let k=ab.lv;k>=1;k--){const c=EPISODES2.filter(e=>e.lvl===k&&!lsDone(e)&&lsReady(e)).sort((x,y)=>lsIdx(x)-lsIdx(y));if(c.length)return c[0];}return null;}
 function lsRow(e,rec){const d=S.eps[e.id],ready=lsReady(e);
- return `<button class="les${rec?' next':''}" data-act="epStart" data-id="${e.id}"><span class="num${d?' done':''}">${d?'✓':e.kind==='story'?'📖':'🎧'}</span><span class="grow"><b>${esc(e.t)}</b>${rec?' <span class="tag">Suggested</span>':''}<br><span class="small muted">${esc(e.theme)} · ${d?'Best score '+d.s+'%':ready?(e.kind==='story'&&e.parts?'about '+epMinutes(e)+' min · '+e.parts.length+' scenes':e.lines.length+' lines'):'best after lesson '+(lsIdx(e)+1)}</span></span></button>`;}
+ return `<button class="les${rec?' next':''}" data-act="epStart" data-id="${e.id}"><span class="num${d?' done':''}">${d?'✓':e.kind==='story'?ruIc(4):(LESSONS.findIndex(l=>l.id===e.lid)>=0?ruIc(LESSONS.findIndex(l=>l.id===e.lid)+1):ruIc(0))}</span><span class="grow"><b>${esc(e.t)}</b>${rec?' <span class="tag">Suggested</span>':''}<br><span class="small muted">${esc(e.theme)} · ${d?'Best score '+d.s+'%':ready?(e.kind==='story'&&e.parts?'about '+epMinutes(e)+' min · '+e.parts.length+' scenes':e.lines.length+' lines'):'best after lesson '+(lsIdx(e)+1)}</span></span></button>`;}
 function listenHubHTML(){const ab=listenAbility(),nx=listenNext();
  const bars=[1,2,3,4].map(k=>{const all=EPISODES2.filter(e=>e.lvl===k),d=all.filter(lsDone).length;return `<div class="lsbar${k===ab.lv?' on':''}"><b>${k}</b><span>${esc(LISTEN_LV[k][0])}</span><i style="--p:${all.length?Math.round(d/all.length*100):0}%"></i><small>${d}/${all.length}</small></div>`;}).join('');
  let h=`<section class="card">${buniBanner('listen','Understand the main idea first. You do not need every word.')}<h1>Listen</h1><div class="eyebrow">Your listening path · Level ${ab.lv} · ${esc(LISTEN_LV[ab.lv][0])}</div><p>${esc(ab.why)}</p><p class="small muted">${esc(LISTEN_LV[ab.lv][1])}</p>
@@ -3378,7 +3407,7 @@ function vToday(){
   <button class="btn big" data-act="startPlan">Start session</button></section>`;
  else if(!journeyHTML())a+=`<section class="card tplan"><h2>Welcome to Bunova</h2><p class="muted">Start with the course. As you learn, this page builds a daily session from what is due, what you find hard and what to learn next.</p>${nx?`<button class="btn big" data-act="openLesson" data-id="${nx.id}">Start Lesson ${LESSONS.indexOf(nx)+1}: ${esc(nx.t)}</button>`:''}</section>`;
  a+=hubHTML();
- c+=houseHTML(true);
+ c+=greetBar()+houseHTML(true);
  const tp=tipCurrent(),cr=coachHTML();
  c+=tFold('session','flame',"Today's session",`${l.rec} recalled · ${l.nw} new · ${fmtMin(l.sec)} focused`,sessionCardHTML());
  if(cr)c+=tFold('coach','target','Your coach','What to practise and how you are improving',cr);
@@ -3564,7 +3593,7 @@ function vRead(){
  const eps=listenHubHTML()+`<section class="card"><h2>Episodes by lesson</h2><p class="muted">One short audio episode for each lesson. Listen for the general meaning first, answer a few questions, then read the transcript, practise useful lines and reply yourself.</p></section>`+
  LEVELS.map(([L])=>{const es=EPISODES.filter(e=>!e.kind&&(LESSONS.find(l=>l.id===e.lid)||{}).lvl===L);if(!es.length)return '';
   return `<section class="card"><div class="eyebrow">Episodes · ${L}</div><div class="list">${es.map(e=>{const d=S.eps[e.id],li=LESSONS.findIndex(l=>l.id===e.lid),ready=lessonDone(LESSONS[li]);
-   return `<button class="les" data-act="epStart" data-id="${e.id}"><span class="num${d?' done':''}">${d?'✓':'🎧'}</span><span class="grow"><b>${esc(e.t)}</b><br><span class="small muted">${d?'Best score '+d.s+'%':'Goes with lesson '+(li+1)+(ready?' · ready':' · best after that lesson')}</span></span></button>`;}).join('')}</div></section>`;}).join('');
+   return `<button class="les" data-act="epStart" data-id="${e.id}"><span class="num${d?' done':''}">${d?'✓':ruIc(li+1)}</span><span class="grow"><b>${esc(e.t)}</b><br><span class="small muted">${d?'Best score '+d.s+'%':'Goes with lesson '+(li+1)+(ready?' · ready':' · best after that lesson')}</span></span></button>`;}).join('')}</div></section>`;}).join('');
  return eps+`<section class="card">${buniBanner('read','Read a little every day. Tap any word you do not know, then read the line again without help.')}<h1>Reading</h1><p class="muted">Short dialogues and texts that grow from simple to natural Russian. Listen first, tap any word for its meaning, reveal translations only when you need them.</p></section>`+
  lv.map(L=>`<section class="card"><div class="eyebrow">${L}</div><div class="list">${READING.filter(p=>p.lvl===L).map(p=>{const d=S.read[p.id];return `<button class="les" data-act="openPassage" data-id="${p.id}"><span class="num${d?' done':''}">${d?ico('check'):ico('book')}</span><span class="grow"><b>${esc(p.t)}</b><br><span class="small muted">${d?'Best score '+d.s+'%':p.lines.length+' lines · pairs with lesson '+(LESSONS.findIndex(l=>l.id===p.need)+1)}</span></span></button>`;}).join('')}</div></section>`).join('');}
 function vPassage(){const pg=READING.find(p=>p.id===ui.passage),hide=!!ui.hideText;
@@ -3749,16 +3778,16 @@ const AV_HAIRC=[['#2A1D22','Black'],['#4A2F2A','Dark brown'],['#7A4B35','Brown']
 const AV_OMBRE={rosewave:['Rose wave','#F4A8C4','#BBA4E3'],aurora:['Aurora','#5CCFC6','#BBA4E3'],sunset:['Sunset','#F28A7B','#F8D9A0'],galaxy:['Galaxy','#4B3B8F','#A9CBEA']};
 const AV_EYEC=[['#5A3A2A','Brown'],['#8A6A3A','Hazel'],['#4F8A5A','Green'],['#4A78B8','Blue'],['#7A5CB8','Violet'],['#C0587A','Rose'],['#2F9A98','Teal'],['#2D2630','Near black'],['#B8863A','Amber'],['#8E96A8','Grey'],['#5C6FA8','Navy blue'],['#9FD0EE','Sky'],['#8ED0B4','Mint'],['#C9A8E6','Lilac'],['#F0A0B8','Pink'],['#7FB77E','Leaf']];
 const AV_FITC=['#EFB5C3','#F6EBDD','#B9A6D3','#A9CBEA','#A8C5A0','#B7E0CF','#7CBFBD','#F6C3A5','#F2DCA7','#EE8F7C','#D98AA0','#D3B3EE','#7FA3C8','#5C6FA8','#7A5C8A','#4E4A58','#FBF7F0','#C98A6A','#A9A878','#5CCFC6'];
-const AV_HAIR=[['bun','Top bun'],['bob','Fluffy bob'],['buns','Space buns'],['long','Long'],['short','Short'],['pixie','Pixie'],['pony','Side pony'],['pigtails','Pigtails'],['wavy','Long waves'],['braid','Side braid'],['curly','Curl cloud'],['puffs','Puffs'],['halfup','Half-up bow'],['bowl','Wavy bowl'],['fishtail','Fishtail'],['shag','Shaggy layers'],['crop','Crop'],['quiff','Quiff'],['messy','Messy spikes'],['sidepart','Side part'],['curlcrop','Curly crop'],['tcrop','Textured crop'],['fcrop','French crop'],['buzz','Buzz cut'],['crew','Crew cut'],['taper','Taper fade'],['lowfade','Low fade, textured top'],['curtains','Curtains'],['tousled','Messy short'],['slick','Slicked back'],['layered','Longer layered'],['catboy','Catboy']];
+const AV_HAIR=[['bun','Top bun'],['bob','Fluffy bob'],['buns','Space buns'],['long','Long'],['short','Short'],['pixie','Pixie'],['pony','Side pony'],['pigtails','Pigtails'],['wavy','Long waves'],['braid','Side braid'],['curly','Curl cloud'],['puffs','Puffs'],['halfup','Half-up bow'],['bowl','Wavy bowl'],['dbraid','Double braids'],['shag','Shaggy layers'],['crop','Crop'],['quiff','Quiff'],['messy','Messy spikes'],['sidepart','Side part'],['curlcrop','Curly crop'],['tcrop','Textured crop'],['fcrop','French crop'],['buzz','Buzz cut'],['crew','Crew cut'],['taper','Taper fade'],['lowfade','Low fade, textured top'],['curtains','Curtains'],['tousled','Messy short'],['slick','Slicked back'],['layered','Longer layered'],['catboy','Catboy']];
 /* who the style is drawn for: boys see boys' and shared styles, girls see girls' and shared ones (nothing is ever hidden once chosen or owned) */
-const AV_HAIR_ONLY={tcrop:'m',fcrop:'m',buzz:'m',crew:'m',taper:'m',lowfade:'m',catboy:'m',curtains:'m',tousled:'m',slick:'m',layered:'m',crop:'m',quiff:'m',messy:'m',sidepart:'m',curlcrop:'m',bun:'f',buns:'f',long:'f',pony:'f',pigtails:'f',braid:'f',halfup:'f',fishtail:'f',puffs:'f'};
+const AV_HAIR_ONLY={tcrop:'m',fcrop:'m',buzz:'m',crew:'m',taper:'m',lowfade:'m',catboy:'m',curtains:'m',tousled:'m',slick:'m',layered:'m',crop:'m',quiff:'m',messy:'m',sidepart:'m',curlcrop:'m',bun:'f',buns:'f',long:'f',pony:'f',pigtails:'f',braid:'f',halfup:'f',dbraid:'f',puffs:'f'};
 const AV_FIT_ONLY={ballgown:'f',formal:'f',suit:'m',tux:'m',varsity:'m',street:'m',joggers:'m',sport:'m',shirt:'m',vest:'m',trackie:'m',cardi:'f',sailor:'f',pina:'f',yukata:'f',lolita:'f',gothic:'f',princess:'f',fairy:'f',sarafan:'f',spring:'f',sakura:'f',bunpj:'f'};
 /* a few styles that cross over: shown after the main ones, never hidden */
 const AV_HAIR_X={m:['bun','long','pony','bob'],f:['crop','quiff','sidepart','tcrop']};
 const AV_FIT_X={m:['yukata','bunpj','sweater'],f:['varsity','street','sport','shirt']};
 const avForG=(only,id,g)=>!only[id]||only[id]===g;
 const AV_FRINGE=[['auto','Match style'],['side','Side-swept'],['curtain','Curtain'],['blunt','Blunt'],['wispy','Wispy'],['micro','Micro'],['choppy','Choppy'],['french','Straight short'],['none','None']];
-const AV_FRDEF={tcrop:'choppy',fcrop:'french',buzz:'none',crew:'none',taper:'none',lowfade:'none',catboy:'none',curtains:'curtain',tousled:'wispy',slick:'none',layered:'curtain',crop:'micro',quiff:'side',messy:'wispy',sidepart:'none',curlcrop:'micro',bun:'side',bob:'curtain',buns:'curtain',long:'side',short:'micro',pixie:'side',pony:'side',pigtails:'blunt',wavy:'curtain',braid:'side',curly:'micro',puffs:'micro',halfup:'curtain',bowl:'blunt',fishtail:'side',shag:'curtain'};
+const AV_FRDEF={tcrop:'choppy',fcrop:'french',buzz:'none',crew:'none',taper:'none',lowfade:'none',catboy:'none',curtains:'curtain',tousled:'wispy',slick:'none',layered:'curtain',crop:'micro',quiff:'side',messy:'wispy',sidepart:'none',curlcrop:'micro',bun:'side',bob:'curtain',buns:'curtain',long:'side',short:'micro',pixie:'side',pony:'side',pigtails:'blunt',wavy:'curtain',braid:'side',curly:'micro',puffs:'micro',halfup:'curtain',bowl:'blunt',dbraid:'side',shag:'curtain'};
 const AV_EYES=[['round','Storybook'],['button','Button'],['heart','Heart'],['sparkle','Sparkle'],['doe','Doe'],['sleepy','Sleepy'],['happy','Happy'],['lash','Lash'],['puppy','Puppy'],['wink','Wink'],['star','Star'],['cat','Cat'],['relaxed','Relaxed'],['dot','Dot'],['tear','Teary shine'],['swirl','Swirl'],['gem','Gem'],['dreamy','Dreamy']];
 const AV_ESIZE=[['s','Small'],['m','Medium'],['l','Large']];
 const AV_MOUTH=[['smile','Soft smile'],['grin','Grin'],['cat','Cat'],['o','Oh'],['smirk','Smirk'],['tiny','Tiny'],['flat','Calm'],['tongue','Cheeky'],['pout','Pout'],['laugh','Laugh']];
@@ -3793,7 +3822,7 @@ AV_SHOP.forEach(it=>{if(AV_PRICE[it[0]])it[3]=AV_PRICE[it[0]];});
 const AVSH=Object.fromEntries(AV_SHOP.map(x=>[x[0],x]));
 function avDefault(){return {g:'f',skin:1,hs:'bun',hc:'#4A2F2A',eyes:'round',ec:'#5A3A2A',fit:'cardi',fc:'#B9A6D3',fa:'#EFB5C3',shoe:'sneak',sc:'#7C6A9A',hat:'none',acc:'none',it:'none',fr:'auto',es:'m',mo:'smile',bl:'soft'};}
 function avClean(a){const d=avDefault(),o=a&&typeof a==='object'?a:{},has=(L,v)=>L.some(x=>x[0]===v||x===v),clr=v=>typeof v==='string'&&/^#[0-9a-fA-F]{6}$/.test(v);
- const hs=has(AV_HAIR,o.hs)?o.hs:d.hs,eyes=has(AV_EYES,o.eyes)?o.eyes:(o.eyes==='sleepy'||o.eyes==='sparkle'||o.eyes==='cat'?o.eyes:d.eyes);
+ const hs=has(AV_HAIR,o.hs)?o.hs:o.hs==='fishtail'?'dbraid':d.hs,eyes=has(AV_EYES,o.eyes)?o.eyes:(o.eyes==='sleepy'||o.eyes==='sparkle'||o.eyes==='cat'?o.eyes:d.eyes);
  const pick=(k,L,def)=>o[k]===undefined?def:(has(L,o[k])||AVSH[(L===AV_FITS?'fit':L===AV_HATS?'hat':L===AV_ACCS?'acc':L===AV_SHOES?'shoe':'x')+'.'+o[k]]?o[k]:def);
  const pl=(k,L)=>has(L,o[k])?o[k]:d[k];
  return {g:o.g==='m'?'m':'f',skin:Number.isInteger(o.skin)&&o.skin>=0&&o.skin<AV_SKINS.length?o.skin:d.skin,hs,hc:(clr(o.hc)||/^g:[a-z]+$/.test(o.hc||'')&&AV_OMBRE[o.hc.slice(2)])?o.hc:d.hc,eyes,ec:clr(o.ec)?o.ec:d.ec,fit:pick('fit',AV_FITS,d.fit),fc:clr(o.fc)?o.fc:d.fc,fa:clr(o.fa)?o.fa:d.fa,shoe:pick('shoe',AV_SHOES,d.shoe),sc:clr(o.sc)?o.sc:d.sc,hat:pick('hat',AV_HATS,d.hat),acc:pick('acc',AV_ACCS,d.acc),it:pl('it',AV_ITEMS),fr:pl('fr',AV_FRINGE),es:pl('es',AV_ESIZE),mo:pl('mo',AV_MOUTH),bl:pl('bl',AV_BLUSH)};}
@@ -3871,16 +3900,16 @@ const AV_HAIRSVG={
  puffs:(h,d,l)=>({back:`<circle cx="22" cy="28" r="22" fill="${d}"/><circle cx="98" cy="28" r="22" fill="${d}"/>`,front:`<circle cx="22" cy="28" r="19" fill="${h}"/><circle cx="98" cy="28" r="19" fill="${h}"/>${[[22,28],[98,28]].map(([x,y])=>[0,1,2,3,4].map(i=>`<path d="M${x-12+i*3} ${y-8+i*3} q9 -5 18 2" stroke="${d}" stroke-width="1.2" fill="none" opacity=".55" stroke-linecap="round"/>`).join('')).join('')}`}),
  halfup:(h,d,l)=>({back:`<path d="M8 66 C2 20 38 4 60 6 C82 4 118 20 112 66 L118 140 C102 152 92 134 88 120 L32 120 C28 134 18 152 2 140Z" fill="${d}"/>`,front:`<path d="M20 84 C14 108 20 126 16 140 M100 84 C106 108 100 126 104 140" stroke="${d}" stroke-width="1.2" fill="none" opacity=".5"/>`}),
  bowl:(h,d,l)=>({back:`<path d="M6 72 C0 22 36 2 60 4 C84 2 120 22 114 72 C116 96 108 108 98 108 L22 108 C12 108 4 96 6 72Z" fill="${d}"/>`,front:`<path d="M8 80 q-2 14 4 24 M112 80 q2 14 -4 24" stroke="${d}" stroke-width="1.2" fill="none" opacity=".5"/>`}),
- fishtail:(h,d,l)=>({back:`<path d="M12 66 C8 22 40 6 60 8 C80 6 112 22 108 66 L112 100 L8 100Z" fill="${d}"/>`,front:`${Array.from({length:9},(_,i)=>`<path d="M${24-i*.8} ${86+i*11} q-8 5 -1 11 q8 -3 6 -11z" fill="${i%2?h:avSh(h,-.03)}" stroke="${d}" stroke-width=".9" transform="rotate(${6-i} 24 ${86+i*11})"/>`).join('')}<circle cx="16" cy="188" r="4" fill="#EFB5C3"/>`}),
+ dbraid:(h,d,l)=>{const br=`<path d="M84 66 C98 68 104 80 99 92 L84 92Z" fill="${h}"/>${[0,1,2,3,4,5,6].map(i=>`<path d="M${92-i*1.2} ${84+i*13} q-9 6 -2 13 q9 -3 6 -13z" fill="${i%2?h:avSh(h,-.03)}" stroke="${d}" stroke-width="1" transform="rotate(${-4+i*1.5} 92 ${84+i*13})"/>`).join('')}<circle cx="88" cy="178" r="4" fill="#EFB5C3"/>`;return{back:`<path d="M12 68 C8 22 40 6 60 8 C80 6 112 22 108 68 L106 90 L14 90Z" fill="${d}"/>`,front:`${br}<g transform="translate(120 0) scale(-1 1)">${br}</g>`}},
  shag:(h,d,l)=>({back:`<path d="M8 70 C0 20 36 2 60 4 C84 2 120 20 112 70 L120 118 L104 108 L108 140 L90 114 L84 142 L72 112 L48 112 L36 142 L30 114 L12 140 L16 108 L0 118Z" fill="${d}"/>`,front:avDrop([14,24,96,106],76,112,d,.55,3)})
 };
-const AV_FRAME={pixie:1,curly:1,puffs:1,pigtails:1,pony:1,braid:1,fishtail:1,halfup:0,short:0};
+const AV_FRAME={pixie:1,curly:1,puffs:1,pigtails:1,pony:1,braid:1,dbraid:1,halfup:0,short:0};
 const avFrame=(h,d,s)=>{const one=`<path d="M15 62 C11 78 14 92 22 99 L29 91 C26 82 25 72 26 62Z" fill="${h}"/><path d="M19 70 C18 80 20 90 24 95" stroke="${d}" stroke-width="1" fill="none" opacity=".5" stroke-linecap="round"/>`;return s==='both'?one+`<g transform="translate(120 0) scale(-1 1)">${one}</g>`:s==='left'?one:`<g transform="translate(120 0) scale(-1 1)">${one}</g>`;};
 const avTemple=(h,d)=>{const one=`<path d="M13 60 C12 42 22 30 42 26 C37 33 34 44 33 56 C32 68 28 80 25 90 C18 86 13 74 13 60Z" fill="${h}"/><path d="M20 44 C18 58 20 72 24 84" stroke="${d}" stroke-width="1" fill="none" opacity=".45" stroke-linecap="round"/>`;return one+`<g transform="translate(120 0) scale(-1 1)">${one}</g>`;};
 const AV_HAIRLINE='M14 68 C6 22 40 6 60 8 C80 6 114 22 106 68 C104 50 92 34 76 30 C70 30 64 32 60 32 C56 32 50 30 44 30 C28 34 16 50 14 68Z';
 const AV_FR={
  none:()=>({d:'',s:[],x:''}),
- side:()=>({d:'M36 26 C68 20 102 38 106 68 C96 56 82 52 66 52 C52 52 42 46 34 38Z',s:['M44 28 Q70 24 98 58','M54 26 Q80 24 102 50','M40 34 Q64 32 88 56','M62 24 Q84 26 104 44'],x:''}),
+ side:()=>({d:'M19 62 C16 44 24 30 38 25 C68 20 102 38 106 68 C96 56 82 52 66 52 C50 52 34 52 25 66Z',s:['M44 28 Q70 24 98 58','M54 26 Q80 24 102 50','M40 34 Q64 32 88 56','M62 24 Q84 26 104 44'],x:''}),
  curtain:()=>({d:'M60 26 C46 26 28 38 12 68 C28 62 40 54 50 44 C56 38 60 34 60 26Z M60 26 C74 26 92 38 108 68 C92 62 80 54 70 44 C64 38 60 34 60 26Z',s:['M58 28 Q40 36 22 62','M58 30 Q44 42 28 64','M62 28 Q80 36 98 62','M62 30 Q76 42 92 64'],x:'<path d="M13 70 C10 50 18 36 34 29 L48 28 L50 42 L34 54 L26 70Z M107 70 C110 50 102 36 86 29 L72 28 L70 42 L86 54 L94 70Z" fill="HAIRC"/>'}),
  blunt:()=>({d:'M12 66 C8 24 40 8 60 10 C80 8 112 24 108 66 L106 50 Q96 46 90 50 Q80 44 70 48 Q60 42 50 48 Q40 44 30 50 Q24 46 14 50Z',s:['M30 22 L30 46','M44 16 L44 46','M60 12 L60 42','M76 16 L76 46','M90 22 L90 46'],x:''}),
  wispy:()=>({d:'',s:[],x:[[30,31,37,45],[39,29,44,47],[48,28,51,43],[58,28,60,48],[68,28,69,43],[77,29,75,47],[86,30,82,45],[93,33,88,42]].map(([x,y,tx,ty])=>`<path d="M${x-6} ${y-3} C${x-5} ${y+6} ${tx-2} ${ty-4} ${tx} ${ty} C${tx+1} ${ty-6} ${x+5} ${y+6} ${x+6} ${y-3}Z" fill="HAIRC"/>`).join('')}),
@@ -4121,7 +4150,7 @@ function avatarSVG(a,view,opt){a=avClean(a||(S.me&&S.me.av)||avDefault());opt=op
  const sk2=avShade(skin,.1),sk3=avShade(skin,.2),blush=avMix(skin,'#F27A9C',.5),d=avShade(hb,.16),l=avSh(hb,.12);
  const fit=avFit(fitId,a.fc,a.fa,skin,id),H=(AV_HAIRSVG[a.hs]||AV_HAIRSVG.bob)(hf.fill,d,l);
  const bk=hf.fill.startsWith('url')?hf.fill:avSh(hb,.025);const hbk=(x)=>x.split('fill="'+d+'"').join('fill="'+bk+'"');H.back=hbk(H.back);
- const frameSide={pixie:'both',curly:'both',puffs:'both',pigtails:'',pony:'left',braid:'left',fishtail:'right'}[a.hs]||'';
+ const frameSide={pixie:'both',curly:'both',puffs:'both',pigtails:'',pony:'left',braid:'left',dbraid:''}[a.hs]||'';
  const FRM=frameSide?avFrame(hf.fill,d,frameSide):'';
  const fr=a.fr==='auto'?AV_FRDEF[a.hs]||'side':a.fr,FR=(AV_FR[fr]||AV_FR.none)();
  if(view==='item')return `<svg viewBox="-22 -44 50 72" class="avsvg" role="img" aria-label="${a.it}" style="overflow:visible">${avItem(a.it==='none'?'none':a.it,a,skin,1)||`<circle r="6.2" fill="${skin}"/>`}</svg>`;
@@ -4140,7 +4169,7 @@ function avatarSVG(a,view,opt){a=avClean(a||(S.me&&S.me.av)||avDefault());opt=op
  const wings=accId==='wings'?avWings():accId==='angel'?avAngel():accId==='imp'?avImp():'';const tail=accId==='imp'&&view!=='head'&&view!=='bust'?avImpTail():'';
  const headL=`<ellipse cx="60" cy="60" rx="43" ry="39" fill="url(#${id}f)"/><path d="M20 62 Q60 34 100 62 L100 40 Q60 22 20 40Z" fill="url(#${id}ao)" clip-path="url(#${id}fc)"/>`;
  const vb={hand:'66 106 60 62',full:'-14 -16 148 216',head:'-2 -10 124 120',bust:'-8 -10 136 132'}[view||'full'];
- return `<svg viewBox="${vb}" class="avsvg" role="img" aria-label="Your character" style="overflow:visible">${defs}${wings}${H.back}${tail}${bodyL}${view==='head'||view==='bust'?'':avItem(a.it,a,skin)}${view==='head'?'':`<rect x="50" y="94" width="20" height="16" rx="7" fill="${sk2}"/>${fit.over?`<g${a.g==='m'?' transform="translate(60 100) scale(1.1 1) translate(-60 -100)"':''}>${fit.over}</g>`:''}`}${neck}${headL}${(AV_BLUSHSVG[a.bl]||AV_BLUSHSVG.soft)(blush,id)}${face}${H.front}${FRM}${H.tmp!==undefined?H.tmp:avTemple(hf.fill,d)}${crown}${faceAcc}${hat}</svg>`;}
+ return `<svg viewBox="${vb}" class="avsvg" role="img" aria-label="Your character" style="overflow:visible">${defs}${wings}${H.back}${tail}${bodyL}${view==='head'?'':`<rect x="50" y="94" width="20" height="16" rx="7" fill="${sk2}"/>${fit.over?`<g${a.g==='m'?' transform="translate(60 100) scale(1.1 1) translate(-60 -100)"':''}>${fit.over}</g>`:''}`}${neck}${headL}${(AV_BLUSHSVG[a.bl]||AV_BLUSHSVG.soft)(blush,id)}${face}${H.front}${FRM}${H.tmp!==undefined?H.tmp:avTemple(hf.fill,d)}${crown}${faceAcc}${hat}${view==='head'||view==='bust'?'':avItem(a.it,a,skin)}</svg>`;}
 
 /* ---- more boys' hair: each one has its own silhouette (cap = the hair that sits on the skull, tmp = sides) ---- */
 const avMir=x=>`<g transform="translate(120 0) scale(-1 1)">${x}</g>`;
@@ -4467,6 +4496,9 @@ function worldAward(){const got=[];PETS.forEach(p=>{if(p[4]!=='start'&&p[4]!=='o
 const HROOMS=[['study','Review',20,132,'study','Review and tests'],['bed','My Room',192,132,'me','Your character and pets'],['lib','Lessons',20,276,'learn','Words and grammar'],['music','Listen',192,276,'read','Listening and stories'],['studio','Speak',20,420,'talk','Speaking and conversation'],['tea','Games',192,420,'games','Match race and games']];
 const HB=[376,540,70];const hx=x=>(x/HB[0]*100).toFixed(2)+'%',hy=y=>((y-HB[2])/HB[1]*100).toFixed(2)+'%',hw=w=>(w/HB[0]*100).toFixed(2)+'%',hh=h=>(h/HB[1]*100).toFixed(2)+'%';
 const hbot=y=>((HB[2]+HB[1]-y)/HB[1]*100).toFixed(2)+'%';
+function greetBar(){const h=new Date().getHours(),g=h<5?'Good night':h<12?'Good morning':h<18?'Good afternoon':'Good evening',nm=((S.me&&S.me.name)||'').trim(),
+ ic=h<5||h>=20?'<svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.5z" fill="#B9A6F0"/><circle cx="17" cy="6" r="1.1" fill="#FFE29A"/><circle cx="20" cy="9.5" r=".8" fill="#FFE29A"/></svg>':h<12?'<svg viewBox="0 0 24 24"><path d="M3 17h18" stroke="#B9701B" stroke-width="1.8" stroke-linecap="round"/><path d="M6.5 17a5.5 5.5 0 0111 0z" fill="#FFC857"/><path d="M12 5v2.5M5 9l1.8 1.6M19 9l-1.8 1.6" stroke="#FF8A5B" stroke-width="1.6" stroke-linecap="round"/></svg>':'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6" fill="#FFC857"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8" stroke="#FF8A5B" stroke-width="1.8" stroke-linecap="round"/></svg>';
+ return `<div class="gbar" role="status"><span class="gic">${ic}</span><b>${g}${nm?', '+esc(nm):''}</b></div>`;}
 function greetHome(){const h=new Date().getHours();return h<5?['Good night','Доброй ночи']:h<12?['Good morning','Доброе утро']:h<18?['Good afternoon','Добрый день']:['Good evening','Добрый вечер'];}
 function buniSleepSVG(){return bunny('soft').replace('</svg>','<ellipse cx="50" cy="66" rx="7.4" ry="8.4" fill="#fffaf2"/><ellipse cx="74" cy="66" rx="7.4" ry="8.4" fill="#fffaf2"/><path d="M43 66q7 6 14 0M67 66q7 6 14 0" fill="none" stroke="#4a3a55" stroke-width="2.6" stroke-linecap="round"/></svg>');}
 const roomOf=k=>HROOMS.find(r=>r[0]===k);
@@ -5667,6 +5699,505 @@ LCOURSE.es.lessons.push(
    ['f','Buena idea. ¿A qué hora quedamos?','Good idea. What time shall we meet?'],
    ['m','A las ocho. ¡Hasta luego!','At eight. See you later!']]}
 );
+/* ---------- FRENCH and SPANISH: lessons 33 to 38 (A2 level: stories, plans, travel, work, feelings, problems) ---------- */
+LCOURSE.fr.lessons.push(
+ {id:'fr33',title:'Raconter une histoire',sub:'Tell what things were like and what happened',emoji:'📖',
+  tip:'French uses two past tenses together. The imperfect (“j’habitais”, “il faisait beau”) describes the scene and habits. The passé composé (“j’ai perdu”, “elle a frappé”) tells what happened.',
+  phrases:[
+   ['Quand j’étais petit, j’habitais à la campagne.','kon zhay-TEH puh-TEE zha-bee-TEH a la kom-PAN-yuh','When I was little I lived in the countryside.',''],
+   ['Il faisait beau et il y avait du soleil.','eel fuh-ZEH boh ay eel ee a-VEH dew so-LAY','The weather was nice and it was sunny.','“Il faisait” is the imperfect of “il fait”.'],
+   ['Je jouais souvent avec mes amis.','zhuh zhoo-EH soo-VON a-VEK may za-MEE','I often played with my friends.',''],
+   ['Un jour, j’ai perdu mon chat.','un zhoor zhay pair-DEW mon sha','One day I lost my cat.',''],
+   ['Soudain, quelqu’un a frappé à la porte.','soo-DAN kel-KUN a fra-PAY a la port','Suddenly someone knocked at the door.',''],
+   ['Après ça, tout a changé.','a-PREH sa too a shon-ZHAY','After that, everything changed.',''],
+   ['Heureusement, tout s’est bien passé.','uh-ruhz-MON too seh byan pa-SAY','Luckily, it all went well.',''],
+   ['Et voilà la fin de l’histoire !','ay vwa-LA la fan duh lees-TWAR','And that is the end of the story!','']]},
+ {id:'fr34',title:'Projets et souhaits',sub:'Plans, hopes and dreams',emoji:'🌟',
+  tip:'“Je voudrais” (I would like) is softer than “je veux”. For plans use “je vais” + infinitive, and “j’espère” + infinitive for hopes: “j’espère trouver”.',
+  phrases:[
+   ['L’année prochaine, je vais voyager.','lan-AY pro-SHEN zhuh vay vwa-ya-ZHAY','Next year I am going to travel.',''],
+   ['Je voudrais apprendre à cuisiner.','zhuh voo-DREH a-pron-DRA kwee-zee-NAY','I would like to learn to cook.',''],
+   ['J’espère trouver un nouveau travail.','zhes-PAIR troo-VAY un noo-VOH tra-VAI','I hope to find a new job.',''],
+   ['Qu’est-ce que tu veux faire plus tard ?','kes-kuh tew vuh fair plew TAR','What do you want to do later?',''],
+   ['J’ai envie de voir la mer.','zhay on-VEE duh vwar la mair','I feel like seeing the sea.',''],
+   ['On pourrait partir en vacances.','on poo-REH par-TEER on va-KONS','We could go on holiday.',''],
+   ['Je compte rester ici un mois.','zhuh kont res-TAY ee-SEE un mwa','I plan to stay here for a month.',''],
+   ['Mon rêve, c’est d’habiter à Paris.','mon rev seh da-bee-TAY a pa-REE','My dream is to live in Paris.','']]},
+ {id:'fr35',title:'À l’aéroport',sub:'Check-in, gates and delays',emoji:'✈️',
+  tip:'At the airport you will hear “l’enregistrement” (check-in), “la porte” (gate) and “le retard” (delay). “Un vol” is a flight and “un bagage” is a piece of luggage.',
+  phrases:[
+   ['Où est l’enregistrement ?','oo eh lon-ruh-zhee-struh-MON','Where is check-in?',''],
+   ['Voici mon passeport.','vwa-SEE mon pass-POR','Here is my passport.',''],
+   ['Mon vol est retardé.','mon vol eh ruh-tar-DAY','My flight is delayed.',''],
+   ['Quelle est la porte d’embarquement ?','kel eh la port dom-bark-uh-MON','Which is the boarding gate?',''],
+   ['J’ai une valise à enregistrer.','zhay ewn va-LEEZ a on-ruh-zhee-STRAY','I have a suitcase to check in.',''],
+   ['Mon bagage n’est pas arrivé.','mon ba-GAZH neh pa za-ree-VAY','My luggage has not arrived.',''],
+   ['Je voudrais une place côté couloir.','zhuh voo-DREH ewn plass ko-TAY kool-WAR','I would like an aisle seat.',''],
+   ['Combien de temps dure le vol ?','kom-BYAN duh ton dewr luh vol','How long is the flight?','']]},
+ {id:'fr36',title:'Au travail',sub:'Meetings, emails and colleagues',emoji:'💼',
+  tip:'Use “vous” with colleagues you do not know well and with clients. “Un e-mail” and “une réunion” are the words you will use most in an office.',
+  phrases:[
+   ['J’ai une réunion à dix heures.','zhay ewn ray-ew-NYON a dee zur','I have a meeting at ten.',''],
+   ['Je peux vous envoyer un e-mail ?','zhuh puh voo zon-vwa-YAY un ee-MEL','Can I send you an email?',''],
+   ['Quel est le problème ?','kel eh luh pro-BLEM','What is the problem?',''],
+   ['Je travaille dans une entreprise.','zhuh tra-VAI don zewn on-truh-PREEZ','I work in a company.',''],
+   ['Il faut finir ce projet avant vendredi.','eel foh fee-NEER suh pro-ZHEH a-von von-druh-DEE','We must finish this project before Friday.','“Il faut” means “it is necessary to”.'],
+   ['Pouvez-vous m’aider avec ça ?','poo-vay-VOO meh-DAY a-VEK sa','Can you help me with this?',''],
+   ['Je vous rappelle demain.','zhuh voo ra-PEL duh-MAN','I will call you back tomorrow.',''],
+   ['Ma collègue arrive dans cinq minutes.','ma ko-LEG a-REEV don sank mee-NEWT','My colleague arrives in five minutes.','']]},
+ {id:'fr37',title:'Les émotions',sub:'Say how you feel',emoji:'💖',
+  tip:'Many feelings use “être” + adjective: “je suis content”. Some use “avoir”: “j’ai peur” (I am afraid). “Ça m’énerve” and “ça m’inquiète” describe what bothers you.',
+  phrases:[
+   ['Je suis content de te voir.','zhuh swee kon-TON duh tuh vwar','I am glad to see you.',''],
+   ['Je suis fatigué aujourd’hui.','zhuh swee fa-tee-GAY oh-zhoor-DWEE','I am tired today.',''],
+   ['Ça m’inquiète un peu.','sa man-kee-YET un puh','It worries me a bit.',''],
+   ['J’ai peur de l’avion.','zhay puhr duh la-vee-ON','I am afraid of planes.',''],
+   ['Je suis tellement heureux !','zhuh swee tel-MON uh-RUH','I am so happy!',''],
+   ['Ne t’inquiète pas.','nuh tan-kee-YET pa','Do not worry.',''],
+   ['Ça m’énerve.','sa may-NAIRV','It annoys me.',''],
+   ['Je suis très fier de toi.','zhuh swee treh fyair duh twa','I am very proud of you.','']]},
+ {id:'fr38',title:'Problèmes et réclamations',sub:'When something goes wrong',emoji:'🛠️',
+  tip:'Stay polite even when upset: begin with “Excusez-moi” and use “Pourriez-vous… ?” or “Je voudrais…”. It gets results faster than a sharp tone.',
+  phrases:[
+   ['Il y a un problème avec ma chambre.','eel ee a un pro-BLEM a-VEK ma shombr','There is a problem with my room.',''],
+   ['Ça ne marche pas.','sa nuh marsh pa','It does not work.',''],
+   ['Je voudrais être remboursé.','zhuh voo-DREH ET-ruh ron-boor-SAY','I would like a refund.',''],
+   ['J’ai perdu mon portefeuille.','zhay pair-DEW mon port-FOY','I lost my wallet.',''],
+   ['On m’a volé mon sac.','on ma vo-LAY mon sak','My bag was stolen.',''],
+   ['Pouvez-vous appeler la police ?','poo-vay-VOO a-PLAY la po-LEES','Can you call the police?',''],
+   ['C’est trop cher pour ce que c’est.','seh troh shair poor suh kuh seh','It is too expensive for what it is.',''],
+   ['Je voudrais parler au responsable.','zhuh voo-DREH par-LAY oh res-pon-SABL','I would like to speak to the manager.','']]}
+);
+LCOURSE.es.lessons.push(
+ {id:'es33',title:'Contar historias',sub:'Tell what things were like and what happened',emoji:'📖',
+  tip:'Spanish uses the imperfect to set the scene (“vivía”, “hacía sol”, “había”) and the preterite for events (“perdí”, “llamó”). Scene first, then what happened.',
+  phrases:[
+   ['Cuando era pequeño, vivía en el campo.','KWAN-do EH-ra peh-KEH-nyo bee-BEE-a en el KAM-po','When I was little I lived in the countryside.','Say “pequeña” if you are a woman.'],
+   ['Hacía buen tiempo y había sol.','a-THEE-a bwen TYEM-po ee a-BEE-a sol','The weather was nice and it was sunny.',''],
+   ['Jugaba mucho con mis amigos.','hoo-GA-ba MOO-cho kon mees a-MEE-gos','I played a lot with my friends.',''],
+   ['Un día perdí a mi gato.','oon DEE-a per-DEE a mee GA-to','One day I lost my cat.',''],
+   ['De repente, alguien llamó a la puerta.','deh reh-PEN-teh AL-gyen ya-MO a la PWER-ta','Suddenly someone knocked at the door.',''],
+   ['Después de eso, todo cambió.','des-PWES deh EH-so TO-do kam-BYO','After that, everything changed.',''],
+   ['Por suerte, todo salió bien.','por SWER-teh TO-do sa-LYO byen','Luckily, it all went well.',''],
+   ['¡Y ese es el final de la historia!','ee EH-seh es el fee-NAL deh la ees-TO-rya','And that is the end of the story!','']]},
+ {id:'es34',title:'Planes y deseos',sub:'Plans, hopes and dreams',emoji:'🌟',
+  tip:'“Me gustaría” (I would like) is softer than “quiero”. Use “voy a” + infinitive for plans, “espero” + infinitive for hopes, and “tengo ganas de” for “I feel like”.',
+  phrases:[
+   ['El año que viene voy a viajar.','el A-nyo keh BYEH-neh boy a bya-HAR','Next year I am going to travel.',''],
+   ['Me gustaría aprender a cocinar.','meh goos-ta-REE-a a-pren-DER a ko-thee-NAR','I would like to learn to cook.',''],
+   ['Espero encontrar un trabajo nuevo.','es-PEH-ro en-kon-TRAR oon tra-BA-ho NWEH-bo','I hope to find a new job.',''],
+   ['¿Qué quieres hacer más tarde?','keh KYEH-res a-THER mas TAR-deh','What do you want to do later?',''],
+   ['Tengo ganas de ver el mar.','TEN-go GA-nas deh ber el mar','I feel like seeing the sea.',''],
+   ['Podríamos irnos de vacaciones.','po-DREE-a-mos EER-nos deh ba-ka-THYO-nes','We could go on holiday.',''],
+   ['Pienso quedarme aquí un mes.','PYEN-so keh-DAR-meh a-KEE oon mes','I plan to stay here for a month.',''],
+   ['Mi sueño es vivir en Madrid.','mee SWEH-nyo es bee-BEER en ma-DREED','My dream is to live in Madrid.','']]},
+ {id:'es35',title:'En el aeropuerto',sub:'Check-in, gates and delays',emoji:'✈️',
+  tip:'At the airport you will hear “la facturación” (check-in), “la puerta de embarque” (boarding gate) and “el retraso” (delay). “Un vuelo” is a flight and “el equipaje” is luggage.',
+  phrases:[
+   ['¿Dónde está la facturación?','DON-deh es-TA la fak-too-ra-THYON','Where is check-in?',''],
+   ['Aquí tiene mi pasaporte.','a-KEE TYEH-neh mee pa-sa-POR-teh','Here is my passport.',''],
+   ['Mi vuelo lleva retraso.','mee BWEH-lo YEH-ba reh-TRA-so','My flight is delayed.',''],
+   ['¿Cuál es la puerta de embarque?','kwal es la PWER-ta deh em-BAR-keh','Which is the boarding gate?',''],
+   ['Tengo una maleta que facturar.','TEN-go OO-na ma-LEH-ta keh fak-too-RAR','I have a suitcase to check in.',''],
+   ['Mi equipaje no ha llegado.','mee eh-kee-PA-heh no a yeh-GA-do','My luggage has not arrived.',''],
+   ['Quisiera un asiento de pasillo.','kee-SYEH-ra oon a-SYEN-to deh pa-SEE-yo','I would like an aisle seat.',''],
+   ['¿Cuánto dura el vuelo?','KWAN-to DOO-ra el BWEH-lo','How long is the flight?','']]},
+ {id:'es36',title:'En el trabajo',sub:'Meetings, emails and colleagues',emoji:'💼',
+  tip:'Use “usted” with clients and people you do not know well. “Un correo” (an email) and “una reunión” (a meeting) are the words you will use most in an office.',
+  phrases:[
+   ['Tengo una reunión a las diez.','TEN-go OO-na reh-oo-NYON a las dyeth','I have a meeting at ten.',''],
+   ['¿Puedo enviarle un correo?','PWEH-do en-BYAR-leh oon ko-RREH-o','Can I send you an email?',''],
+   ['¿Cuál es el problema?','kwal es el pro-BLEH-ma','What is the problem?',''],
+   ['Trabajo en una empresa.','tra-BA-ho en OO-na em-PREH-sa','I work in a company.',''],
+   ['Hay que terminar este proyecto antes del viernes.','ai keh ter-mee-NAR ES-teh pro-YEK-to AN-tes del BYER-nes','We must finish this project before Friday.','“Hay que” means “it is necessary to”.'],
+   ['¿Puede ayudarme con esto?','PWEH-deh a-yoo-DAR-meh kon ES-to','Can you help me with this?',''],
+   ['Le llamo mañana.','leh YA-mo ma-NYA-na','I will call you tomorrow.',''],
+   ['Mi compañera llega en cinco minutos.','mee kom-pa-NYEH-ra YEH-ga en THEEN-ko mee-NOO-tos','My colleague arrives in five minutes.','']]},
+ {id:'es37',title:'Las emociones',sub:'Say how you feel',emoji:'💖',
+  tip:'Feelings usually use “estar” (“estoy contento”) because they change. “Tengo miedo” uses “tener”. “Me molesta” and “me preocupa” work like “me gusta”: the thing causes the feeling.',
+  phrases:[
+   ['Me alegro de verte.','meh a-LEH-gro deh BER-teh','I am glad to see you.',''],
+   ['Hoy estoy cansado.','oy es-TOY kan-SA-do','I am tired today.','Say “cansada” if you are a woman.'],
+   ['Me preocupa un poco.','meh preh-o-KOO-pa oon PO-ko','It worries me a bit.',''],
+   ['Tengo miedo de volar.','TEN-go MYEH-do deh bo-LAR','I am afraid of flying.',''],
+   ['¡Estoy tan feliz!','es-TOY tan feh-LEETH','I am so happy!',''],
+   ['No te preocupes.','no teh preh-o-KOO-pes','Do not worry.',''],
+   ['Me molesta mucho.','meh mo-LES-ta MOO-cho','It annoys me a lot.',''],
+   ['Estoy muy orgulloso de ti.','es-TOY mwee or-goo-YO-so deh tee','I am very proud of you.','']]},
+ {id:'es38',title:'Problemas y quejas',sub:'When something goes wrong',emoji:'🛠️',
+  tip:'Stay polite even when upset: begin with “Perdone” and use “¿Podría…?” or “Quisiera…”. It gets results faster than a sharp tone.',
+  phrases:[
+   ['Hay un problema con mi habitación.','ai oon pro-BLEH-ma kon mee a-bee-ta-THYON','There is a problem with my room.',''],
+   ['No funciona.','no foon-THYO-na','It does not work.',''],
+   ['Quisiera que me devuelvan el dinero.','kee-SYEH-ra keh meh deh-BWEL-ban el dee-NEH-ro','I would like my money back.',''],
+   ['He perdido mi cartera.','eh per-DEE-do mee kar-TEH-ra','I have lost my wallet.',''],
+   ['Me han robado el bolso.','meh an ro-BA-do el BOL-so','My bag has been stolen.',''],
+   ['¿Puede llamar a la policía?','PWEH-deh ya-MAR a la po-lee-THEE-a','Can you call the police?',''],
+   ['Es muy caro para lo que es.','es mwee KA-ro PA-ra lo keh es','It is too expensive for what it is.',''],
+   ['Quisiera hablar con el responsable.','kee-SYEH-ra a-BLAR kon el res-pon-SA-bleh','I would like to speak to the manager.','']]}
+);
+/* ---------- FRENCH and SPANISH: speaking conversations ----------
+   Each scenario: id, t (title), can, set (the scene), need (lesson that teaches it), who (partner voice),
+   phr: phrases to keep it going [text, English], turns: [{say, en, goal, model, modelEn, acc}]
+   acc = plain pieces of text (lower case, no accents, no punctuation); a reply is accepted if it contains any of them. */
+const LTALK={
+fr:[
+{id:'ft1',t:'Se présenter',can:'I can say my name and where I am from.',set:'You meet someone new at a language class.',need:'fr2',who:'f',
+ phr:[['Je m’appelle…','My name is…'],['Je viens de…','I come from…'],['Et vous ?','And you?']],
+ turns:[
+ {say:'Bonjour ! Comment vous appelez-vous ?',en:'Hello! What is your name?',goal:'Say your name.',model:'Je m’appelle Anna.',acc:['je m appelle','je suis','moi c est','mon nom']},
+ {say:'Enchantée ! Comment allez-vous ?',en:'Nice to meet you! How are you?',goal:'Say you are fine and ask back.',model:'Je vais bien, merci. Et vous ?',acc:['je vais bien','ca va','tres bien','bien merci','bien']},
+ {say:'Très bien aussi. Vous êtes d’où ?',en:'Very well too. Where are you from?',goal:'Say where you come from.',model:'Je viens de Londres.',acc:['je viens','je suis','j habite']},
+ {say:'Ah, c’est super ! Au revoir et à bientôt !',en:'Oh, great! Goodbye and see you soon!',goal:'Say goodbye.',model:'Au revoir, à bientôt !',acc:['au revoir','a bientot','a demain','salut','bonne journee']}]},
+{id:'ft2',t:'Au café',can:'I can order a drink and something to eat.',set:'You sit down in a café in Paris.',need:'fr6',who:'m',
+ phr:[['Je voudrais…','I would like…'],['L’addition, s’il vous plaît.','The bill, please.'],['Avec du sucre.','With sugar.']],
+ turns:[
+ {say:'Bonjour ! Qu’est-ce que vous désirez ?',en:'Hello! What would you like?',goal:'Order a drink.',model:'Je voudrais un café, s’il vous plaît.',acc:['je voudrais','je prends','un cafe','un the','un chocolat','une biere','un jus']},
+ {say:'Très bien. Avec du sucre ?',en:'Very well. With sugar?',goal:'Answer yes or no.',model:'Oui, avec du sucre, merci.',acc:['oui','non','sucre','sans']},
+ {say:'Et avec ça ? Vous voulez manger quelque chose ?',en:'And with that? Would you like something to eat?',goal:'Order something to eat, or say no thanks.',model:'Oui, un croissant, s’il vous plaît.',acc:['croissant','sandwich','pain','non merci','rien','gateau','je voudrais','je prends']},
+ {say:'Voilà. Ça fait quatre euros.',en:'Here you are. That is four euros.',goal:'Hand over the money and thank them.',model:'Voilà. Merci beaucoup !',acc:['voila','merci','tenez','carte']}]},
+{id:'ft3',t:'Au restaurant',can:'I can book a table, order food and ask for the bill.',set:'You arrive at a restaurant in the evening.',need:'fr7',who:'m',
+ phr:[['Une table pour deux, s’il vous plaît.','A table for two, please.'],['Je prends…','I will have…'],['L’addition, s’il vous plaît.','The bill, please.']],
+ turns:[
+ {say:'Bonsoir ! Une table pour combien de personnes ?',en:'Good evening! A table for how many people?',goal:'Ask for a table.',model:'Une table pour deux, s’il vous plaît.',acc:['pour deux','pour une','pour trois','pour quatre','une table','table pour']},
+ {say:'Voici la carte. Vous avez choisi ?',en:'Here is the menu. Have you chosen?',goal:'Order a main dish.',model:'Je prends le poulet, s’il vous plaît.',acc:['je prends','je voudrais','poulet','poisson','salade','pizza','steak','soupe']},
+ {say:'Très bien. Et comme boisson ?',en:'Very good. And to drink?',goal:'Order a drink.',model:'De l’eau, s’il vous plaît.',acc:['eau','vin','biere','jus','cafe','the','coca']},
+ {say:'Voilà. Bon appétit !',en:'Here you are. Enjoy your meal!',goal:'Thank them.',model:'Merci ! Vous aussi.',acc:['merci','addition','vous aussi','bon appetit']}]},
+{id:'ft4',t:'Demander son chemin',can:'I can ask where a place is and understand simple directions.',set:'You are lost in the street and ask a passer-by.',need:'fr8',who:'f',
+ phr:[['Excusez-moi, où est… ?','Excuse me, where is…?'],['Tout droit','Straight on'],['À gauche, à droite','Left, right']],
+ turns:[
+ {say:'Bonjour, vous avez l’air perdu. Je peux vous aider ?',en:'Hello, you look lost. Can I help you?',goal:'Ask where the station is.',model:'Excusez-moi, où est la gare, s’il vous plaît ?',acc:['ou est','ou se trouve','ou sont','cherche']},
+ {say:'La gare ? Allez tout droit, puis tournez à gauche.',en:'The station? Go straight on, then turn left.',goal:'Repeat the directions and say thank you.',model:'Tout droit, puis à gauche. Merci !',acc:['tout droit','gauche','merci','d accord']},
+ {say:'C’est près d’ici, à cinq minutes à pied.',en:'It is near here, five minutes on foot.',goal:'Thank them.',model:'Très bien, merci beaucoup !',acc:['merci','tres bien','d accord','parfait']},
+ {say:'De rien. Bonne journée !',en:'You are welcome. Have a good day!',goal:'Wish them a good day.',model:'Bonne journée !',acc:['bonne journee','au revoir','merci','vous aussi','bonne soiree']}]},
+{id:'ft5',t:'Au marché',can:'I can buy fruit and ask the price.',set:'You are at a food market buying fruit.',need:'fr10',who:'m',
+ phr:[['Je voudrais…','I would like…'],['Combien ça coûte ?','How much is it?'],['C’est tout.','That is all.']],
+ turns:[
+ {say:'Bonjour ! Je peux vous aider ?',en:'Hello! Can I help you?',goal:'Ask for some apples.',model:'Je voudrais des pommes, s’il vous plaît.',acc:['je voudrais','je prends','pommes','fruits','tomates','pain','fromage','kilo']},
+ {say:'Combien en voulez-vous ?',en:'How many would you like?',goal:'Say how much you want.',model:'Un kilo, s’il vous plaît.',acc:['kilo','deux','trois','cinq','quelques','demi','un peu','livre']},
+ {say:'Voilà. Autre chose ?',en:'Here you are. Anything else?',goal:'Say that is all and ask the price.',model:'Non, c’est tout. Combien ça coûte ?',acc:['c est tout','non merci','combien','ca coute','ca fait','oui']},
+ {say:'Ça fait trois euros cinquante.',en:'That is three euros fifty.',goal:'Pay and say goodbye.',model:'Voilà, merci. Au revoir !',acc:['voila','merci','au revoir','tenez','bonne journee']}]},
+{id:'ft6',t:'À la gare',can:'I can buy a train ticket.',set:'You are at the ticket desk of a French station.',need:'fr11',who:'f',
+ phr:[['Un billet pour…','A ticket to…'],['Aller simple ou aller-retour ?','Single or return?'],['À quelle heure part le train ?','What time does the train leave?']],
+ turns:[
+ {say:'Bonjour. Je peux vous aider ?',en:'Hello. Can I help you?',goal:'Ask for a ticket to Paris.',model:'Un billet pour Paris, s’il vous plaît.',acc:['billet','ticket','un aller','pour']},
+ {say:'Aller simple ou aller-retour ?',en:'Single or return?',goal:'Choose one.',model:'Un aller-retour, s’il vous plaît.',acc:['aller retour','aller simple','retour','simple','aller']},
+ {say:'Ça fait trente-deux euros. Vous payez par carte ?',en:'That is thirty-two euros. Are you paying by card?',goal:'Say how you pay.',model:'Oui, par carte.',acc:['carte','oui','especes','non','cash']},
+ {say:'Le train part à dix heures, quai numéro trois.',en:'The train leaves at ten, platform three.',goal:'Thank them.',model:'Merci. Bonne journée !',acc:['merci','quai','d accord','bonne journee','au revoir']}]},
+{id:'ft7',t:'À l’hôtel',can:'I can check in and ask about breakfast.',set:'You arrive at your hotel.',need:'fr12',who:'m',
+ phr:[['J’ai une réservation.','I have a reservation.'],['Le petit déjeuner est à quelle heure ?','What time is breakfast?'],['Où est l’ascenseur ?','Where is the lift?']],
+ turns:[
+ {say:'Bonjour, bienvenue à l’hôtel. Vous avez une réservation ?',en:'Hello, welcome to the hotel. Do you have a reservation?',goal:'Say you have a reservation.',model:'Oui, j’ai une réservation au nom de Martin.',acc:['reservation','j ai reserve','au nom','oui','non']},
+ {say:'Parfait. C’est pour combien de nuits ?',en:'Perfect. For how many nights?',goal:'Say how many nights.',model:'Pour trois nuits.',acc:['nuit','jours','deux','trois','quatre','semaine','une']},
+ {say:'Voici votre clé. Votre chambre est au deuxième étage.',en:'Here is your key. Your room is on the second floor.',goal:'Ask what time breakfast is.',model:'Merci. Le petit déjeuner est à quelle heure ?',acc:['petit dejeuner','quelle heure','a quelle','wifi','merci']},
+ {say:'De sept heures à dix heures.',en:'From seven to ten.',goal:'Thank them.',model:'Très bien, merci beaucoup.',acc:['merci','tres bien','d accord','parfait']}]},
+{id:'ft8',t:'Faire connaissance',can:'I can chat to someone my own age.',set:'A friendly local starts talking to you at a party.',need:'fr16',who:'m',
+ phr:[['Je parle un peu français.','I speak a little French.'],['Et toi ?','And you?'],['Avec plaisir !','With pleasure!']],
+ turns:[
+ {say:'Salut ! Tu parles français ?',en:'Hi! Do you speak French?',goal:'Say you speak a little.',model:'Oui, un peu. J’apprends le français.',acc:['un peu','oui','j apprends','je parle','non']},
+ {say:'Super ! Tu habites ici ?',en:'Great! Do you live here?',goal:'Say no, you are on holiday, and ask back.',model:'Non, je suis en vacances. Et toi ?',acc:['non','oui','j habite','vacances','et toi','je suis','je viens']},
+ {say:'Moi, j’habite à Lyon. Tu aimes la ville ?',en:'I live in Lyon. Do you like the city?',goal:'Say that you like it.',model:'Oui, j’aime beaucoup la ville.',acc:['j aime','oui','beaucoup','c est beau','c est super','non']},
+ {say:'Cool ! On prend un café ensemble ?',en:'Cool! Shall we have a coffee together?',goal:'Accept.',model:'Oui, avec plaisir !',acc:['oui','avec plaisir','d accord','bonne idee','volontiers','pourquoi pas']}]},
+{id:'ft9',t:'Chez le médecin',can:'I can say what hurts and understand simple advice.',set:'You are not feeling well and see a doctor.',need:'fr15',who:'f',
+ phr:[['J’ai mal à la tête.','I have a headache.'],['Depuis hier.','Since yesterday.'],['Je suis malade.','I am ill.']],
+ turns:[
+ {say:'Bonjour. Qu’est-ce qui ne va pas ?',en:'Hello. What is wrong?',goal:'Say you have a headache.',model:'J’ai mal à la tête.',acc:['mal','j ai','malade','fievre','douleur']},
+ {say:'Depuis quand avez-vous mal ?',en:'Since when have you had the pain?',goal:'Say since yesterday.',model:'Depuis hier.',acc:['hier','depuis','jours','ce matin','deux','trois']},
+ {say:'Je vous donne un médicament. Prenez-le deux fois par jour.',en:'I will give you some medicine. Take it twice a day.',goal:'Thank the doctor.',model:'Merci, docteur. C’est tout ?',acc:['merci','d accord','docteur','c est tout']},
+ {say:'Oui, et reposez-vous bien. Au revoir !',en:'Yes, and rest well. Goodbye!',goal:'Say goodbye.',model:'Au revoir, merci !',acc:['au revoir','merci','bonne journee']}]},
+{id:'ft10',t:'Faire des projets',can:'I can invite someone and agree on a time.',set:'A friend asks about your weekend.',need:'fr32',who:'m',
+ phr:[['Tu veux venir ?','Do you want to come?'],['À quelle heure ?','At what time?'],['On se retrouve à…','We meet at…']],
+ turns:[
+ {say:'Salut ! Qu’est-ce que tu fais ce week-end ?',en:'Hi! What are you doing this weekend?',goal:'Say you do not know yet and ask back.',model:'Je ne sais pas. Et toi ?',acc:['je ne sais pas','rien','je reste','je vais','et toi','je travaille']},
+ {say:'Je vais au cinéma samedi. Tu veux venir ?',en:'I am going to the cinema on Saturday. Do you want to come?',goal:'Accept and ask the time.',model:'Oui, avec plaisir ! À quelle heure ?',acc:['oui','avec plaisir','a quelle heure','d accord','bonne idee','non']},
+ {say:'À huit heures, devant le cinéma.',en:'At eight, in front of the cinema.',goal:'Agree.',model:'D’accord. On se retrouve à huit heures.',acc:['d accord','ok','parfait','huit heures','retrouve','super']},
+ {say:'Génial ! À samedi !',en:'Great! See you Saturday!',goal:'Say see you Saturday.',model:'À samedi !',acc:['a samedi','a bientot','a demain','salut','au revoir']}]}
+],
+es:[
+{id:'et1',t:'Presentarse',can:'I can say my name and where I am from.',set:'You meet someone new at a language class.',need:'es2',who:'f',
+ phr:[['Me llamo…','My name is…'],['Soy de…','I am from…'],['¿Y tú?','And you?']],
+ turns:[
+ {say:'¡Hola! ¿Cómo te llamas?',en:'Hello! What is your name?',goal:'Say your name.',model:'Me llamo Anna.',acc:['me llamo','soy','mi nombre']},
+ {say:'¡Mucho gusto! ¿Cómo estás?',en:'Nice to meet you! How are you?',goal:'Say you are fine and ask back.',model:'Estoy bien, gracias. ¿Y tú?',acc:['estoy bien','bien','muy bien','asi asi','gracias']},
+ {say:'Yo también estoy bien. ¿De dónde eres?',en:'I am fine too. Where are you from?',goal:'Say where you are from.',model:'Soy de Londres.',acc:['soy de','soy','vivo en','vengo de']},
+ {say:'¡Qué bien! Bueno, ¡adiós y hasta pronto!',en:'How nice! Well, goodbye and see you soon!',goal:'Say goodbye.',model:'¡Adiós, hasta pronto!',acc:['adios','hasta pronto','hasta luego','hasta manana','chao','nos vemos']}]},
+{id:'et2',t:'En la cafetería',can:'I can order a drink and something to eat.',set:'You sit down in a café in Madrid.',need:'es6',who:'m',
+ phr:[['Quisiera…','I would like…'],['La cuenta, por favor.','The bill, please.'],['Con azúcar.','With sugar.']],
+ turns:[
+ {say:'¡Buenos días! ¿Qué desea tomar?',en:'Good morning! What would you like to have?',goal:'Order a drink.',model:'Quisiera un café, por favor.',acc:['quisiera','quiero','me pone','un cafe','un te','un zumo','cerveza','me gustaria']},
+ {say:'Muy bien. ¿Con azúcar?',en:'Very well. With sugar?',goal:'Answer yes or no.',model:'Sí, con azúcar, gracias.',acc:['si','no','con azucar','sin azucar','azucar']},
+ {say:'¿Y algo para comer?',en:'And something to eat?',goal:'Order food, or say no thanks.',model:'Sí, un cruasán, por favor.',acc:['cruasan','tostada','bocadillo','no gracias','nada','pastel','quiero','quisiera']},
+ {say:'Aquí tiene. Son cuatro euros.',en:'Here you are. That is four euros.',goal:'Hand over the money and thank them.',model:'Aquí tiene. Muchas gracias.',acc:['aqui tiene','gracias','toma','tarjeta','pagar']}]},
+{id:'et3',t:'En el restaurante',can:'I can book a table, order food and ask for the bill.',set:'You arrive at a restaurant in the evening.',need:'es7',who:'m',
+ phr:[['Una mesa para dos, por favor.','A table for two, please.'],['Voy a tomar…','I will have…'],['La cuenta, por favor.','The bill, please.']],
+ turns:[
+ {say:'¡Buenas noches! ¿Para cuántas personas?',en:'Good evening! For how many people?',goal:'Ask for a table.',model:'Una mesa para dos, por favor.',acc:['para dos','para uno','para tres','para cuatro','una mesa','mesa para']},
+ {say:'Aquí tiene la carta. ¿Qué va a tomar?',en:'Here is the menu. What will you have?',goal:'Order a main dish.',model:'Voy a tomar el pollo, por favor.',acc:['voy a tomar','quiero','quisiera','pollo','pescado','ensalada','paella','sopa','me pone','tomo']},
+ {say:'Muy bien. ¿Y para beber?',en:'Very good. And to drink?',goal:'Order a drink.',model:'Agua, por favor.',acc:['agua','vino','cerveza','zumo','cafe','refresco']},
+ {say:'Aquí tiene. ¡Buen provecho!',en:'Here you are. Enjoy your meal!',goal:'Thank them.',model:'Gracias. Igualmente.',acc:['gracias','la cuenta','cuenta','igualmente','buen provecho']}]},
+{id:'et4',t:'Preguntar direcciones',can:'I can ask where a place is and understand simple directions.',set:'You are lost in the street and ask a passer-by.',need:'es8',who:'f',
+ phr:[['Perdone, ¿dónde está…?','Excuse me, where is…?'],['Todo recto','Straight on'],['A la izquierda, a la derecha','Left, right']],
+ turns:[
+ {say:'Hola, ¿necesita ayuda?',en:'Hello, do you need help?',goal:'Ask where the station is.',model:'Perdone, ¿dónde está la estación, por favor?',acc:['donde esta','donde queda','donde hay','busco','donde estan']},
+ {say:'La estación está cerca. Siga todo recto y gire a la izquierda.',en:'The station is close. Go straight on and turn left.',goal:'Repeat the directions and say thank you.',model:'Todo recto y a la izquierda. Gracias.',acc:['todo recto','izquierda','gracias','entendido','vale']},
+ {say:'Está a cinco minutos andando.',en:'It is five minutes on foot.',goal:'Thank them.',model:'Muy bien, muchas gracias.',acc:['gracias','muy bien','vale','perfecto']},
+ {say:'De nada. ¡Buen día!',en:'You are welcome. Have a good day!',goal:'Wish them a good day.',model:'¡Igualmente! Adiós.',acc:['igualmente','adios','gracias','buen dia','hasta luego']}]},
+{id:'et5',t:'En el mercado',can:'I can buy fruit and ask the price.',set:'You are at a food market buying fruit.',need:'es10',who:'m',
+ phr:[['Quisiera…','I would like…'],['¿Cuánto es?','How much is it?'],['Nada más.','Nothing else.']],
+ turns:[
+ {say:'¡Hola! ¿Qué desea?',en:'Hello! What would you like?',goal:'Ask for some apples.',model:'Quisiera unas manzanas, por favor.',acc:['quisiera','quiero','me pone','manzanas','tomates','pan','queso','fruta','kilo','me gustaria']},
+ {say:'¿Cuántas quiere?',en:'How many would you like?',goal:'Say how much you want.',model:'Un kilo, por favor.',acc:['kilo','dos','tres','cinco','medio','unas','poco']},
+ {say:'Aquí tiene. ¿Algo más?',en:'Here you are. Anything else?',goal:'Say that is all and ask the price.',model:'No, nada más. ¿Cuánto es?',acc:['nada mas','no','cuanto','cuesta','si','es todo']},
+ {say:'Son tres euros con cincuenta.',en:'That is three euros fifty.',goal:'Pay and say goodbye.',model:'Aquí tiene. Gracias, adiós.',acc:['aqui tiene','gracias','adios','toma','hasta luego']}]},
+{id:'et6',t:'En la estación',can:'I can buy a train ticket.',set:'You are at the ticket desk of a Spanish station.',need:'es11',who:'f',
+ phr:[['Un billete para…','A ticket to…'],['¿Solo ida o ida y vuelta?','Single or return?'],['¿A qué hora sale el tren?','What time does the train leave?']],
+ turns:[
+ {say:'Buenos días. ¿En qué puedo ayudarle?',en:'Good morning. How can I help you?',goal:'Ask for a ticket to Madrid.',model:'Un billete para Madrid, por favor.',acc:['billete','boleto','un','para']},
+ {say:'¿Solo ida o ida y vuelta?',en:'Single or return?',goal:'Choose one.',model:'Ida y vuelta, por favor.',acc:['ida y vuelta','solo ida','ida','vuelta']},
+ {say:'Son treinta y dos euros. ¿Paga con tarjeta?',en:'That is thirty-two euros. Are you paying by card?',goal:'Say how you pay.',model:'Sí, con tarjeta.',acc:['tarjeta','si','efectivo','no']},
+ {say:'El tren sale a las diez, andén tres.',en:'The train leaves at ten, platform three.',goal:'Thank them.',model:'Gracias. Hasta luego.',acc:['gracias','anden','a que hora','vale','hasta luego','adios']}]},
+{id:'et7',t:'En el hotel',can:'I can check in and ask about breakfast.',set:'You arrive at your hotel.',need:'es12',who:'m',
+ phr:[['Tengo una reserva.','I have a reservation.'],['¿A qué hora es el desayuno?','What time is breakfast?'],['¿Dónde está el ascensor?','Where is the lift?']],
+ turns:[
+ {say:'Buenas tardes, bienvenido al hotel. ¿Tiene una reserva?',en:'Good afternoon, welcome to the hotel. Do you have a reservation?',goal:'Say you have a reservation.',model:'Sí, tengo una reserva a nombre de García.',acc:['reserva','si','no','tengo','a nombre']},
+ {say:'Perfecto. ¿Para cuántas noches?',en:'Perfect. For how many nights?',goal:'Say how many nights.',model:'Para tres noches.',acc:['noche','tres','dos','cuatro','dias','semana']},
+ {say:'Aquí tiene su llave. Su habitación está en el segundo piso.',en:'Here is your key. Your room is on the second floor.',goal:'Ask what time breakfast is.',model:'Gracias. ¿A qué hora es el desayuno?',acc:['desayuno','a que hora','wifi','gracias']},
+ {say:'De siete a diez de la mañana.',en:'From seven to ten in the morning.',goal:'Thank them.',model:'Muy bien, muchas gracias.',acc:['gracias','muy bien','vale','perfecto']}]},
+{id:'et8',t:'Conocer gente',can:'I can chat to someone my own age.',set:'A friendly local starts talking to you at a party.',need:'es16',who:'m',
+ phr:[['Hablo un poco de español.','I speak a little Spanish.'],['¿Y tú?','And you?'],['¡Con mucho gusto!','With pleasure!']],
+ turns:[
+ {say:'¡Hola! ¿Hablas español?',en:'Hello! Do you speak Spanish?',goal:'Say you speak a little.',model:'Sí, un poco. Estoy aprendiendo.',acc:['un poco','si','hablo','aprendiendo','no']},
+ {say:'¡Qué bien! ¿Vives aquí?',en:'How nice! Do you live here?',goal:'Say no, you are on holiday, and ask back.',model:'No, estoy de vacaciones. ¿Y tú?',acc:['no','si','vivo','vacaciones','y tu','soy','vengo']},
+ {say:'Yo vivo en Madrid. ¿Te gusta la ciudad?',en:'I live in Madrid. Do you like the city?',goal:'Say that you like it.',model:'Sí, me gusta mucho.',acc:['me gusta','si','mucho','es bonita','es genial','no']},
+ {say:'¡Genial! ¿Tomamos un café juntos?',en:'Great! Shall we have a coffee together?',goal:'Accept.',model:'Sí, con mucho gusto.',acc:['si','con gusto','vale','claro','buena idea','por que no','encantado']}]},
+{id:'et9',t:'En el médico',can:'I can say what hurts and understand simple advice.',set:'You are not feeling well and see a doctor.',need:'es15',who:'f',
+ phr:[['Me duele la cabeza.','I have a headache.'],['Desde ayer.','Since yesterday.'],['Estoy enfermo.','I am ill.']],
+ turns:[
+ {say:'Buenos días. ¿Qué le pasa?',en:'Good morning. What is the matter?',goal:'Say you have a headache.',model:'Me duele la cabeza.',acc:['me duele','tengo','enfermo','enferma','fiebre','dolor']},
+ {say:'¿Desde cuándo le duele?',en:'Since when has it hurt?',goal:'Say since yesterday.',model:'Desde ayer.',acc:['ayer','desde','dias','esta manana','dos','tres']},
+ {say:'Le doy una medicina. Tómela dos veces al día.',en:'I will give you some medicine. Take it twice a day.',goal:'Thank the doctor.',model:'Gracias, doctor. ¿Es todo?',acc:['gracias','vale','doctor','doctora','es todo','de acuerdo']},
+ {say:'Sí, y descanse mucho. ¡Adiós!',en:'Yes, and rest a lot. Goodbye!',goal:'Say goodbye.',model:'Adiós, gracias.',acc:['adios','gracias','hasta luego']}]},
+{id:'et10',t:'Hacer planes',can:'I can invite someone and agree on a time.',set:'A friend asks about your weekend.',need:'es32',who:'m',
+ phr:[['¿Quieres venir?','Do you want to come?'],['¿A qué hora?','At what time?'],['Nos vemos a las…','See you at…']],
+ turns:[
+ {say:'¡Hola! ¿Qué haces este fin de semana?',en:'Hello! What are you doing this weekend?',goal:'Say you do not know yet and ask back.',model:'No sé todavía. ¿Y tú?',acc:['no se','nada','me quedo','voy a','y tu','trabajo']},
+ {say:'El sábado voy al cine. ¿Quieres venir?',en:'On Saturday I am going to the cinema. Do you want to come?',goal:'Accept and ask the time.',model:'¡Sí, con mucho gusto! ¿A qué hora?',acc:['si','con gusto','a que hora','vale','claro','buena idea','no']},
+ {say:'A las ocho, delante del cine.',en:'At eight, in front of the cinema.',goal:'Agree.',model:'Vale. Nos vemos a las ocho.',acc:['vale','de acuerdo','ocho','nos vemos','perfecto','genial']},
+ {say:'¡Estupendo! ¡Hasta el sábado!',en:'Wonderful! See you Saturday!',goal:'Say see you Saturday.',model:'¡Hasta el sábado!',acc:['hasta el sabado','hasta pronto','hasta luego','adios','nos vemos','chao']}]}
+]};
+/* ---------- FRENCH and SPANISH: listening stories ----------
+   lines: [voice (f|m), text, English]   qs: [question, [options], answer]   need: lesson id that teaches the language used */
+const LSTORY={
+fr:[
+{id:'fs1',t:'Un café à Paris',sub:'Ordering and paying',need:'fr6',lines:[
+ ['m','Bonjour madame. Vous désirez ?','Hello madam. What would you like?'],
+ ['f','Un café et un croissant, s’il vous plaît.','A coffee and a croissant, please.'],
+ ['m','Voilà. Ça fait cinq euros.','Here you are. That is five euros.'],
+ ['f','Voici dix euros.','Here is ten euros.'],
+ ['m','Merci. Voilà votre monnaie. Bonne journée !','Thank you. Here is your change. Have a good day!'],
+ ['f','Merci, au revoir !','Thank you, goodbye!']],
+ qs:[['What does she order?',['A tea and a cake','A coffee and a croissant','A coffee and a sandwich'],'A coffee and a croissant'],
+     ['How much does it cost?',['Five euros','Ten euros','Three euros'],'Five euros'],
+     ['How much does she hand over?',['Five euros','Ten euros','Fifteen euros'],'Ten euros']]},
+{id:'fs2',t:'Mon amie Julie',sub:'Family and friends',need:'fr16',lines:[
+ ['f','Je m’appelle Julie. J’ai vingt-cinq ans.','My name is Julie. I am twenty-five.'],
+ ['f','J’habite à Lyon avec mon frère.','I live in Lyon with my brother.'],
+ ['f','Mon ami Paul habite à Paris.','My friend Paul lives in Paris.'],
+ ['f','Il est professeur. Il aime le football et la musique.','He is a teacher. He likes football and music.'],
+ ['f','Ce week-end, je vais à Paris pour voir Paul.','This weekend I am going to Paris to see Paul.']],
+ qs:[['How old is Julie?',['Twenty','Twenty-five','Thirty'],'Twenty-five'],
+     ['Who does Julie live with?',['Her brother','Paul','Her mother'],'Her brother'],
+     ['What does Paul do?',['Teacher','Doctor','Student'],'Teacher'],
+     ['Why is Julie going to Paris?',['To work','To see Paul','To study'],'To see Paul']]},
+{id:'fs3',t:'À l’hôtel',sub:'Checking in',need:'fr12',lines:[
+ ['f','Bonjour, j’ai une réservation au nom de Dupont.','Hello, I have a reservation in the name of Dupont.'],
+ ['m','Bonjour madame. Oui, une chambre pour deux nuits.','Hello madam. Yes, a room for two nights.'],
+ ['f','C’est ça. Le petit déjeuner est compris ?','That is right. Is breakfast included?'],
+ ['m','Oui, de sept heures à dix heures.','Yes, from seven to ten.'],
+ ['f','Parfait. Où est l’ascenseur ?','Perfect. Where is the lift?'],
+ ['m','Là-bas, à gauche. Votre chambre est au troisième étage.','Over there, on the left. Your room is on the third floor.']],
+ qs:[['How many nights is she staying?',['One','Two','Three'],'Two'],
+     ['When is breakfast?',['Seven to ten','Eight to eleven','Six to nine'],'Seven to ten'],
+     ['Where is the lift?',['On the left','On the right','Behind the desk'],'On the left'],
+     ['Which floor is her room on?',['The first','The second','The third'],'The third']]},
+{id:'fs4',t:'Ma journée',sub:'A daily routine',need:'fr30',lines:[
+ ['f','Le matin, je me lève à sept heures.','In the morning I get up at seven.'],
+ ['f','Je prends un café et je vais au travail en bus.','I have a coffee and I go to work by bus.'],
+ ['f','À midi, je mange une salade avec mes collègues.','At midday I eat a salad with my colleagues.'],
+ ['f','Le soir, je rentre à six heures et je prépare le dîner.','In the evening I get home at six and make dinner.'],
+ ['f','Après le dîner, je regarde un film.','After dinner I watch a film.'],
+ ['f','Je me couche à onze heures.','I go to bed at eleven.']],
+ qs:[['How does she get to work?',['By bus','By car','On foot'],'By bus'],
+     ['What does she eat at midday?',['A salad','Pizza','Soup'],'A salad'],
+     ['What does she do after dinner?',['Watches a film','Reads a book','Goes out'],'Watches a film'],
+     ['When does she go to bed?',['At ten','At eleven','At midnight'],'At eleven']]},
+{id:'fs5',t:'Au marché',sub:'Buying fruit and cheese',need:'fr10',lines:[
+ ['m','Bonjour ! Des pommes, des tomates, du fromage ?','Hello! Apples, tomatoes, cheese?'],
+ ['f','Je voudrais un kilo de pommes, s’il vous plaît.','I would like a kilo of apples, please.'],
+ ['m','Voilà. Et avec ça ?','Here you are. And with that?'],
+ ['f','Deux cents grammes de fromage.','Two hundred grams of cheese.'],
+ ['m','Très bien. Ça fait huit euros vingt.','Very good. That is eight euros twenty.'],
+ ['f','Voilà. Merci, bonne journée !','Here you are. Thank you, have a good day!']],
+ qs:[['What does she buy first?',['Tomatoes','Apples','Bread'],'Apples'],
+     ['How much cheese does she buy?',['100 grams','200 grams','A kilo'],'200 grams'],
+     ['What is the total?',['Eight euros twenty','Twelve euros','Eighteen euros'],'Eight euros twenty']]},
+{id:'fs6',t:'Un week-end à Nice',sub:'Making plans',need:'fr26',lines:[
+ ['f','Qu’est-ce que tu fais ce week-end ?','What are you doing this weekend?'],
+ ['m','Je vais à Nice avec ma sœur. Il fait beau là-bas.','I am going to Nice with my sister. The weather is nice there.'],
+ ['f','Super ! Vous partez quand ?','Great! When do you leave?'],
+ ['m','Samedi matin, en train.','Saturday morning, by train.'],
+ ['f','Et vous revenez quand ?','And when do you come back?'],
+ ['m','Dimanche soir. Je te montre les photos lundi !','Sunday evening. I will show you the photos on Monday!']],
+ qs:[['Where is he going?',['Paris','Nice','Lyon'],'Nice'],
+     ['Who is he going with?',['His sister','His friend','His mother'],'His sister'],
+     ['How do they travel?',['By train','By plane','By car'],'By train'],
+     ['When do they come back?',['Saturday morning','Sunday evening','Monday'],'Sunday evening']]}
+],
+es:[
+{id:'ls1',t:'Un café en Madrid',sub:'Ordering and paying',need:'es6',lines:[
+ ['m','Buenos días, señora. ¿Qué desea?','Good morning, madam. What would you like?'],
+ ['f','Un café y un cruasán, por favor.','A coffee and a croissant, please.'],
+ ['m','Aquí tiene. Son cinco euros.','Here you are. That is five euros.'],
+ ['f','Tome, diez euros.','Here, ten euros.'],
+ ['m','Gracias. Aquí tiene el cambio. ¡Buen día!','Thank you. Here is your change. Have a good day!'],
+ ['f','Gracias, ¡adiós!','Thank you, goodbye!']],
+ qs:[['What does she order?',['A tea and a cake','A coffee and a croissant','A coffee and a sandwich'],'A coffee and a croissant'],
+     ['How much does it cost?',['Five euros','Ten euros','Three euros'],'Five euros'],
+     ['How much does she hand over?',['Five euros','Ten euros','Fifteen euros'],'Ten euros']]},
+{id:'ls2',t:'Mi amiga Julia',sub:'Family and friends',need:'es16',lines:[
+ ['f','Me llamo Julia. Tengo veinticinco años.','My name is Julia. I am twenty-five.'],
+ ['f','Vivo en Sevilla con mi hermano.','I live in Seville with my brother.'],
+ ['f','Mi amigo Pablo vive en Madrid.','My friend Pablo lives in Madrid.'],
+ ['f','Es profesor. Le gusta el fútbol y la música.','He is a teacher. He likes football and music.'],
+ ['f','Este fin de semana voy a Madrid para ver a Pablo.','This weekend I am going to Madrid to see Pablo.']],
+ qs:[['How old is Julia?',['Twenty','Twenty-five','Thirty'],'Twenty-five'],
+     ['Who does Julia live with?',['Her brother','Pablo','Her mother'],'Her brother'],
+     ['What does Pablo do?',['Teacher','Doctor','Student'],'Teacher'],
+     ['Why is Julia going to Madrid?',['To work','To see Pablo','To study'],'To see Pablo']]},
+{id:'ls3',t:'En el hotel',sub:'Checking in',need:'es12',lines:[
+ ['f','Buenas tardes, tengo una reserva a nombre de Ruiz.','Good afternoon, I have a reservation in the name of Ruiz.'],
+ ['m','Buenas tardes, señora. Sí, una habitación para dos noches.','Good afternoon, madam. Yes, a room for two nights.'],
+ ['f','Eso es. ¿El desayuno está incluido?','That is right. Is breakfast included?'],
+ ['m','Sí, de siete a diez.','Yes, from seven to ten.'],
+ ['f','Perfecto. ¿Dónde está el ascensor?','Perfect. Where is the lift?'],
+ ['m','Allí, a la izquierda. Su habitación está en el tercer piso.','Over there, on the left. Your room is on the third floor.']],
+ qs:[['How many nights is she staying?',['One','Two','Three'],'Two'],
+     ['When is breakfast?',['Seven to ten','Eight to eleven','Six to nine'],'Seven to ten'],
+     ['Where is the lift?',['On the left','On the right','Behind the desk'],'On the left'],
+     ['Which floor is her room on?',['The first','The second','The third'],'The third']]},
+{id:'ls4',t:'Mi día',sub:'A daily routine',need:'es30',lines:[
+ ['f','Por la mañana me levanto a las siete.','In the morning I get up at seven.'],
+ ['f','Tomo un café y voy al trabajo en autobús.','I have a coffee and go to work by bus.'],
+ ['f','A mediodía como una ensalada con mis compañeros.','At midday I eat a salad with my colleagues.'],
+ ['f','Por la tarde vuelvo a casa a las seis y preparo la cena.','In the evening I get home at six and make dinner.'],
+ ['f','Después de cenar veo una película.','After dinner I watch a film.'],
+ ['f','Me acuesto a las once.','I go to bed at eleven.']],
+ qs:[['How does she get to work?',['By bus','By car','On foot'],'By bus'],
+     ['What does she eat at midday?',['A salad','Pizza','Soup'],'A salad'],
+     ['What does she do after dinner?',['Watches a film','Reads a book','Goes out'],'Watches a film'],
+     ['When does she go to bed?',['At ten','At eleven','At midnight'],'At eleven']]},
+{id:'ls5',t:'En el mercado',sub:'Buying fruit and cheese',need:'es10',lines:[
+ ['m','¡Buenos días! ¿Manzanas, tomates, queso?','Good morning! Apples, tomatoes, cheese?'],
+ ['f','Quisiera un kilo de manzanas, por favor.','I would like a kilo of apples, please.'],
+ ['m','Aquí tiene. ¿Algo más?','Here you are. Anything else?'],
+ ['f','Doscientos gramos de queso.','Two hundred grams of cheese.'],
+ ['m','Muy bien. Son ocho euros con veinte.','Very good. That is eight euros twenty.'],
+ ['f','Tome. Gracias, ¡buen día!','Here you are. Thank you, have a good day!']],
+ qs:[['What does she buy first?',['Tomatoes','Apples','Bread'],'Apples'],
+     ['How much cheese does she buy?',['100 grams','200 grams','A kilo'],'200 grams'],
+     ['What is the total?',['Eight euros twenty','Twelve euros','Eighteen euros'],'Eight euros twenty']]},
+{id:'ls6',t:'Un fin de semana en Valencia',sub:'Making plans',need:'es26',lines:[
+ ['f','¿Qué haces este fin de semana?','What are you doing this weekend?'],
+ ['m','Voy a Valencia con mi hermana. Hace buen tiempo allí.','I am going to Valencia with my sister. The weather is nice there.'],
+ ['f','¡Genial! ¿Cuándo os vais?','Great! When are you leaving?'],
+ ['m','El sábado por la mañana, en tren.','Saturday morning, by train.'],
+ ['f','¿Y cuándo volvéis?','And when do you come back?'],
+ ['m','El domingo por la noche. ¡Te enseño las fotos el lunes!','Sunday night. I will show you the photos on Monday!']],
+ qs:[['Where is he going?',['Madrid','Valencia','Seville'],'Valencia'],
+     ['Who is he going with?',['His sister','His friend','His mother'],'His sister'],
+     ['How do they travel?',['By train','By plane','By car'],'By train'],
+     ['When do they come back?',['Saturday morning','Sunday night','Monday'],'Sunday night']]}
+]};
+/* ---------- FRENCH and SPANISH: grammar lessons ----------
+   id, t, intro, rules: [text], ex: [[target language, English]], drill: [[prompt, [options], answer]]
+   In a drill prompt, ___ marks the gap. */
+const LGRAM={
+fr:[
+{id:'fg1',t:'Les articles',intro:'Every French noun is masculine or feminine, and the little word in front shows which.',
+ rules:['The: “le” (masculine), “la” (feminine), “les” (plural), and “l’” before a vowel.','A: “un” (masculine), “une” (feminine). Plural “some”: “des”.','Learn each noun with its article: “le livre”, “la table”.'],
+ ex:[['le garçon, la fille, les enfants','the boy, the girl, the children'],['un café, une pomme, des amis','a coffee, an apple, some friends'],['l’eau, l’hôtel','the water, the hotel']],
+ drill:[['___ pomme (the apple)',['le','la','les'],'la'],['___ café (a coffee)',['un','une','des'],'un'],['___ enfants (the children)',['le','la','les'],'les'],['___ table (a table)',['un','une','des'],'une'],['___ hôtel (the hotel)',['la','l’','les'],'l’']]},
+{id:'fg2',t:'Être et avoir',intro:'The two most useful verbs. Learn them by heart: they appear in almost every sentence.',
+ rules:['être (to be): je suis, tu es, il/elle est, nous sommes, vous êtes, ils/elles sont.','avoir (to have): j’ai, tu as, il/elle a, nous avons, vous avez, ils/elles ont.','Age uses avoir: “j’ai vingt ans”, not “je suis vingt ans”.'],
+ ex:[['Je suis étudiant.','I am a student.'],['Elle a deux frères.','She has two brothers.'],['Nous sommes en retard.','We are late.'],['Ils ont vingt ans.','They are twenty years old.']],
+ drill:[['Je ___ fatigué.',['suis','ai','es'],'suis'],['Tu ___ faim ?',['es','as','a'],'as'],['Nous ___ à Paris.',['avons','sommes','êtes'],'sommes'],['Elle ___ trente ans.',['est','a','ont'],'a'],['Vous ___ français ?',['êtes','avez','sont'],'êtes']]},
+{id:'fg3',t:'Les verbes en -er',intro:'Most French verbs end in -er and follow one easy pattern. Learn it once and use it for hundreds of verbs.',
+ rules:['Remove -er and add: -e, -es, -e, -ons, -ez, -ent.','parler: je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent.','Many endings are silent: “parle”, “parles” and “parlent” all sound the same.'],
+ ex:[['Je parle français.','I speak French.'],['Nous mangeons à midi.','We eat at midday.'],['Ils habitent à Lyon.','They live in Lyon.'],['Tu aimes la musique ?','Do you like music?']],
+ drill:[['Je ___ français. (parler)',['parle','parles','parlons'],'parle'],['Nous ___ au restaurant. (manger)',['mangent','mangeons','mangez'],'mangeons'],['Ils ___ à Paris. (habiter)',['habite','habitons','habitent'],'habitent'],['Tu ___ le café ? (aimer)',['aimes','aime','aimez'],'aimes'],['Vous ___ bien. (travailler)',['travaillez','travaillons','travaille'],'travaillez']]},
+{id:'fg4',t:'La négation',intro:'To say “not”, French puts two small words around the verb.',
+ rules:['ne + verb + pas: “je ne parle pas”.','Before a vowel: “n’” — “je n’ai pas”.','In fast speech people often drop “ne”, but keep it in writing and while you learn.'],
+ ex:[['Je ne comprends pas.','I do not understand.'],['Il n’est pas là.','He is not here.'],['Nous n’avons pas de voiture.','We do not have a car.']],
+ drill:[['Je ___ comprends ___.',['ne … pas','pas … ne','non … pas'],'ne … pas'],['Elle ___ est ___ ici.',['n’ … pas','ne … non','pas … n’'],'n’ … pas'],['Nous ___ parlons ___ anglais.',['ne … pas','n’ … pas','pas … ne'],'ne … pas'],['Tu ___ as ___ faim ?',['n’ … pas','ne … pas','pas … n’'],'n’ … pas']]},
+{id:'fg5',t:'Poser des questions',intro:'Three easy ways to ask a question, and the question words you will use every day.',
+ rules:['Raise your voice: “Tu parles français ?”.','Put “est-ce que” first: “Est-ce que tu parles français ?”.','Question words: où (where), quand (when), comment (how), pourquoi (why), combien (how much), qui (who), que/quoi (what).'],
+ ex:[['Où est la gare ?','Where is the station?'],['Comment allez-vous ?','How are you?'],['Pourquoi tu pars ?','Why are you leaving?'],['Combien ça coûte ?','How much does it cost?']],
+ drill:[['___ est la gare ? (where)',['Où','Quand','Pourquoi'],'Où'],['___ ça coûte ? (how much)',['Combien','Comment','Qui'],'Combien'],['___ vous vous appelez ? (how)',['Comment','Où','Quand'],'Comment'],['___ tu pars ? (when)',['Quand','Qui','Où'],'Quand'],['___ tu es triste ? (why)',['Pourquoi','Comment','Combien'],'Pourquoi']]},
+{id:'fg6',t:'Les adjectifs',intro:'Adjectives agree with the noun and most come after it.',
+ rules:['Feminine usually adds -e: “petit” → “petite”.','Plural usually adds -s: “petits”, “petites”.','Most adjectives follow the noun: “une voiture rouge”. A few short ones come before: “un grand homme”, “une belle maison”.'],
+ ex:[['un garçon petit / une fille petite','a small boy / a small girl'],['des chats noirs','black cats'],['une belle maison','a beautiful house']],
+ drill:[['une robe ___ (green)',['vert','verte','verts'],'verte'],['des chats ___ (black)',['noir','noirs','noire'],'noirs'],['une fille ___ (small)',['petit','petite','petits'],'petite'],['un garçon ___ (tall)',['grand','grande','grands'],'grand'],['des maisons ___ (beautiful)',['beau','belles','beaux'],'belles']]},
+{id:'fg7',t:'Le passé composé',intro:'The everyday past tense: what happened, in two parts.',
+ rules:['avoir (present) + past participle: “j’ai mangé”, “nous avons fini”.','For -er verbs the participle ends in -é: manger → mangé.','Some verbs of movement use être: “je suis allé”, “elle est arrivée”. The participle agrees with the subject.'],
+ ex:[['J’ai mangé une pizza.','I ate a pizza.'],['Nous avons visité Paris.','We visited Paris.'],['Elle est arrivée hier.','She arrived yesterday.'],['Je suis allé au cinéma.','I went to the cinema.']],
+ drill:[['Hier, j’___ mangé une pizza.',['ai','suis','ont'],'ai'],['Nous ___ visité le musée.',['avons','sommes','avez'],'avons'],['Elle ___ arrivée à midi.',['est','a','ont'],'est'],['Il a ___ au restaurant. (manger)',['mangé','manger','mange'],'mangé'],['Je suis ___ au marché. (aller)',['allé','aller','vais'],'allé']]},
+{id:'fg8',t:'Le futur proche',intro:'The simplest way to talk about the future: “going to”.',
+ rules:['aller (present) + infinitive: “je vais manger”.','aller: je vais, tu vas, il va, nous allons, vous allez, ils vont.','Add a time word: “demain”, “ce soir”, “la semaine prochaine”.'],
+ ex:[['Je vais manger.','I am going to eat.'],['Nous allons voyager demain.','We are going to travel tomorrow.'],['Elle va travailler ce soir.','She is going to work tonight.']],
+ drill:[['Je ___ manger.',['vais','vas','va'],'vais'],['Nous ___ voyager demain.',['allons','allez','vont'],'allons'],['Ils ___ arriver à huit heures.',['vont','va','allons'],'vont'],['Tu ___ travailler ce soir ?',['vas','vais','va'],'vas'],['Elle va ___ demain. (partir)',['partir','part','partie'],'partir']]},
+{id:'fg9',t:'Les possessifs',intro:'“My”, “your”, “his/her”: the word follows the thing owned, not the owner.',
+ rules:['my: mon (masculine), ma (feminine), mes (plural).','your: ton, ta, tes. his/her: son, sa, ses.','Before a vowel use mon/ton/son even for feminine: “mon amie”.'],
+ ex:[['mon frère, ma sœur, mes parents','my brother, my sister, my parents'],['ton ami, ta maison','your friend, your house'],['son père, sa mère, ses enfants','his/her father, mother, children']],
+ drill:[['___ sœur (my sister)',['mon','ma','mes'],'ma'],['___ parents (my parents)',['mon','ma','mes'],'mes'],['___ frère (your brother)',['ton','ta','tes'],'ton'],['___ maison (her house)',['son','sa','ses'],'sa'],['___ amie (my friend, female)',['ma','mon','mes'],'mon']]}
+],
+es:[
+{id:'eg1',t:'Los artículos',intro:'Every Spanish noun is masculine or feminine, and the little word in front shows which.',
+ rules:['The: “el” (masculine), “la” (feminine), “los” and “las” (plural).','A: “un” (masculine), “una” (feminine). Plural “some”: “unos”, “unas”.','Most nouns ending in -o are masculine and in -a feminine, with exceptions: “el día”, “la mano”.'],
+ ex:[['el chico, la chica, los niños','the boy, the girl, the children'],['un café, una manzana, unos amigos','a coffee, an apple, some friends'],['el agua, el hotel','the water, the hotel']],
+ drill:[['___ manzana (the apple)',['el','la','los'],'la'],['___ café (a coffee)',['un','una','unos'],'un'],['___ niños (the children)',['el','la','los'],'los'],['___ mesa (a table)',['un','una','unos'],'una'],['___ libros (the books)',['los','las','la'],'los']]},
+{id:'eg2',t:'Ser y estar',intro:'Spanish has two verbs for “to be”. Think: ser for what something is, estar for how or where it is.',
+ rules:['ser: soy, eres, es, somos, sois, son. Use it for identity, job, origin and time: “soy profesor”, “es de Madrid”.','estar: estoy, estás, está, estamos, estáis, están. Use it for place and state: “estoy cansado”, “está en casa”.','Same adjective, different meaning: “es aburrido” (he is boring), “está aburrido” (he is bored).'],
+ ex:[['Soy de Londres.','I am from London.'],['Estoy cansado.','I am tired.'],['El hotel está cerca.','The hotel is close.'],['Mi hermana es médica.','My sister is a doctor.']],
+ drill:[['Yo ___ profesor.',['soy','estoy','es'],'soy'],['Ella ___ en casa.',['es','está','son'],'está'],['Nosotros ___ de España.',['somos','estamos','están'],'somos'],['¿Cómo ___ tú?',['eres','estás','es'],'estás'],['Mi madre ___ enfermera.',['es','está','soy'],'es']]},
+{id:'eg3',t:'Los verbos en -ar',intro:'Many Spanish verbs end in -ar and follow one easy pattern.',
+ rules:['Remove -ar and add: -o, -as, -a, -amos, -áis, -an.','hablar: hablo, hablas, habla, hablamos, habláis, hablan.','You can usually drop “yo”, “tú” and so on: the ending already tells you who.'],
+ ex:[['Hablo español.','I speak Spanish.'],['Trabajamos en Madrid.','We work in Madrid.'],['¿Cantas bien?','Do you sing well?'],['Ellos compran pan.','They buy bread.']],
+ drill:[['Yo ___ español. (hablar)',['hablo','hablas','habla'],'hablo'],['Nosotros ___ en Madrid. (trabajar)',['trabajan','trabajamos','trabajáis'],'trabajamos'],['Ellos ___ pan. (comprar)',['compro','compra','compran'],'compran'],['Tú ___ mucho. (cantar)',['cantas','canta','cantamos'],'cantas'],['Ella ___ en una tienda. (trabajar)',['trabaja','trabajo','trabajan'],'trabaja']]},
+{id:'eg4',t:'La negación',intro:'Saying “not” is the easiest part of Spanish.',
+ rules:['Put “no” before the verb: “no hablo”.','Double negatives are normal: “no tengo nada” (I do not have anything).','Short answers: “No, gracias.” “No sé.”'],
+ ex:[['No entiendo.','I do not understand.'],['Ella no trabaja hoy.','She does not work today.'],['No tengo nada.','I have nothing.']],
+ drill:[['Yo ___ hablo francés.',['no','nada','nunca'],'no'],['Ella ___ trabaja hoy.',['no','ni','nada'],'no'],['No tengo ___.',['nada','nadie','no'],'nada'],['___ entiendo.',['No','Nada','Ni'],'No']]},
+{id:'eg5',t:'Hacer preguntas',intro:'Two easy ways to ask a question, and the question words you will use every day.',
+ rules:['Raise your voice and write “¿ … ?”: “¿Hablas español?”.','Question words carry an accent: qué, quién, dónde, cuándo, cómo, por qué, cuánto.','The upside-down mark ¿ starts a question and ? ends it.'],
+ ex:[['¿Dónde está la estación?','Where is the station?'],['¿Cómo estás?','How are you?'],['¿Por qué te vas?','Why are you leaving?'],['¿Cuánto cuesta?','How much does it cost?']],
+ drill:[['¿___ está la estación? (where)',['Dónde','Cuándo','Por qué'],'Dónde'],['¿___ cuesta? (how much)',['Cuánto','Cómo','Quién'],'Cuánto'],['¿___ te llamas? (how)',['Cómo','Dónde','Cuándo'],'Cómo'],['¿___ vienes? (when)',['Cuándo','Quién','Dónde'],'Cuándo'],['¿___ estás triste? (why)',['Por qué','Cómo','Cuánto'],'Por qué']]},
+{id:'eg6',t:'Los adjetivos',intro:'Adjectives agree with the noun and usually come after it.',
+ rules:['-o changes to -a for feminine: “alto” → “alta”.','Plural adds -s (or -es after a consonant): “altos”, “azules”.','Adjectives usually follow the noun: “una casa blanca”. Adjectives ending in -e or a consonant do not change for gender: “un coche grande”, “una casa grande”.'],
+ ex:[['un chico alto / una chica alta','a tall boy / a tall girl'],['unos gatos negros','some black cats'],['una casa grande','a big house']],
+ drill:[['una casa ___ (white)',['blanco','blanca','blancos'],'blanca'],['unos gatos ___ (black)',['negro','negros','negra'],'negros'],['una chica ___ (tall)',['alto','alta','altos'],'alta'],['un coche ___ (small)',['pequeño','pequeña','pequeños'],'pequeño'],['unas flores ___ (red)',['rojo','rojas','rojos'],'rojas']]},
+{id:'eg7',t:'El pretérito perfecto',intro:'The past tense for what you have done, built in two parts.',
+ rules:['haber (present) + past participle: “he comido”.','haber: he, has, ha, hemos, habéis, han.','Participles: -ar → -ado, -er/-ir → -ido: “hablado”, “comido”, “vivido”. In Spain it is used for recent events: “Hoy he trabajado mucho”.'],
+ ex:[['He comido una paella.','I have eaten a paella.'],['Hemos visitado Madrid.','We have visited Madrid.'],['¿Has terminado?','Have you finished?'],['Ella ha vivido aquí.','She has lived here.']],
+ drill:[['Yo ___ comido paella.',['he','has','ha'],'he'],['Nosotros ___ visitado el museo.',['hemos','han','has'],'hemos'],['Ella ha ___ mucho. (trabajar)',['trabajado','trabajar','trabajo'],'trabajado'],['¿Tú ___ terminado?',['has','he','han'],'has'],['Ellos han ___ aquí. (vivir)',['vivido','vivir','viven'],'vivido']]},
+{id:'eg8',t:'El futuro próximo',intro:'The simplest way to talk about the future: “going to”.',
+ rules:['ir + a + infinitive: “voy a comer”.','ir: voy, vas, va, vamos, vais, van.','Add a time word: “mañana”, “esta noche”, “la semana que viene”.'],
+ ex:[['Voy a comer.','I am going to eat.'],['Vamos a viajar mañana.','We are going to travel tomorrow.'],['Ella va a trabajar esta noche.','She is going to work tonight.']],
+ drill:[['Yo ___ a comer.',['voy','vas','va'],'voy'],['Nosotros ___ a viajar mañana.',['vamos','vais','van'],'vamos'],['Ellos ___ a llegar a las ocho.',['van','va','vamos'],'van'],['¿Tú ___ a trabajar esta noche?',['vas','voy','va'],'vas'],['Ella va a ___ mañana. (salir)',['salir','sale','salió'],'salir']]},
+{id:'eg9',t:'Los posesivos y gustar',intro:'“My”, “your”, “his/her”, and how to say what you like.',
+ rules:['mi / mis (my), tu / tus (your), su / sus (his, her, their). They agree with the thing owned: “mi hermano”, “mis padres”.','“Gustar” works backwards: “me gusta el café” means “the coffee pleases me”.','Use “gusta” for one thing and “gustan” for several: “me gustan los gatos”.'],
+ ex:[['mi hermano, mis padres','my brother, my parents'],['Me gusta el café.','I like coffee.'],['Me gustan los gatos.','I like cats.'],['¿Te gusta tu casa?','Do you like your house?']],
+ drill:[['___ padres (my parents)',['mi','mis','me'],'mis'],['Me ___ el café.',['gusta','gustan','gusto'],'gusta'],['Me ___ los gatos.',['gusta','gustan','gustas'],'gustan'],['___ hermano (your brother)',['tu','tus','te'],'tu'],['¿Te ___ la música?',['gusta','gustan','gustas'],'gusta']]}
+]};
 /* Coloured lesson icons for French and Spanish (original artwork, one per lesson number) */
 const LG_ICO={
 1:'<g fill="#FFC857"><rect x="6" y="11" width="12" height="9" rx="4.5"/><rect x="6" y="5" width="2.8" height="9" rx="1.4"/><rect x="9.4" y="3.5" width="2.8" height="10" rx="1.4"/><rect x="12.8" y="4" width="2.8" height="10" rx="1.4"/><rect x="16.2" y="6" width="2.6" height="9" rx="1.3"/></g><path d="M3 9c1-2 2-3 3.5-3.5M21 7c-.8-1.6-1.8-2.6-3-3" stroke="#FF8A5B" stroke-width="1.4" fill="none" stroke-linecap="round"/>',
@@ -5702,7 +6233,31 @@ const LG_ICO={
 31:'<circle cx="12" cy="12" r="9.2" fill="#fff"/><path d="M12 2.8a9.2 9.2 0 016.5 2.7l-3.3 3.3a4.6 4.6 0 00-3.2-1.4zM21.2 12a9.2 9.2 0 01-2.7 6.5l-3.3-3.3a4.6 4.6 0 001.4-3.2zM12 21.2a9.2 9.2 0 01-6.5-2.7l3.3-3.3a4.6 4.6 0 003.2 1.4zM2.8 12a9.2 9.2 0 012.7-6.5l3.3 3.3A4.6 4.6 0 007.4 12z" fill="#E4572E"/><circle cx="12" cy="12" r="9.2" fill="none" stroke="#C9CFDA" stroke-width=".8"/>',
 32:'<ellipse cx="8.5" cy="8.5" rx="4.6" ry="5.4" fill="#FF5D73"/><ellipse cx="16" cy="9.5" rx="4.2" ry="5" fill="#5B8DEF"/><path d="M8.5 14c0 3-1 5-2.5 7.5M16 14.5c0 3 1 4.5 2 7" stroke="#7A8599" stroke-width="1.2" fill="none" stroke-linecap="round"/><ellipse cx="7" cy="6.5" rx="1.1" ry="1.7" fill="#fff" opacity=".6"/>'
 };
+
+LG_ICO[33]='<path d="M5 3.5h14a1.5 1.5 0 011.5 1.5v14a1.5 1.5 0 01-1.5 1.5H5A1.5 1.5 0 013.5 19V5A1.5 1.5 0 015 3.5z" fill="#FFF3E0"/><path d="M12 3.5v17" stroke="#E4572E" stroke-width="1.4"/><path d="M6 8h4M6 11h4M14 8h4M14 11h4M6 14h4M14 14h4" stroke="#B9701B" stroke-width="1.3" stroke-linecap="round"/><path d="M12 3.5v7l2-1.5 2 1.5v-7" fill="#E4572E"/>';
+LG_ICO[34]='<path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="#FFC857"/><path d="M12 6.5l1.4 3 3.2.4" stroke="#fff" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".7"/>';
+LG_ICO[35]='<path d="M2.5 13.2l8.2-1.6L7 4h2.4l6.4 6.6 4.6-.9c1.6-.3 2.5 1 1.2 1.9L17 14l-3.4 6.6H11l1.2-6.2-6.3.9L4 17.6H2.5l1.2-3.9z" fill="#5B8DEF"/><path d="M13 10.4l2.8-.5" stroke="#fff" stroke-width="1.2" opacity=".6"/>';
+LG_ICO[36]='<rect x="3" y="4" width="18" height="12" rx="2" fill="#33405A"/><rect x="5" y="6" width="14" height="8" rx="1" fill="#7FD1AE"/><path d="M7 12l3-3 2.5 2 3.5-3.5" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 18h20l-1.4 2.5H3.4z" fill="#9AA6C0"/>';
+LG_ICO[37]='<circle cx="12" cy="12" r="9.5" fill="#FF8A5B"/><circle cx="8.8" cy="10" r="1.3" fill="#fff"/><circle cx="15.2" cy="10" r="1.3" fill="#fff"/><path d="M7.5 15.5c1.4-2 7.6-2 9 0" stroke="#fff" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M5 5.5l3 1.8M19 5.5l-3 1.8" stroke="#B9501E" stroke-width="1.5" stroke-linecap="round"/>';
+LG_ICO[38]='<path d="M20.5 6.2a5 5 0 01-6.4 5.6L7.4 18.6a2.2 2.2 0 11-3-3l6.8-6.7A5 5 0 0117.8 3.5L14.7 6.6l1 2.7 2.7 1z" fill="#9AA6C0"/><circle cx="5.9" cy="17.1" r="1" fill="#fff"/>';
 function lgIc(l,cls){const n=parseInt(String(l.id).replace(/\D/g,''),10);return '<svg class="lic'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+(LG_ICO[n]||LG_ICO[1])+'</svg>';}
+
+/* Russian lesson icons (same coloured style as French and Spanish): index = lesson number; a number reuses a French/Spanish icon */
+const RU_ICO={
+0:'<path d="M4 14v-2a8 8 0 0116 0v2" stroke="#5B8DEF" stroke-width="2.2" fill="none" stroke-linecap="round"/><rect x="3" y="13" width="4.500" height="7" rx="2" fill="#FF5D73"/><rect x="16.500" y="13" width="4.500" height="7" rx="2" fill="#FF5D73"/>',
+1:'<rect x="3" y="3" width="18" height="18" rx="5" fill="#E4572E"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="14" fill="#fff">Ж</text>',
+2:'<g fill="#5B8DEF"><rect x="3" y="9" width="3" height="6" rx="1.5"/><rect x="8" y="5" width="3" height="14" rx="1.5"/><rect x="13" y="7.5" width="3" height="9" rx="1.5"/><rect x="18" y="10" width="3" height="4" rx="1.5"/></g><path d="M9 2.5l1 2" stroke="#FF8A5B" stroke-width="1.6" stroke-linecap="round"/>',
+3:'<rect x="3" y="3" width="18" height="18" rx="5" fill="#B28DFF"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="14" fill="#fff">ь</text>',
+4:'<path d="M12 6C9.5 4.5 6 4.2 3 5v13c3-.8 6.500-.5 9 1z" fill="#FFF3E0"/><path d="M12 6c2.500-1.500 6-1.800 9-1v13c-3-.8-6.500-.5-9 1z" fill="#FFD9A0"/><path d="M12 6v13" stroke="#B9701B" stroke-width="1.2"/><path d="M5.500 8.500c1.500-.2 3 0 4.500.7M14 9.200c1.500-.7 3-.9 4.500-.7" stroke="#E4572E" stroke-width="1.2" fill="none" stroke-linecap="round"/>',
+5:1,6:20,
+7:'<circle cx="8" cy="6.500" r="3" fill="#5B8DEF"/><path d="M3 18c0-4.500 2-6.500 5-6.500s5 2 5 6.500z" fill="#5B8DEF"/><circle cx="16.500" cy="6.500" r="3" fill="#FF7FA0"/><path d="M12 18c0-3.500 1.800-5.500 4.500-5.500s4.500 2 4.500 5.500z" fill="#FF7FA0"/><path d="M12 19.500h9" stroke="#FF7FA0" stroke-width="1.600" stroke-linecap="round"/>',
+8:'<path d="M13.500 2.500L5 13.500h6l-1.500 8 9-11.500h-6.200z" fill="#FFC857" stroke="#E9A23B" stroke-width="1" stroke-linejoin="round"/>',
+9:'<path d="M3 8h11l-3-3M21 16H10l3 3" stroke="#3FB8AF" stroke-width="2.400" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="8" r="2.200" fill="#FF8A5B"/><circle cx="6" cy="16" r="2.200" fill="#B28DFF"/>',
+10:24,11:4,12:8,
+13:'<circle cx="12" cy="12" r="9.500" fill="#FF5D73"/><circle cx="12" cy="12" r="6.500" fill="#fff"/><circle cx="12" cy="12" r="3.600" fill="#FF5D73"/><circle cx="12" cy="12" r="1.300" fill="#fff"/>',
+14:'<path d="M3 9l2.500-4h13L21 9z" fill="#FFB38A"/><rect x="3" y="9" width="18" height="11" rx="1.800" fill="#E9A23B"/><rect x="8.500" y="9" width="7" height="3.500" rx="1" fill="#B9701B"/><path d="M7 15.500h10" stroke="#fff" stroke-width="1.400" stroke-linecap="round" opacity=".6" stroke-dasharray="1 3"/>',
+15:18,16:29,17:9,18:26,19:11,20:30,21:27,22:22,23:16,24:17};
+function ruIc(i,cls){let v=RU_ICO[i];if(typeof v==='number')v=LG_ICO[v];if(!v)v=LG_ICO[1];return '<svg class="lic'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+v+'</svg>';}
 /* ---------- LANGUAGES: selector, per-language progress, and the French and Spanish starter courses ----------
    Russian is untouched: its progress stays in S (localStorage "slovo.russian.v1"). French and Spanish keep their own lessons and
    spaced-repetition cards in a separate key (bunova.langs.v1), so switching language can never overwrite Russian progress.
@@ -5714,13 +6269,14 @@ const LANG_META=[{code:'ru',name:'Russian',native:'Русский',flag:lgFlag('
 const LBY={},LPH={};   /* lesson id -> {code,lesson}; card key -> phrase */
 Object.keys(LCOURSE).forEach(code=>LCOURSE[code].lessons.forEach(l=>{LBY[l.id]={code,l};
  l.list=l.phrases.map((p,i)=>{const o={key:l.id+'.'+i,lid:l.id,code,t:p[0],h:p[1],en:p[2],note:p[3]||''};LPH[o.key]=o;return o;});}));
-const lsBlank=()=>({les:{},cards:{}});
+const lsBlank=()=>({les:{},cards:{},talk:{},story:{},gram:{}});
 function lsLoad(){let o={};try{o=JSON.parse(localStorage.getItem(LKEY))||{};}catch(e){o={};}
  if(typeof o!=='object'||Array.isArray(o))o={};
  const out={v:1,cur:(o.cur==='fr'||o.cur==='es')?o.cur:'ru'};
  ['fr','es'].forEach(k=>{const s=o[k]&&typeof o[k]==='object'?o[k]:{},b=lsBlank();
   Object.keys(s.les||{}).forEach(id=>{const v=s.les[id];if(LBY[id]&&LBY[id].code===k&&v&&typeof v==='object')b.les[id]={s:Math.max(0,Math.min(100,+v.s||0)),t:+v.t||0,n:Math.max(1,Math.round(+v.n||1))};});
   Object.keys(s.cards||{}).forEach(key=>{const c=s.cards[key];if(LPH[key]&&LPH[key].code===k&&c&&typeof c==='object')b.cards[key]={b:Math.max(0,Math.min(5,Math.round(+c.b||0))),due:+c.due||0,ok:+c.ok||0,bad:+c.bad||0,seen:+c.seen||0};});
+  ['talk','story','gram'].forEach(f=>{Object.keys(s[f]||{}).forEach(id=>{const v=s[f][id];if(v&&typeof v==='object')b[f][id]={s:Math.max(0,Math.min(100,Math.round(+v.s||0))),n:Math.max(1,Math.round(+v.n||1)),t:+v.t||0};});});
   out[k]=b;});
  return out;}
 let LS=lsLoad();
@@ -5747,7 +6303,7 @@ function langPaint1(){const m=lmeta(LS.cur),b=$('#tLang'),menu=$('#langMenu');if
  document.documentElement.setAttribute('data-learn',LS.cur);}
 function langSet(code){if(!lmeta(code)||code===LS.cur){LG.menu=false;langPaint();return;}
  if(ui.run&&LS.cur==='ru'){toast('Finish or close your practice first, then switch language.');LG.menu=false;langPaint();return;}
- stopAudio();LG.menu=false;LG.run=null;LG.lid=null;LS.cur=code;lsSave();langPaint();
+ stopAudio();lxReset();LG.menu=false;LG.run=null;LG.lid=null;LS.cur=code;lsSave();langPaint();
  toast(code==='ru'?'Back to Russian. Your progress is just as you left it.':'Now learning '+lmeta(code).name+'. Your Russian progress is safe.');
  if(code!=='ru')navigate('learn',{force:true});else if(ui.route==='learn'){ui.lesson=null;render();}else render();}
 document.addEventListener('click',e=>{if(!LG.menu)return;if(e.target.closest('.langpick'))return;LG.menu=false;langPaint();});
@@ -5757,13 +6313,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&LG.menu){LG.menu=fa
 const LSOON={talk:['Speak','Conversation practice and speaking drills']};
 function langView(route){if(!langOn())return null;
  if(route==='today')return lgToday();
- if(route==='learn')return LG.run?lgRunner():LG.lid?lgLesson(LG.lid):lgCourse();
+ if(route==='learn')return LG.run?lgRunner():LX.gram.id?lxGramView():LG.lid?lgLesson(LG.lid):lgCourse();
  if(route==='study')return LG.run?lgRunner():lgReviewPage();
  if(route==='progress')return lgProgress();
- if(route==='read')return LG.run?lgRunner():lgListenPage();
+ if(route==='read')return LG.run?lgRunner():LX.story.id?lxStoryView():lgListenPage();
  if(route==='test')return LG.run?lgRunner():lgTestPage();
  if(route==='games')return LG.run?lgRunner():lgGamesPage();
- if(LSOON[route])return lgSoon(route);
+ if(route==='talk')return lxTalkView();
  return null;}
 const langRunning=()=>langOn()&&!!LG.run&&['learn','study','read','test','games'].includes(ui.route);
 function lgSoon(route){const m=lmeta(LS.cur),s=LSOON[route];
@@ -5775,7 +6331,7 @@ function lgSoon(route){const m=lmeta(LS.cur),s=LSOON[route];
 function lgPageHead(route,title,sub){const m=lmeta(LS.cur);return `<section class="card"><div class="eyebrow">${m.flag} ${m.name}</div><h1>${title}</h1><p class="muted">${sub}</p></section>`;}
 function lgListenPage(){const c=LS.cur,co=LCOURSE[c];
  return lgPageHead('read','Listen','Hear a phrase and pick what it means. Replay it as often as you like, or use the slow button.')+
- `<section class="card"><div class="row"><button class="btn big" data-act="lgMode" data-mode="listen">🎧 Mixed listening drill</button></div></section>
+ `<section class="card"><div class="row"><button class="btn big" data-act="lgMode" data-mode="listen">🎧 Mixed listening drill</button></div></section>${lxStoriesCard()}
  <section class="card"><div class="eyebrow">Listen to one lesson</div><div class="list">${co.lessons.map(l=>`<button class="les" data-act="lgMode" data-mode="listen" data-id="${l.id}"><span class="num">${lgIc(l)}</span><span class="grow"><b>${esc(l.title)}</b><br><span class="small muted">${esc(l.sub)}</span></span></button>`).join('')}</div></section>`;}
 function lgTestPage(){const c=LS.cur,co=LCOURSE[c],done=co.lessons.filter(l=>lDone(l.id)).length,mast=lMastered(c),tot=co.lessons.reduce((n,l)=>n+l.list.length,0);
  return lgPageHead('test','Tests','A 20 question check that mixes everything in the course: meanings, listening and building sentences.')+
@@ -5792,20 +6348,28 @@ function lgGamesPage(){
 function lgGreet(code){return code==='fr'?['Bonjour !','Hello!']:['¡Hola!','Hello!'];}
 function lgBar(p){return `<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}"><i style="width:${p}%"></i></div>`;}
 function lgToday(){const c=LS.cur,m=lmeta(c),nx=lNext(c),due=lDue(c).length,g=lgGreet(c),n=S.days[dkey(Date.now())]||0,st=streak(),done=LCOURSE[c].lessons.filter(l=>lDone(l.id)).length,tot=LCOURSE[c].lessons.length;
- const say=done>=tot?(due?`All ${tot} beginner lessons are done. ${due} phrase${due===1?' is':'s are'} ready to review.`:`All ${tot} beginner lessons are done. More ${m.name} is on the way. Come back for a review soon.`):done?`Nice work. Lesson ${done+1} is waiting whenever you like.`:`Let's begin with ${m.name}. The first lesson takes about five minutes.`;
+ const say=done>=tot?(due?`All ${tot} lessons are done. ${due} phrase${due===1?' is':'s are'} ready to review.`:`All ${tot} lessons are done. Keep your conversations, stories and reviews going.`):done?`Nice work. Lesson ${done+1} is waiting whenever you like.`:`Let's begin with ${m.name}. The first lesson takes about five minutes.`;
  const a=`<section class="card thead"><div class="tg"><div class="bunny-wrap sm">${buni(null)}</div><div class="grow"><h1>${g[0]}</h1><div class="small muted">${m.flag} ${m.name}</div></div></div><p class="tsay">${esc(say)}</p>
   <div class="tstats"><div class="ts"><span class="tsi">${ico('target')}</span><div><b>${done} / ${tot}</b><small>lessons done</small></div></div>
    <div class="ts"><span class="tsi">${ico('flame')}</span><div><b>${st} day${st===1?'':'s'}</b><small>streak</small></div></div>
    <button class="ts tsb" data-act="goRoute" data-r="study"><span class="tsi">${ico('star')}</span><div><b>${due}</b><small>due to review</small></div></button></div></section>
-  <section class="card tplan"><div class="eyebrow">${m.name} course</div><h2>${nx?esc(nx.title):'Beginner course complete'}</h2><p class="muted small">${nx?esc(nx.sub):'Review keeps it fresh until the next lessons arrive.'}</p>
+  ${!done?`<section class="card trow"><div class="grow"><b>Already know some ${m.name}?</b><div class="small muted">A 5-minute check marks what you know as complete.</div></div><button class="btn alt sm" data-act="lgMode" data-mode="place">Take it</button></section>`:''}
+  <section class="card tplan"><div class="eyebrow">${m.name} course</div><h2>${nx?esc(nx.title):'Course complete'}</h2><p class="muted small">${nx?esc(nx.sub):'Speaking, stories and review keep it fresh.'}</p>
   <div class="row"><button class="btn big" data-act="${nx?'lgOpen':'goRoute'}" data-id="${nx?nx.id:''}" data-r="learn">${nx?(done?'Continue':'Start lesson 1'):'See lessons'}</button>${due?`<button class="btn alt big" data-act="lgReview">Review ${due}</button>`:''}</div>
-  <div class="row" style="margin-top:10px"><button class="btn quiet" data-act="goRoute" data-r="read">🎧 Listen</button><button class="btn quiet" data-act="goRoute" data-r="games">🎮 Games</button><button class="btn quiet" data-act="goRoute" data-r="test">📝 Test</button></div></section>`;
- return `<div class="today"><div class="tcol">${a}</div><div class="tcol">${houseHTML(true)}</div></div>`;}
-function lgCourse(){const c=LS.cur,m=lmeta(c),co=LCOURSE[c],done=co.lessons.filter(l=>lDone(l.id)).length,due=lDue(c).length,nx=lNext(c);
- let h=`<section class="card"><div class="row sp"><div><div class="eyebrow">${m.flag} ${m.name} · Beginner</div><h1>${esc(m.native)}</h1></div><div class="ring sm" style="--p:${Math.round(done/co.lessons.length*100)}"><b>${done}/${co.lessons.length}</b></div></div><p class="muted">${esc(co.intro)}</p>${due?`<button class="btn alt" data-act="lgReview">Review ${due} phrase${due===1?'':'s'} due now</button>`:''}</section>
- <section class="card"><div class="eyebrow">Lessons</div><div class="list">${co.lessons.map((l,i)=>{const r=LS[c].les[l.id],d=lDone(l.id);
-  return `<button class="les${nx&&nx.id===l.id?' next':''}" data-act="lgOpen" data-id="${l.id}"><span class="num${d?' done':''}">${d?'✓':lgIc(l)}</span><span class="grow"><b>${esc(l.title)}</b><br><span class="small muted">${esc(l.sub)} · ${l.list.length} phrases${r?' · best '+r.s+'%':''}</span></span></button>`;}).join('')}</div></section>
- <section class="card flat"><div class="small muted"><b>${co.lessons.length} lessons so far.</b> Greetings, numbers, family, food, directions, shopping, travel, health and everyday conversation, each with spoken phrases and a review schedule of its own. Listening stories, games and tests are being added. Stars, avatar and pets are shared, and your Russian progress is untouched.</div><div class="row" style="margin-top:10px">${LANG_META.filter(x=>x.code!==c).map(x=>`<button class="btn quiet" data-act="lgSet" data-l="${x.code}">${x.flag} Switch to ${x.name}</button>`).join('')}</div></section>`;
+  <div class="row" style="margin-top:10px"><button class="btn quiet" data-act="goRoute" data-r="talk">🗣️ Speak</button><button class="btn quiet" data-act="goRoute" data-r="read">🎧 Listen</button><button class="btn quiet" data-act="goRoute" data-r="games">🎮 Games</button><button class="btn quiet" data-act="goRoute" data-r="test">📝 Test</button></div></section>`;
+ return `<div class="today"><div class="tcol">${a}</div><div class="tcol">${greetBar()+houseHTML(true)}</div></div>`;}
+const LG_LEVELS=[['A1','Essential beginner',1,16],['A1+','Everyday conversations',17,32],['A2','Stories, plans and real life',33,99]];
+function lgCourse(){const c=LS.cur,m=lmeta(c),co=LCOURSE[c],tot=co.lessons.length,done=co.lessons.filter(l=>lDone(l.id)).length,due=lDue(c).length,nx=lNext(c);
+ let h=`<section class="card"><div class="row sp"><h1>Course</h1><span class="chip static">${m.flag} ${done} of ${tot}</span></div><p class="muted">${esc(co.intro)} Tap a circle to open a lesson. Finish it to turn the circle into a gold star.</p><div class="bar"><i style="width:${done/tot*100}%"></i></div>${due?`<div class="row" style="margin-top:10px"><button class="btn alt" data-act="lgReview">Review ${due} phrase${due===1?'':'s'} due now</button></div>`:''}</section>`;
+ if(nx)h+=`<section class="card hero"><div class="eyebrow">Up next</div><h2>${co.lessons.indexOf(nx.l||nx)+1}. ${esc(nx.title)}</h2><p>${esc(nx.sub)}</p><button class="btn" data-act="lgOpen" data-id="${nx.id}">Start lesson</button></section>`;
+ else h+=`<section class="card hero"><h2>Every lesson is complete</h2><p class="muted">Keep your reviews going, hold a conversation in Speak and read the stories.</p></section>`;
+ if(!done)h+=`<section class="card flat"><div class="row sp"><span>Already know some ${m.name}?</span><button class="btn alt sm" data-act="lgMode" data-mode="place">Placement check</button></div></section>`;
+ const OFF=[0,46,70,46,0,-46,-70,-46];
+ LG_LEVELS.forEach(([lv,desc,from,to],li)=>{const ls=co.lessons.slice(from-1,to);if(!ls.length)return;const d=ls.filter(l=>lDone(l.id)).length;
+  h+=`<section class="lvl c${li%4}"><div class="banner"><div><div class="eyebrow">${lv}</div><b>${esc(desc)}</b></div><span>${d}/${ls.length}</span></div><div class="path">${ls.map((l,i)=>{const n=co.lessons.indexOf(l)+1,dn=lDone(l.id),isNext=nx&&nx.id===l.id;
+   return `<button class="node${dn?' done':''}${isNext?' next':''}" style="--o:${OFF[i%8]}px" data-act="lgOpen" data-id="${l.id}" aria-label="Lesson ${n}: ${esc(l.title)}${dn?', completed':''}${isNext?', up next':''}"><span class="disc">${dn?'★':n}</span><span class="nl">${esc(l.title)}</span>${isNext?'<span class="go">START</span>':''}</button>`;}).join('')}</div></section>`;});
+ h+=` ${lxGramCard()}
+ <section class="card flat"><div class="small muted"><b>${co.lessons.length} lessons so far.</b> Greetings, numbers, family, food, directions, shopping, travel, health and everyday conversation, each with spoken phrases and a review schedule of its own. Speaking practice, listening stories, grammar, games and tests are all in the other tabs. Stars, avatar and pets are shared, and your Russian progress is untouched.</div><div class="row" style="margin-top:10px">${LANG_META.filter(x=>x.code!==c).map(x=>`<button class="btn quiet" data-act="lgSet" data-l="${x.code}">${x.flag} Switch to ${x.name}</button>`).join('')}</div></section>`;
  return h;}
 function lgLesson(id){const {code,l}=LBY[id],m=lmeta(code),r=LS[code].les[id];
  let h=`<div class="row sp"><button class="btn quiet" data-act="lgBack">All lessons</button><span class="tag">${m.flag} Lesson ${LCOURSE[code].lessons.indexOf(l)+1}</span></div>
@@ -5824,6 +6388,7 @@ function lgProgress(){const c=LS.cur,m=lmeta(c),co=LCOURSE[c],all=co.lessons.fla
  return `<section class="card"><div class="eyebrow">${m.flag} ${m.name} progress</div><h1>${co.lessons.filter(l=>lDone(l.id)).length} of ${co.lessons.length} lessons done</h1>
  <div class="tstats"><div class="ts"><div><b>${seen} / ${all.length}</b><small>phrases met</small></div></div><div class="ts"><div><b>${lMastered(c)}</b><small>well remembered</small></div></div><div class="ts"><div><b>${lDue(c).length}</b><small>due to review</small></div></div></div></section>
  <section class="card"><div class="eyebrow">Lessons</div>${co.lessons.map(l=>{const r=LS[c].les[l.id];return `<div class="row sp"><span>${lgIc(l,'sm')} ${esc(l.title)}</span><span class="small muted">${r?'best '+r.s+'%':'not started'}</span></div>${lgBar(r?r.s:0)}`;}).join('')}</section>
+ <section class="card"><div class="eyebrow">Speaking, stories and grammar</div><div class="tstats"><div class="ts"><div><b>${lxList('talk').filter(x=>lxBest('talk',x.id)!=null).length} / ${lxList('talk').length}</b><small>conversations</small></div></div><div class="ts"><div><b>${lxList('story').filter(x=>lxBest('story',x.id)!=null).length} / ${lxList('story').length}</b><small>stories</small></div></div><div class="ts"><div><b>${lxList('gram').filter(x=>lxBest('gram',x.id)!=null).length} / ${lxList('gram').length}</b><small>grammar</small></div></div></div></section>
  <section class="card flat"><p class="small muted">Stars, streak, avatar and pets are shared with your Russian course. Each language keeps its own lessons and review schedule. Switch language with the flag at the top.</p></section>`;}
 
 /* ---------- practice ---------- */
@@ -5836,7 +6401,7 @@ function lgTasksFor(code,phrases,mode){
   if(k==='pickT')return {k,key:p.key,p,q:p.t,opts:shuffle([p.en].concat(others(p,'en'))),ans:p.en,optLang:'en'};
   if(k==='pickE')return {k,key:p.key,p,q:p.en,opts:shuffle([p.t].concat(others(p,'t'))),ans:p.t,optLang:code};
   return {k:'listen',key:p.key,p,q:p.t,opts:shuffle([p.en].concat(others(p,'en'))),ans:p.en,optLang:'en'};});
- if(mode==='listen'||mode==='game')return shuffle(tasks);
+ if(mode==='listen'||mode==='game'||mode==='place')return shuffle(tasks);
  const multi=phrases.filter(p=>lStrip(p.t).split(' ').length>=3&&lStrip(p.t).split(' ').length<=8);
  const tl=(mode==='review'?shuffle(multi).slice(0,2):shuffle(multi).slice(0,4)).map(p=>{const words=lStrip(p.t).split(' '),have=new Set(words);
   const dis=shuffle(pool.filter(q=>q.lid===p.lid&&q.key!==p.key).flatMap(q=>lStrip(q.t).split(' ')).filter(w=>!have.has(w))).filter((w,i,a)=>a.indexOf(w)===i).slice(0,2);
@@ -5846,9 +6411,9 @@ function lgTasksFor(code,phrases,mode){
  return shuffle(tasks).concat(tl);}
 function lgBegin(mode,lid){const code=LS.cur;if(ui.run)return;
  const all=LCOURSE[code].lessons.flatMap(l=>l.list),multiW=all.filter(p=>{const n=lStrip(p.t).split(' ').length;return n>=3&&n<=8;});
- let phrases;if(mode==='lesson'){phrases=LBY[lid].l.list.slice();}else if(mode==='listen'){phrases=shuffle(lid&&LBY[lid]?LBY[lid].l.list.slice():all.slice()).slice(0,10);}else if(mode==='test'){phrases=shuffle(all.slice()).slice(0,20);}else if(mode==='game'){phrases=shuffle(all.slice()).slice(0,12);}else if(mode==='builder'){phrases=shuffle(multiW).slice(0,8);}else{phrases=shuffle(lDue(code)).slice(0,10);}
+ let phrases;if(mode==='lesson'){phrases=LBY[lid].l.list.slice();}else if(mode==='listen'){phrases=shuffle(lid&&LBY[lid]?LBY[lid].l.list.slice():all.slice()).slice(0,10);}else if(mode==='test'){phrases=shuffle(all.slice()).slice(0,20);}else if(mode==='game'){phrases=shuffle(all.slice()).slice(0,12);}else if(mode==='builder'){phrases=shuffle(multiW).slice(0,8);}else if(mode==='place'){phrases=[];const ls=LCOURSE[code].lessons;for(let b=0;b*4<ls.length;b++){phrases.push(...shuffle(ls.slice(b*4,b*4+4).flatMap(l=>l.list)).slice(0,3));}}else{phrases=shuffle(lDue(code)).slice(0,10);}
  if(!phrases.length){toast('Nothing to review yet. Try a lesson first.');return;}
- stopAudio();LG.run={code,mode,lid:lid||null,tasks:lgTasksFor(code,phrases,mode),i:0,st:{sel:[],val:null,checked:false,ok:false},ok:0,xp:0,graded:{},done:false,pct:0,miss:[]};
+ stopAudio();LG.run={code,mode,lid:lid||null,tasks:lgTasksFor(code,phrases,mode),i:0,st:{sel:[],val:null,checked:false,ok:false},ok:0,xp:0,graded:{},done:false,pct:0,miss:[]};if(mode==='place'){const ls=LCOURSE[code].lessons;LG.run.band={};ls.forEach((l,i)=>l.list.forEach(p=>LG.run.band[p.key]=Math.floor(i/4)));}
  if(!['learn','study','read','test','games'].includes(ui.route))ui.route='learn';render();top();}
 const lgCur=()=>LG.run.tasks[LG.run.i];
 function lgRunner(){const r=LG.run;if(r.done)return lgSummary();
@@ -5882,18 +6447,21 @@ function lgNext(){const r=LG.run;if(!r||!r.st.checked)return;
 function lgFinish(){const r=LG.run,n=Object.keys(r.graded).length,missed=new Set(r.miss.map(p=>p.key)).size;r.pct=n?Math.round((n-missed)/n*100):0;r.done=true;r.bonus=0;
  if(r.mode==='lesson'){const c=LS[r.code],prev=c.les[r.lid],was=lDone(r.lid);c.les[r.lid]={s:Math.max(r.pct,prev?prev.s:0),t:Date.now(),n:(prev?prev.n:0)+1};
   if(r.pct>=70&&!was){r.bonus=20;r.xp+=20;r.passed=true;}}
+ if(r.mode==='place'){const ls=LCOURSE[r.code].lessons,asked={},bad={},missK=new Set(r.miss.map(p=>p.key));Object.keys(r.graded).forEach(k=>{const b=r.band[k];asked[b]=(asked[b]||0)+1;if(missK.has(k))bad[b]=(bad[b]||0)+1;});
+  let ok=0;for(let b=0;asked[b];b++){if((bad[b]||0)*3>asked[b])break;ok=b+1;}
+  const c=LS[r.code];r.placedN=0;ls.slice(0,ok*4).forEach(l=>{if(!lDone(l.id)){c.les[l.id]={s:70,t:Date.now(),n:1,placed:true};r.placedN++;}});r.xp=0;}
  S.xp+=r.xp;try{if(r.xp)wkRec().xp+=r.xp;}catch(e){}
  lsSave();save();if(r.pct>=60){try{confetti(60);}catch(e){}sfx('win');}}
 function lgSummary(){const r=LG.run,m=lmeta(r.code),nx=lNext(r.code),miss=[...new Map(r.miss.map(p=>[p.key,p])).values()];
  const stars=r.pct>=90?3:r.pct>=70?2:r.pct>=40?1:0;
- const HEADS={listen:'Listening done! 🎧',test:'Test finished! 📝',game:'Round finished! 🎮',builder:'Sentences built! 🧩'},head=r.mode==='lesson'?(r.pct>=70?'Lesson complete! 🎉':'Almost there'):(HEADS[r.mode]||'Review done! ✨');
- const sub=r.mode==='lesson'?(r.pct>=70?`You scored ${r.pct}%. These phrases will come back in your review.`:`You need 70% to complete a lesson. Have another look at the phrases and try again.`):`You scored ${r.pct}%. Phrases you missed will return sooner.`;
+ const HEADS={place:'Placement result 🧭',listen:'Listening done! 🎧',test:'Test finished! 📝',game:'Round finished! 🎮',builder:'Sentences built! 🧩'},head=r.mode==='lesson'?(r.pct>=70?'Lesson complete! 🎉':'Almost there'):(HEADS[r.mode]||'Review done! ✨');
+ const sub=r.mode==='place'?(r.placedN?`We marked ${r.placedN} lesson${r.placedN===1?'':'s'} as complete, so you can carry on from where you really are. Your phrases will still come back in your review.`:'Nothing was marked as complete, so the course starts at lesson 1. That is a perfectly good place to begin.'):r.mode==='lesson'?(r.pct>=70?`You scored ${r.pct}%. These phrases will come back in your review.`:`You need 70% to complete a lesson. Have another look at the phrases and try again.`):`You scored ${r.pct}%. Phrases you missed will return sooner.`;
  return `<div class="runner"><section class="card center"><div class="bunny-wrap">${r.pct>=60?buni('play'):buni('cheer')}</div><div class="ring" style="--p:${r.pct}"><b>${r.pct}%</b></div><h1>${head}</h1>${ratingHTML(stars,r.pct)}
  <div class="rewards"><span class="rw xp"><b>+${r.xp}</b><i>XP</i><small>${r.bonus?'incl. +'+r.bonus+' first-pass bonus':'stars, shared with all languages'}</small></span></div><p class="muted">${sub}</p>
- <div class="row center">${r.mode==='lesson'&&r.pct<70?`<button class="btn" data-act="lgStart" data-id="${r.lid}">Try again</button>`:''}${r.mode==='lesson'&&r.pct>=70&&nx?`<button class="btn" data-act="lgOpen" data-id="${nx.id}">Next lesson</button>`:''}<button class="btn alt" data-act="lgDone">${r.mode==='lesson'?'All lessons':'Done'}</button></div></section>
+ <div class="row center">${r.mode==='lesson'&&r.pct<70?`<button class="btn" data-act="lgStart" data-id="${r.lid}">Try again</button>`:''}${r.mode==='place'&&nx?`<button class="btn" data-act="lgOpen" data-id="${nx.id}">${r.placedN?'Continue with '+esc(nx.title):'Start lesson 1'}</button>`:''}${r.mode==='lesson'&&r.pct>=70&&nx?`<button class="btn" data-act="lgOpen" data-id="${nx.id}">Next lesson</button>`:''}<button class="btn alt" data-act="lgDone">${r.mode==='lesson'?'All lessons':'Done'}</button></div></section>
  ${miss.length?`<h2>To look at again (${miss.length})</h2>`+miss.map(p=>`<section class="card"><div class="row sp top"><div class="grow"><div lang="${r.code}"><b>${esc(p.t)}</b></div><div class="small muted"><i>${esc(p.h)}</i> · ${esc(p.en)}</div></div><div class="row nowrap">${lSayBtns(p)}</div></div></section>`).join(''):''}</div>`;}
 /* the listening task plays by itself, like Russian listening questions */
-function langAfterRender(){if(!langRunning())return;const r=LG.run;if(r.done)return;const t=lgCur(),st=r.st;
+function langAfterRender(){try{lxAfterRender();}catch(e){}if(!langRunning())return;const r=LG.run;if(r.done)return;const t=lgCur(),st=r.st;
  if(t&&t.k==='listen'&&!st.auto&&!st.checked){st.auto=1;if(S.set.auto!==false&&S.set.speech!==false){SAYLANG=r.code;try{say(t.p.t,false,true,undefined,true);}finally{SAYLANG='';}}}}
 
 /* ---------- clicks ---------- */
@@ -5911,7 +6479,170 @@ function langAct(act,d){switch(act){
  case 'lgNext':lgNext();return true;
  case 'lgClose':{stopAudio();LG.run=null;render();top();return true;}
  case 'lgDone':stopAudio();LG.run=null;LG.lid=null;if(!['learn','study','read','test','games'].includes(ui.route))ui.route='learn';render();top();return true;
+ default:return lxAct(act,d);
  }return false;}
+/* ---------- FRENCH and SPANISH: speaking, listening stories, grammar ----------
+   Data lives in langtalk.js, langstory.js and langgram.js. Progress is kept per language in LS[code].talk / .story / .gram. */
+const LX={talk:{id:null,phase:'list',i:0,chat:[],notes:[],own:0,tries:0,showEn:true,played:-1,msg:'',heard:'',listening:false,pct:0},
+ story:{id:null,show:true},gram:{id:null},quiz:null,
+ sh:null};
+const LXLANG={fr:'fr-FR',es:'es-ES'};
+const lxNorm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’‘'`´-]/g,' ').replace(/œ/g,'oe').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+function lxOverlap(a,b){const A=lxNorm(a).split(' ').filter(Boolean),B=lxNorm(b).split(' ').filter(Boolean);if(!B.length)return 0;const set=new Set(A);return B.filter(w=>set.has(w)).length/B.length;}
+function lxAccept(turn,text){const n=' '+lxNorm(text)+' ';if(n.trim().length<2)return false;return turn.acc.some(a=>n.includes(' '+a+' ')||n.includes(a))||lxOverlap(text,turn.model)>=0.6;}
+const lxSayLang=(code,fn)=>{SAYLANG=code;try{return fn();}finally{SAYLANG='';}};
+const lxSay=(code,text,who)=>lxSayLang(code,()=>say(text,false,true,who||undefined,true));
+const lxBest=(kind,id)=>{const r=LS[LS.cur][kind]&&LS[LS.cur][kind][id];return r?r.s:null;};
+function lxRecord(kind,id,pct){const c=LS[LS.cur];c[kind]=c[kind]||{};const p=c[kind][id];c[kind][id]={s:Math.max(pct,p?p.s:0),n:(p?p.n:0)+1,t:Date.now()};lsSave();}
+function lxReward(xp){if(xp>0){S.xp+=xp;try{wkRec().xp+=xp;}catch(e){}}save();lsSave();}
+const lxList=(kind)=>({talk:LTALK,story:LSTORY,gram:LGRAM}[kind][LS.cur]||[]);
+const lxFind=(kind,id)=>lxList(kind).find(x=>x.id===id)||null;
+const lxLessonNo=id=>{const m=LBY[id];return m?m.l.title:'';};
+const lxNeed=(need)=>need&&LBY[need]&&!lDone(need)?`<div class="note small">This builds on the lesson “${esc(lxLessonNo(need))}”. You can try it now, but it will be easier after that lesson.</div>`:'';
+const lxBack=(act,label)=>`<div class="row sp"><button class="btn quiet" data-act="${act}">${label}</button></div>`;
+const lxPlayBtns=(code,text,who)=>lSayBtns({code,t:text},who);
+function lxReset(){stopAudio();try{micStop();}catch(e){}LX.talk={id:null,phase:'list',i:0,chat:[],notes:[],own:0,tries:0,showEn:LX.talk.showEn,played:-1,msg:'',heard:'',listening:false,pct:0};LX.story={id:null,show:LX.story.show};LX.gram={id:null};LX.quiz=null;LX.sh=null;}
+
+/* ---------- speaking: conversations ---------- */
+function lxTalkView(){const code=LS.cur,m=lmeta(code),t=LX.talk,sc=t.id?lxFind('talk',t.id):null;
+ if(LX.sh)return lxShView();
+ if(!sc||t.phase==='list'){const list=lxList('talk'),done=list.filter(s=>lxBest('talk',s.id)!=null).length;
+  return lgPageHead('talk','Speak',`Real conversations with a partner who answers out loud. Speak into the microphone or type. Mistakes are fine: speaking helps you remember words far better than re-reading.`)+
+  (SRC?'':`<section class="card flat"><p class="small muted">Your browser cannot listen to speech here. You can still type your answers, or use the microphone on your phone keyboard.</p></section>`)+
+  `<section class="card"><div class="eyebrow">Repeat after me</div><p class="small muted">Hear a phrase, say it back, and see how close you got.</p><div class="row"><button class="btn big" data-act="xShStart">🎤 Practise 10 phrases</button></div></section>
+  <section class="card"><div class="eyebrow">Conversations · ${done} of ${list.length} tried</div><div class="list">${list.map(s=>{const b=lxBest('talk',s.id),open=!s.need||lDone(s.need);
+   return `<button class="les" data-act="xTalkOpen" data-id="${s.id}"><span class="num${b!=null?' done':''}">${b!=null?'✓':'🗣️'}</span><span class="grow"><b>${esc(s.t)}</b><br><span class="small muted">${b!=null?'Best: '+b+'% on your own · ':''}${esc(s.can)}${open?'':' · easier after “'+esc(lxLessonNo(s.need))+'”'}</span></span></button>`;}).join('')}</div>
+  <p class="small muted">The partner follows a script that accepts many different answers, so it only uses ${m.name} you have already met.</p></section>`;}
+ const head=`<div class="row sp"><button class="btn quiet" data-act="xTalkBack">All conversations</button>${t.phase==='chat'?`<button class="chip" data-act="xTalkEn" aria-pressed="${t.showEn}">English</button>`:''}</div>`;
+ if(t.phase==='intro')return head+`<section class="card"><div class="eyebrow">Conversation</div><h1>${esc(sc.t)}</h1><div class="goal"><b>Goal</b> ${esc(sc.can)}</div><p>${esc(sc.set)}</p>${lxNeed(sc.need)}</section>
+  <section class="card"><div class="eyebrow">Phrases to keep it going</div><div class="list">${sc.phr.map(p=>`<div class="ex"><div class="grow"><div lang="${code}"><b>${esc(p[0])}</b></div><div class="small muted">${esc(p[1])}</div></div><div class="row nowrap">${lxPlayBtns(code,p[0])}</div></div>`).join('')}</div></section>
+  <button class="btn big" data-act="xTalkGo">Start the conversation</button>`;
+ if(t.phase==='end'){const n=sc.turns.length;
+  return head+`<section class="card center"><div class="bunny-wrap">${buni(t.pct>=60?'cheer':'happy')}</div><h1>${t.pct>=60?'Great conversation! 🎉':'Conversation complete'}</h1><div class="pills"><span>🗣️ ${t.own} of ${n} on your own</span><span>⭐ +${10+t.own*5} XP</span></div>
+   <p class="muted">${t.pct>=60?'You kept it going. Try it again without the English, or move on to the next one.':'That is how everyone learns. Try it again: each time it gets easier.'}</p>
+   <div class="row center"><button class="btn" data-act="xTalkGo">Try again</button><button class="btn quiet" data-act="xTalkBack">Other conversations</button></div></section>
+   ${t.notes.length?`<h2>Things to polish (${t.notes.length})</h2>`+t.notes.map(x=>`<section class="card"><div class="small muted">You said</div><div lang="${code}">${esc(x.you||'(nothing)')}</div><div class="small muted">A natural way to say it</div><div class="row sp"><b lang="${code}">${esc(x.model)}</b>${lxPlayBtns(code,x.model)}</div></section>`).join(''):''}
+   <section class="card"><div class="eyebrow">Phrases from this conversation</div><div class="list">${sc.phr.map(p=>`<div class="row sp"><span lang="${code}">${esc(p[0])}</span><span class="small muted">${esc(p[1])}</span></div>`).join('')}</div></section>`;}
+ /* chat */
+ const turn=sc.turns[t.i],chat=t.chat.map(b=>b.me?`<div class="lxb me"><div lang="${code}">${esc(b.me)}</div></div>`:`<div class="lxb them"><div class="row sp top"><div class="grow"><div lang="${code}"><b>${esc(b.p)}</b></div>${t.showEn?`<div class="small muted">${esc(b.en)}</div>`:''}</div><div class="row nowrap">${lxPlayBtns(code,b.p,sc.who)}</div></div></div>`).join('');
+ return head+`<section class="card"><div class="eyebrow">${esc(sc.t)} · ${t.i+1} of ${sc.turns.length}</div><div class="lxchat">${chat}<div id="lxEnd"></div></div></section>
+  <section class="card"><div class="goal"><b>Your turn</b> ${esc(turn.goal)}</div>
+  ${t.listening?`<p class="lxlisten">🎤 Listening… ${esc(t.heard)}</p>`:''}${t.msg?`<p class="small" role="status">${esc(t.msg)}</p>`:''}
+  <div class="row nowrap lxin">${SRC?`<button class="btn mic${t.listening?' on':''}" data-act="xTalkMic" aria-label="Speak your answer">🎤</button>`:''}<input id="lxIn" class="lxtext" type="text" lang="${code}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer">
+  <button class="btn" data-act="xTalkSend">Send</button></div>
+  <div class="row"><button class="btn quiet" data-act="xTalkShow">Show a model answer</button></div></section>`;}
+function lxTalkOpen(id){const sc=lxFind('talk',id);if(!sc)return;lxReset();LX.talk.id=id;LX.talk.phase='intro';}
+function lxTalkGo(){const sc=lxFind('talk',LX.talk.id);if(!sc)return;stopAudio();try{micStop();}catch(e){}
+ Object.assign(LX.talk,{phase:'chat',i:0,own:0,tries:0,notes:[],msg:'',heard:'',listening:false,played:-1,chat:[{p:sc.turns[0].say,en:sc.turns[0].en}]});}
+function lxAdvance(sc,youText){const t=LX.talk,turn=sc.turns[t.i];t.chat.push({me:youText});t.i++;t.tries=0;t.msg='';t.heard='';
+ if(t.i>=sc.turns.length){t.phase='end';t.pct=Math.round(t.own/sc.turns.length*100);lxRecord('talk',sc.id,t.pct);lxReward(10+t.own*5);if(t.pct>=60){try{confetti(50);}catch(e){}sfx('win');}}
+ else{const nx=sc.turns[t.i];t.chat.push({p:nx.say,en:nx.en});}}
+function lxTalkReply(alts){const sc=lxFind('talk',LX.talk.id),t=LX.talk;if(!sc||t.phase!=='chat')return;const turn=sc.turns[t.i];alts=(alts||[]).filter(Boolean);if(!alts.length)return;
+ const good=alts.find(a=>lxAccept(turn,a));
+ if(good){t.own++;sfx('coin');lxAdvance(sc,good);}
+ else{t.tries++;if(t.tries>=2){t.notes.push({you:alts[0],model:turn.model});t.msg='';lxAdvance(sc,alts[0]);}else{t.msg='Not quite. Try once more. You can tap “Show a model answer” for help.';}}
+ render();lxScrollEnd();}
+function lxScrollEnd(){setTimeout(()=>{const e=document.getElementById('lxEnd');if(e&&e.scrollIntoView)try{e.scrollIntoView({block:'center',behavior:'smooth'});}catch(x){}},60);}
+function lxMicStart(onText,onState){const code=LS.cur;MIC_LANG=LXLANG[code]||'';const ok=micListen(a=>{MIC_LANG='';onText(a);},(st,info)=>{MIC_LANG='';onState(st,info);});if(!ok){MIC_LANG='';onState('error','not-supported');}}
+function lxAfterRender(){if(!langOn())return;
+ if(ui.route==='talk'&&!LX.sh){const sc=lxFind('talk',LX.talk.id),t=LX.talk;if(sc&&t.phase==='chat'&&t.played<t.i){t.played=t.i;if(S.set.auto!==false&&S.set.speech!==false)lxSay(LS.cur,sc.turns[t.i].say,sc.who);lxScrollEnd();}}}
+
+/* ---------- speaking: repeat after me ---------- */
+function lxShStart(){const code=LS.cur,co=LCOURSE[code],done=co.lessons.filter(l=>lDone(l.id)),src=(done.length?done:co.lessons.slice(0,6)).flatMap(l=>l.list).filter(p=>lStrip(p.t).length>2);
+ const list=shuffle(src.slice()).slice(0,10);LX.sh={list,i:0,hits:0,res:null,heard:'',listening:false,fin:false};stopAudio();}
+function lxShView(){const s=LX.sh,code=LS.cur;
+ const head=`<div class="row sp"><button class="btn quiet" data-act="xShBack">All speaking</button></div>`;
+ if(s.fin)return head+`<section class="card center"><div class="bunny-wrap">${buni(s.hits>=7?'cheer':'happy')}</div><h1>${s.hits>=7?'Lovely speaking! 🎉':'Good practice'}</h1><div class="pills"><span>🎤 ${s.hits} of ${s.list.length} sounded right</span><span>⭐ +${s.hits*2+5} XP</span></div><p class="muted">The more you say phrases out loud, the faster they come back in a real conversation.</p><div class="row center"><button class="btn" data-act="xShStart">Again</button><button class="btn quiet" data-act="xShBack">Done</button></div></section>`;
+ const p=s.list[s.i];
+ return head+`<section class="card"><div class="eyebrow">Repeat after me · ${s.i+1} of ${s.list.length}</div><div class="prompt" lang="${code}">${esc(p.t)}</div><div class="small muted"><i>${esc(p.h)}</i> · ${esc(p.en)}</div><div class="row" style="margin-top:8px">${lSayBtns(p,undefined,' big')}</div></section>
+  <section class="card">${s.listening?`<p class="lxlisten">🎤 Listening… ${esc(s.heard)}</p>`:''}
+  ${s.res==null?`<div class="row nowrap">${SRC?`<button class="btn big mic${s.listening?' on':''}" data-act="xShMic">🎤 Say it</button>`:''}</div>${SRC?'':`<p class="small muted">Say the phrase out loud, then tell me how it went.</p><div class="row"><button class="btn" data-act="xShSelf" data-ok="1">I said it</button><button class="btn alt" data-act="xShSelf" data-ok="0">Need more practice</button></div>`}${s.msg?`<p class="small" role="status">${esc(s.msg)}</p>`:''}`
+  :`<div class="fb ${s.res?'good':'bad'}" role="status"><div class="fbh"><b>${s.res?'That sounded right!':'Close. Listen and try once more.'}</b></div>${s.heard?`<div class="small muted">I heard: <span lang="${code}">${esc(s.heard)}</span></div>`:''}<div class="row"><button class="btn" data-act="xShNext">${s.i+1>=s.list.length?'Finish':'Next phrase'}</button>${s.res?'':'<button class="btn alt" data-act="xShRetry">Try again</button>'}</div></div>`}</section>`;}
+function lxShHeard(alts){const s=LX.sh;if(!s||s.fin)return;const p=s.list[s.i],best=Math.max(...alts.map(a=>lxOverlap(a,p.t)));s.listening=false;s.heard=alts[0];s.res=best>=0.6;if(s.res){sfx('coin');s.hits++;}render();}
+
+/* ---------- quizzes shared by stories and grammar ---------- */
+function lxQuizView(){const q=LX.quiz,code=LS.cur,it=q.items[q.i],n=q.items.length;
+ if(q.done){const pct=Math.round(q.score/n*100);return `<section class="card center"><div class="bunny-wrap">${buni(pct>=60?'cheer':'happy')}</div><div class="ring" style="--p:${pct}"><b>${pct}%</b></div><h1>${pct>=80?'Excellent! 🎉':pct>=60?'Well done':'Keep going'}</h1><div class="pills"><span>${q.score} of ${n} right</span><span>⭐ +${q.xp} XP</span></div>
+  <div class="row center"><button class="btn" data-act="xQAgain">Try again</button><button class="btn alt" data-act="xQExit">${q.kind==='story'?'Back to the story':'Back to the lesson'}</button></div></section>`;}
+ const shown=q.checked;
+ return `<div class="runner${shown?' sheet':''}"><div class="rhead"><button class="ib" data-act="xQExit" aria-label="Close">✕</button><div class="bar grow" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${q.i}"><i style="width:${q.i/n*100}%"></i></div></div>
+ <section class="card task"><span class="tag">${q.kind==='story'?'About the story':'Grammar'}</span><div class="prompt"${it.lang?` lang="${it.lang}"`:''}>${esc(it.q)}</div>
+ <div class="opts">${it.opts.map((o,k)=>`<button class="opt${shown?(o===it.ans?' good':q.sel===k?' bad':''):q.sel===k?' sel':''}" data-act="xQPick" data-i="${k}"${shown?' disabled':''}${it.optLang?` lang="${it.optLang}"`:''}>${esc(o)}</button>`).join('')}</div></section>
+ ${shown?`<div class="fb ${q.ok?'good':'bad'}" role="status"><div class="fbh"><span class="fbi">${q.ok?ICON.check:'!'}</span><b>${q.ok?'Correct!':'Not quite.'}</b></div>${q.ok?'':`<div class="right"><b${it.optLang?` lang="${it.optLang}"`:''}>${esc(it.ans)}</b></div>`}<button class="btn big" data-act="xQNext">${q.i+1>=n?'Finish':'Continue'}</button></div>`:''}</div>`;}
+function lxQuizStart(kind,id){const code=LS.cur;let items;
+ if(kind==='story'){const s=lxFind('story',id);items=s.qs.map(x=>({q:x[0],opts:shuffle(x[1].slice()),ans:x[2],optLang:'en'}));}
+ else{const g=lxFind('gram',id);items=g.drill.map(x=>({q:x[0],opts:shuffle(x[1].slice()),ans:x[2],lang:code,optLang:code}));}
+ LX.quiz={kind,id,items,i:0,sel:null,checked:false,ok:false,score:0,done:false,xp:0};}
+function lxQuizPick(i){const q=LX.quiz;if(!q||q.checked||q.done)return;const it=q.items[q.i];q.sel=i;q.checked=true;q.ok=it.opts[i]===it.ans;if(q.ok){q.score++;sfx('coin');}render();}
+function lxQuizNext(){const q=LX.quiz;if(!q||!q.checked)return;q.i++;q.sel=null;q.checked=false;
+ if(q.i>=q.items.length){q.done=true;const pct=Math.round(q.score/q.items.length*100);q.xp=Math.round((q.kind==='story'?8:6)+q.score*(q.kind==='story'?4:3));lxRecord(q.kind,q.id,pct);lxReward(q.xp);if(pct>=60){try{confetti(50);}catch(e){}sfx('win');}}
+ render();top();}
+
+/* ---------- listening stories ---------- */
+function lxStoriesCard(){const code=LS.cur,list=lxList('story');if(!list.length)return '';
+ return `<section class="card"><div class="eyebrow">Listening stories · ${list.filter(s=>lxBest('story',s.id)!=null).length} of ${list.length} done</div><p class="small muted">Listen to a short story, then answer questions about it. Read along or hide the text.</p><div class="list">${list.map(s=>{const b=lxBest('story',s.id);return `<button class="les" data-act="xStoryOpen" data-id="${s.id}"><span class="num${b!=null?' done':''}">${b!=null?'✓':'🎧'}</span><span class="grow"><b>${esc(s.t)}</b><br><span class="small muted">${esc(s.sub)}${b!=null?' · best '+b+'%':''}</span></span></button>`;}).join('')}</div></section>`;}
+function lxStoryView(){const code=LS.cur,s=lxFind('story',LX.story.id);if(!s)return '';
+ if(LX.quiz&&LX.quiz.kind==='story')return lxQuizView();
+ const show=LX.story.show;
+ return lxBack('xStoryBack','All stories')+`<section class="card"><div class="eyebrow">${lmeta(code).flag} Listening story</div><h1>${esc(s.t)}</h1><p class="muted">${esc(s.sub)}</p>${lxNeed(s.need)}
+  <div class="row"><button class="btn big" data-act="xStoryPlay">▶ Play the story</button><button class="btn quiet" data-act="xStoryPlay" data-slow="1">🐢 Slowly</button><button class="chip" data-act="xStoryText" aria-pressed="${show}">Show text</button></div></section>
+  <section class="card"><div class="list">${s.lines.map((l,i)=>`<div class="ex"><div class="grow">${show?`<div lang="${code}"><b>${esc(l[1])}</b></div><div class="small muted">${esc(l[2])}</div>`:`<div class="muted">Line ${i+1}</div>`}</div><div class="row nowrap">${lxPlayBtns(code,l[1],l[0])}</div></div>`).join('')}</div></section>
+  <button class="btn big" data-act="xStoryQuiz">Answer ${s.qs.length} questions</button>`;}
+function lxStoryPlay(slow){const s=lxFind('story',LX.story.id);if(!s)return;if(S.set.speech===false){toast('Speech is turned off. Turn it on in Settings, under Audio.');return;}
+ stopAudio();const tok=spk,code=LS.cur,list=s.lines;let i=0;
+ const go=()=>{if(tok!==spk||i>=list.length)return;const it=list[i++];
+  lxSayLang(code,()=>{if(list[i])prefetch(list[i][1],list[i][0],slow);return playOne(it[1],slow,it[0],tok);}).then(st=>{if(tok!==spk)return;if(st==='blocked'||st==='error')return;setTimeout(go,i<list.length&&list[i][0]!==it[0]?700:420);});};go();}
+
+/* ---------- grammar ---------- */
+function lxGramCard(){const list=lxList('gram');if(!list.length)return '';
+ return `<section class="card"><div class="eyebrow">Grammar · ${list.filter(g=>lxBest('gram',g.id)!=null).length} of ${list.length} done</div><p class="small muted">Short lessons on how the language fits together, each with a quick check.</p><div class="list">${list.map(g=>{const b=lxBest('gram',g.id);return `<button class="les" data-act="xGramOpen" data-id="${g.id}"><span class="num${b!=null?' done':''}">${b!=null?'✓':'📘'}</span><span class="grow"><b>${esc(g.t)}</b><br><span class="small muted">${b!=null?'best '+b+'%':'not tried yet'}</span></span></button>`;}).join('')}</div></section>`;}
+function lxGramView(){const code=LS.cur,g=lxFind('gram',LX.gram.id);if(!g)return '';
+ if(LX.quiz&&LX.quiz.kind==='gram')return lxQuizView();
+ return lxBack('xGramBack','All grammar')+`<section class="card"><div class="eyebrow">${lmeta(code).flag} Grammar</div><h1>${esc(g.t)}</h1><p>${esc(g.intro)}</p></section>
+  <section class="card"><div class="eyebrow">The rules</div><ul class="lxrules">${g.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></section>
+  <section class="card"><div class="eyebrow">Examples</div><div class="list">${g.ex.map(e=>`<div class="ex"><div class="grow"><div lang="${code}"><b>${esc(e[0])}</b></div><div class="small muted">${esc(e[1])}</div></div><div class="row nowrap">${lxPlayBtns(code,e[0].split(',')[0].split(' / ')[0])}</div></div>`).join('')}</div></section>
+  <button class="btn big" data-act="xGramQuiz">Check yourself: ${g.drill.length} questions</button>`;}
+
+/* ---------- clicks ---------- */
+function lxAct(act,d){if(!act||act[0]!=='x'||!langOn())return false;switch(act){
+ case 'xTalkOpen':lxTalkOpen(d.id);render();top();return true;
+ case 'xTalkBack':lxReset();render();top();return true;
+ case 'xTalkGo':lxTalkGo();render();top();return true;
+ case 'xTalkEn':LX.talk.showEn=!LX.talk.showEn;render();return true;
+ case 'xTalkShow':{const sc=lxFind('talk',LX.talk.id);if(!sc)return true;const t=LX.talk,turn=sc.turns[t.i];t.msg='Say: '+turn.model;render();return true;}
+ case 'xTalkSend':{const el=document.getElementById('lxIn'),v=el?el.value.trim():'';if(!v)return true;lxTalkReply([v]);return true;}
+ case 'xTalkMic':{const t=LX.talk;if(t.listening){micStop();return true;}t.listening=true;t.heard='';t.msg='';render();
+  lxMicStart(alts=>{t.listening=false;lxTalkReply(alts);},(st,info)=>{if(st==='interim'){t.heard=info;const e=document.querySelector('.lxlisten');if(e)e.textContent='🎤 Listening… '+info;return;}
+   if(st==='listening')return;t.listening=false;t.msg=st==='nothing'?"I didn't hear anything. Tap the microphone and try again, or type.":(MIC_ERR[info]||'The microphone is not working here. You can type instead.');render();});return true;}
+ case 'xShStart':lxShStart();render();top();return true;
+ case 'xShBack':stopAudio();try{micStop();}catch(e){}LX.sh=null;render();top();return true;
+ case 'xShRetry':{const s=LX.sh;if(s){s.res=null;s.heard='';s.msg='';render();}return true;}
+ case 'xShNext':{const s=LX.sh;if(!s)return true;s.i++;s.res=null;s.heard='';s.msg='';if(s.i>=s.list.length){s.fin=true;s.i=s.list.length-1;lxReward(s.hits*2+5);if(s.hits>=7)sfx('win');}render();top();return true;}
+ case 'xShSelf':{const s=LX.sh;if(!s)return true;s.res=d.ok==='1';s.heard='';if(s.res){s.hits++;sfx('coin');}render();return true;}
+ case 'xShMic':{const s=LX.sh;if(!s)return true;if(s.listening){micStop();return true;}s.listening=true;s.heard='';s.msg='';render();
+  lxMicStart(alts=>{lxShHeard(alts);},(st,info)=>{if(st==='interim'){s.heard=info;const e=document.querySelector('.lxlisten');if(e)e.textContent='🎤 Listening… '+info;return;}
+   if(st==='listening')return;s.listening=false;s.msg=st==='nothing'?"I didn't hear anything. Tap the button and try again.":(MIC_ERR[info]||'The microphone is not working here.');render();});return true;}
+ case 'xStoryOpen':lxReset();LX.story.id=d.id;if(ui.route!=='read'){navigate('read',{force:true});}else{render();top();}return true;
+ case 'xStoryBack':lxReset();render();top();return true;
+ case 'xStoryText':LX.story.show=!LX.story.show;render();return true;
+ case 'xStoryPlay':lxStoryPlay(!!d.slow);return true;
+ case 'xStoryQuiz':stopAudio();lxQuizStart('story',LX.story.id);render();top();return true;
+ case 'xGramOpen':lxReset();LX.gram.id=d.id;if(ui.route!=='learn'){navigate('learn',{force:true});}else{render();top();}return true;
+ case 'xGramBack':lxReset();render();top();return true;
+ case 'xGramQuiz':lxQuizStart('gram',LX.gram.id);render();top();return true;
+ case 'xQPick':lxQuizPick(+d.i);return true;
+ case 'xQNext':lxQuizNext();return true;
+ case 'xQAgain':lxQuizStart(LX.quiz.kind,LX.quiz.id);render();top();return true;
+ case 'xQExit':LX.quiz=null;render();top();return true;
+ }return false;}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='lxIn'){e.preventDefault();lxAct('xTalkSend',{});}});
+
+/* the same room-window banner the Russian pages have, with the language's own word for the area */
+const LX_AREA={fr:{learn:'Leçons',study:'Révision',read:'Écoute',talk:'Parler',games:'Jeux',test:'Tests'},es:{learn:'Lecciones',study:'Repaso',read:'Escucha',talk:'Hablar',games:'Juegos',test:'Pruebas'}};
+function langViewB(route){const v=langView(route);if(!v)return v;
+ if(LG.run||(LX.quiz&&!LX.quiz.done&&((route==='read'&&LX.story.id)||(route==='learn'&&LX.gram.id)))||LX.sh)return v;
+ const k=AREA_ROOM[route],n=AREA_NAME[route],nat=(LX_AREA[LS.cur]||{})[route];if(!k||!n||typeof STRIP_SVG==='undefined'||!nat||LG.lid&&route==='learn')return v;
+ return `<div class="areabn" data-area="${route}">${STRIP_SVG[k][isNight()?'night':'day']}<div class="areabn-t"><b>${n[0]}</b><span class="ru">${nat}</span></div></div>`+v;}
 
 /* ---------- rewards: sound and confetti ---------- */
 let AC=null;
@@ -5933,7 +6664,7 @@ function ansKeep(){const a=document.getElementById('ans');if(a&&!a.disabled&&a.s
 document.addEventListener('selectionchange',()=>{const a=document.activeElement;if(a&&a.id==='ans')ansKeep();});
 function render(){
  const app=$('#app');document.body.classList.toggle('running',!!ui.run||langRunning());
- app.innerHTML=ui.run?vRunner():(langView(ui.route)||((ui.route==='learn'&&ui.lesson?sceneBanner(lessonSceneKey(LESSONS.find(x=>x.id===ui.lesson)),'Lesson scene'):areaBanner(ui.route))+(VIEWS[ui.route]||vToday)()));
+ app.innerHTML=ui.run?vRunner():(langViewB(ui.route)||((ui.route==='learn'&&ui.lesson?sceneBanner(lessonSceneKey(LESSONS.find(x=>x.id===ui.lesson)),'Lesson scene'):areaBanner(ui.route))+(VIEWS[ui.route]||vToday)()));
  document.body.classList.toggle('no-ph',!S.set.ph);
  $('#hstats').innerHTML=`<span class="fire" title="Days in a row">🔥 ${streak()}</span><span class="xp" title="Stars to spend">⭐ ${stars()}</span>${medalHTML()}`;
  if(ui.run&&ui.run.done&&!ui.run.cel){ui.run.cel=1;if(ui.run.pct>=60){confetti(70);sfx('win');}}
