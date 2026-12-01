@@ -1027,7 +1027,7 @@ header.top{padding-left:0;padding-right:0}
 /* Dressing room on phones: the picture sits edge to edge at the top of the card and the options scroll in their own area below it, so the two can never overlap or leave gaps. */
 @media (max-width:899px){
 .edcard{display:flex!important;flex-direction:column;gap:0;padding:0!important;overflow:hidden;overflow:clip;height:calc(100vh - 142px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));height:calc(100dvh - 142px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:440px}
-.edcard>.edstage{position:relative!important;top:auto!important;flex:none;margin:0!important;border-radius:0!important;padding:10px 56px 8px 8px!important;min-height:340px;border-bottom:1px solid var(--line);box-shadow:0 10px 14px -12px rgba(0,0,0,.35);z-index:2}
+.edcard>.edstage{position:relative!important;top:auto!important;flex:none;margin:0!important;border-radius:0!important;padding:10px 56px 8px 56px!important;min-height:340px;border-bottom:1px solid var(--line);box-shadow:0 10px 14px -12px rgba(0,0,0,.35);z-index:2}
 .edcard .edav{height:min(34vh,290px);height:min(34dvh,290px)}
 .edcard>.edpanel{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px 16px 10px}
 .edcard>.row{flex:none;padding:10px 16px 14px;margin:0;border-top:1px solid var(--line);background:var(--surface)}
@@ -5574,7 +5574,7 @@ const BG_LIST=[['none','Soft glow'],['beach','Beach'],['wardrobe','Walk-in wardr
 const BGBY=Object.fromEntries(BG_LIST.map(b=>[b[0],b]));
 function bgSVG(id){if(!id||id==='none'||!BGBY[id])return '';let inner='';
  if(BG_SCENES[id])inner=BG_SCENES[id]();
- else{const c=BG_COLOURS.find(x=>x[0]===id);inner=`<defs>${bgGrad('c'+id,[[0,c[2]],[1,c[3]]])}</defs>${bgFill('c'+id)}<ellipse cx="150" cy="320" rx="120" ry="22" fill="#000" opacity=".08"/>`;}
+ else{const c=BG_COLOURS.find(x=>x[0]===id);inner=`<defs>${bgGrad('c'+id,[[0,c[2]],[1,c[3]]])}</defs>${bgFill('c'+id)}`;}
  return `<svg class="bgart" viewBox="0 0 300 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">${inner}</svg>`;}
 /* ================= personal space: profile, character, boutique, pets, orb, house ================= */
 const numOr=(x,d)=>typeof x==='number'&&isFinite(x)?x:d;
@@ -5926,7 +5926,13 @@ function vOrb(){worldAward();const ph=ui.orbPhase||'idle',last=S.me.last;
 const orbSVG=()=>`<svg viewBox="0 0 200 200" class="orbsvg" role="img" aria-label="A glowing orb"><defs><radialGradient id="obg" cx=".38" cy=".32"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#BCD4E6"/><stop offset="1" stop-color="#A98BB9"/></radialGradient></defs><ellipse cx="100" cy="184" rx="62" ry="8" fill="#00000022"/><circle cx="100" cy="94" r="74" fill="url(#obg)" opacity=".95"/><circle cx="100" cy="94" r="74" fill="none" stroke="#ffffff88" stroke-width="2"/><ellipse cx="78" cy="58" rx="20" ry="11" fill="#fff" opacity=".55" transform="rotate(-30 78 58)"/><path d="M62 112q20 -34 38 -6t38 -22" fill="none" stroke="#fff" stroke-width="3" opacity=".6" stroke-linecap="round"/><path d="M64 168h72l-8 14h-56z" fill="#B8946F"/></svg>`;
 
 /* ---------- actions ---------- */
-function worldAct2(act,d){switch(act){
+/* choosing an item or backdrop redraws the page: keep the options list exactly where it was */
+function worldAct2(act,d){const keep=act==='avSet'||act==='bgSet'||act==='avGender';let y=0,by=0;
+ if(keep){const pn=document.querySelector('.edpanel');y=pn?pn.scrollTop:0;by=document.body.scrollTop;}
+ const r=worldAct3(act,d);
+ if(keep){const pn=document.querySelector('.edpanel');if(pn)pn.scrollTop=y;try{document.body.scrollTop=by;}catch(e){}}
+ return r;}
+function worldAct3(act,d){switch(act){
  case 'edGo':ui.edTab=d.tab||'char';navigate('edit');return true;
  case 'edTab':ui.edTab=d.v;render();return true;
  case 'bgSet':if(BGBY[d.v]){S.me.bg=d.v;save();render();}return true;
@@ -8006,6 +8012,7 @@ function ansKeep(){const a=document.getElementById('ans');if(a&&!a.disabled&&a.s
 ['input','keyup','click','select','focus','blur','touchend','pointerup'].forEach(ev=>document.addEventListener(ev,e=>{if(e.target&&e.target.id==='ans')ansKeep();},true));
 document.addEventListener('selectionchange',()=>{const a=document.activeElement;if(a&&a.id==='ans')ansKeep();});
 function render(){
+ const ansHad=!!(document.activeElement&&document.activeElement.id==='ans');
  if(ui.route!=='read'&&typeof aaLeave==='function')aaLeave();
  const app=$('#app');document.body.classList.toggle('running',!!ui.run||langRunning());
  app.innerHTML=ui.run?vRunner():(langViewB(ui.route)||((ui.route==='learn'&&ui.lesson?sceneBanner(lessonSceneKey(LESSONS.find(x=>x.id===ui.lesson)),'Lesson scene'):areaBanner(ui.route))+(VIEWS[ui.route]||vToday)()));
@@ -8021,7 +8028,7 @@ function render(){
   else if(t.k==='learn'&&t.v==='word'){st.auto=1;if(go)say(BY[t.id].ru,false,1,undefined,true);}
   else if(t.k==='type'&&t.say){st.auto=1;if(go)say(t.say,false,1,t.sayW,true);}}}
  paintAudio();if(ui.aa&&typeof aaPaint==='function')aaPaint();worldAfterRender();langPaint();langAfterRender();if(ui.route==='today'&&!ui.run)houseLife();
- if(ui.run&&!ui.run.done){const a=$('#ans');if(a&&!a.disabled){try{const k=ansSel&&ansSel[2]===a.value?ansSel:null;a.focus({preventScroll:true});const n=a.value.length;a.setSelectionRange(k?Math.min(k[0],n):n,k?Math.min(k[1],n):n);}catch(e){}}}
+ if(ui.run&&!ui.run.done){const a=$('#ans');if(a&&!a.disabled){try{const k=ansSel&&ansSel[2]===a.value?ansSel:null;if(!S.set.kb||ansHad)a.focus({preventScroll:true});const n=a.value.length;a.setSelectionRange(k?Math.min(k[0],n):n,k?Math.min(k[1],n):n);}catch(e){}}}
 }
 function top(){try{window.scrollTo(0,0);document.body.scrollTo(0,0);}catch(e){}}
 let skipHash=false;
@@ -8102,8 +8109,8 @@ document.addEventListener('click',e=>{
  case 'rNextLesson':ui.run=null;ui.route='learn';ui.lesson=d.id;setHash('learn');render();top();return;
  case 'targeted':{const rs=startRun({title:'Targeted: '+TAGS[d.tag][0],tasks:tasksForTag(d.tag,12),mode:'mixed',kind:'targeted'});if(rs){render();top();}return;}
  case 'kbToggle':S.set.kb=!S.set.kb;save();{const v=setAnswerVal();render();const el=$('#ans');if(el){el.value=v;}}return;
- case 'kbKey':{const el=$('#ans');if(el&&!el.disabled){const a=el.selectionStart==null?el.value.length:el.selectionStart,b=el.selectionEnd==null?a:el.selectionEnd;el.value=el.value.slice(0,a)+d.ch+el.value.slice(b);el.setSelectionRange(a+1,a+1);el.focus({preventScroll:true});ansKeep();}return;}
- case 'kbDel':{const el=$('#ans');if(el&&!el.disabled){let a=el.selectionStart==null?el.value.length:el.selectionStart;const b=el.selectionEnd==null?a:el.selectionEnd;if(a===b)a=Math.max(0,a-1);el.value=el.value.slice(0,a)+el.value.slice(b);el.setSelectionRange(a,a);el.focus({preventScroll:true});ansKeep();}return;}
+ case 'kbKey':{const el=$('#ans');if(el&&!el.disabled){const a=el.selectionStart==null?el.value.length:el.selectionStart,b=el.selectionEnd==null?a:el.selectionEnd;el.value=el.value.slice(0,a)+d.ch+el.value.slice(b);el.setSelectionRange(a+1,a+1);ansKeep();if(document.activeElement===el)el.blur();}return;}
+ case 'kbDel':{const el=$('#ans');if(el&&!el.disabled){let a=el.selectionStart==null?el.value.length:el.selectionStart;const b=el.selectionEnd==null?a:el.selectionEnd;if(a===b)a=Math.max(0,a-1);el.value=el.value.slice(0,a)+el.value.slice(b);el.setSelectionRange(a,a);ansKeep();if(document.activeElement===el)el.blur();}return;}
  }
  if(ui.run)return;
  switch(act){
