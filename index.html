@@ -1036,6 +1036,86 @@ header.top{padding-left:0;padding-right:0}
 }
 @media (max-width:899px) and (max-height:759px){.edcard{height:auto;min-height:0;overflow:visible}.edcard>.edstage{min-height:300px;border-radius:21px 21px 0 0!important}.edcard .edav{height:min(38vh,260px)}.edcard>.edpanel{overflow:visible;flex:none;padding-bottom:6px}.edcard>.row{border-top:0;background:none}}
 /*DRESS-END*/
+/*TESTHUB*/
+.thh{margin:18px 2px 8px;font-size:1.05rem}
+.thhero,.awhero{flex-direction:row;align-items:center;gap:14px}
+.thhero h1,.awhero h1{margin:0 0 4px}
+.hpills{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0}
+.hpills span{padding:4px 11px;border-radius:999px;background:var(--soft);font-weight:700;font-size:.8rem;box-shadow:none}
+.thhero p,.awhero p{margin:0 0 6px;font-size:.9rem}
+.thhero .bunny-wrap,.awhero .bunny-wrap{width:72px}
+.thlist{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.throw{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:8px 16px;background:var(--surface);border:0;border-bottom:1px solid var(--line);text-align:left;font:inherit;color:var(--ink)}
+.thlist .throw:last-child{border-bottom:0}
+.throw:active{background:var(--soft)}
+.thic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.55rem;background:color-mix(in srgb,var(--accent) 13%,var(--surface))}
+.thic.lg{width:52px;height:52px;font-size:1.9rem}
+.thn{flex:1;min-width:0;font-weight:700;color:var(--accent-sh);line-height:1.25}
+:root[data-theme="dark"] .thn{color:var(--accent2)}
+.thn small{font-weight:600;color:var(--muted)}
+.mring{flex:none;position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--line) 0)}
+.mring::before{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--surface)}
+.mring b{position:relative;font-size:.68rem;font-weight:800;color:var(--ink)}
+.mring.full{background:var(--accent)}.mring.full::before{background:var(--accent)}.mring.full b{color:var(--on-accent)}
+.throw.flag{margin:14px 0 4px;border:1.5px solid #f0a53c;border-radius:var(--r);background:color-mix(in srgb,#f59e0b 10%,var(--surface));box-shadow:var(--shadow)}
+.throw.flag .thic{background:color-mix(in srgb,#f59e0b 22%,var(--surface))}
+.throw.flag .thn{color:#c26a00}:root[data-theme="dark"] .throw.flag .thn{color:#ffb454}
+.throw.flag[disabled]{opacity:.7}
+.thcount{flex:none;min-width:34px;text-align:center;padding:4px 10px;border-radius:999px;background:#f59e0b;color:#fff;font-weight:800}
+.thflagwhy{margin:6px 2px}
+.thtypes>summary,.thcustom>summary,.rvopt>summary{cursor:pointer;list-style:none}
+.thtypes>summary::-webkit-details-marker,.thcustom>summary::-webkit-details-marker,.rvopt>summary::-webkit-details-marker{display:none}
+.thtypes>summary::after,.thcustom>summary::after,.rvopt>summary::after{content:"›";float:right;font-size:1.4rem;line-height:1;margin-top:-34px;color:var(--muted);transition:transform .15s}
+.thtypes[open]>summary::after,.thcustom[open]>summary::after,.rvopt[open]>summary::after{transform:rotate(90deg)}
+.thtypes>.foldbody,.thcustom>.foldbody,.rvopt>.foldbody{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.thtypes,.thcustom,.rvopt{margin-top:12px}
+.thbg{position:fixed;inset:0;z-index:60;background:rgba(10,20,26,.5)}
+.thsheet{position:fixed;left:0;right:0;bottom:0;z-index:61;max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:10px;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));background:var(--surface);border-radius:24px 24px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.28);max-height:88vh;overflow:auto}
+.thhead{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.thsheet .btn.big{display:flex;flex-direction:column;align-items:center;gap:0;line-height:1.25}
+.thsheet .btn.big small{font-weight:600;opacity:.85;font-size:.8rem}
+.thsheet .btn[disabled]{opacity:.5}
+/*RVTILES*/
+.rvhero{gap:12px}
+.rvhead{display:flex;align-items:center;gap:14px}
+.rvhead .bunny-wrap{width:84px}.rvhead h1{margin:0 0 4px}
+.rvbest{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;border-radius:18px;border:0;background:var(--accent);color:var(--on-accent);box-shadow:0 4px 0 var(--accent-sh);font:inherit}
+.rvbest>span:first-child{flex:1;display:flex;flex-direction:column;gap:1px}
+.rvbest small{font-weight:700;opacity:.85}
+.rvbest b{font-size:1.08rem}
+.rvbest em{font-style:normal;font-size:.85rem;opacity:.92}
+.rvbest .rvgo{flex:none;background:rgba(255,255,255,.22);padding:8px 12px;border-radius:12px;font-weight:800;font-size:.85rem}
+.rvfilter{margin-top:12px}
+.rvgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rvt{--tc:var(--accent);position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:178px;padding:12px 12px 12px;text-align:left;font:inherit;color:var(--ink);border-radius:20px;border:1.5px solid color-mix(in srgb,var(--tc) 38%,var(--line));background:color-mix(in srgb,var(--tc) 11%,var(--surface));box-shadow:0 3px 0 color-mix(in srgb,var(--tc) 30%,var(--line))}
+.rvt:active{transform:translateY(2px);box-shadow:0 1px 0 color-mix(in srgb,var(--tc) 30%,var(--line))}
+.rvm{width:72px;height:72px;flex:none;display:block}
+.rvm svg{width:100%;height:100%;display:block}
+.rvb{display:flex;flex-direction:column;gap:2px;flex:1}
+.rvb b{font-size:.98rem;line-height:1.2}
+.rvb small{color:var(--muted);font-size:.78rem;line-height:1.3}
+.rvt .rvgo{align-self:stretch;text-align:center;padding:7px 10px;border-radius:12px;background:var(--tc);color:#fff;font-weight:800;font-size:.82rem}
+.rvbadge{position:absolute;top:10px;right:10px;font-style:normal;font-weight:800;font-size:.72rem;padding:3px 9px;border-radius:999px;background:var(--tc);color:#fff}
+.t-cards{--tc:var(--accent-sh)}.t-listen{--tc:#e8590c}.t-produce{--tc:#d6336c}.t-speak{--tc:#f08c00}.t-shadow{--tc:#2f9e44}.t-race{--tc:#e03131}.t-pic{--tc:#e8590c}.t-scene{--tc:var(--accent-sh)}.t-sit{--tc:#d6336c}.t-weak{--tc:#e03131}.t-miss{--tc:#f08c00}.t-skip{--tc:#868e96}.t-words{--tc:#2f9e44}.t-test{--tc:var(--accent-sh)}
+@media (min-width:640px){.rvgrid{grid-template-columns:repeat(3,1fr)}}
+/*AWARDS*/
+.awgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.awt{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:14px 10px;border-radius:20px;background:var(--surface);border:1.5px solid var(--line);box-shadow:var(--shadow)}
+.awt.on{border-color:#e9b949;background:color-mix(in srgb,#ffd84d 12%,var(--surface))}
+.awt.on.silver{border-color:#aab4c0;background:color-mix(in srgb,#cfd6de 18%,var(--surface))}
+.awt.on.bronze{border-color:#d49a68;background:color-mix(in srgb,#e0a070 14%,var(--surface))}
+.awt.on.star{border-color:#a98bf0;background:color-mix(in srgb,#c9a6ff 16%,var(--surface))}
+.awt:not(.on) b{color:var(--muted)}
+.awm{width:74px;height:88px}
+.awm svg,.medal-svg{width:100%;height:100%;display:block}
+.medal-svg.lockd{filter:grayscale(1);opacity:.45}
+.awdate{font-size:.74rem;font-weight:800;color:var(--accent-sh)}.awdate.lockt{color:var(--muted)}
+.awt .meter{width:80%;height:7px}
+.awcard{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;margin:6px 0;border-radius:18px;border:2px solid #e9b949;background:color-mix(in srgb,#ffd84d 16%,var(--surface));animation:awpop .5s cubic-bezier(.2,1.4,.4,1) both}
+.awcard .awm{width:54px;height:64px;flex:none}
+@keyframes awpop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.awcard{animation:none}}
+@media (min-width:640px){.awgrid{grid-template-columns:repeat(3,1fr)}}
 /*END-BUNOVA-SKIN*/
 </style>
 </head><body>
@@ -1054,7 +1134,7 @@ header.top{padding-left:0;padding-right:0}
  <a href="#study" data-r="study"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M7 3h10"/></svg>Review</a>
  <a href="#read" data-r="read"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Listen</a>
  <a href="#progress" data-r="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>Progress</a>
- <a href="#settings" data-r="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 14.5a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h0a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v0a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>Settings</a>
+ <a href="#test" data-r="test"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M8.5 14.2l2.4 2.4 4.6-5"/></svg>Test</a>
 </nav>
 <button id="fpill" class="fpill" data-act="openFocus" hidden></button>
 <main id="app"></main>
@@ -3218,7 +3298,7 @@ const overall=()=>ITEMS.reduce((s,i)=>s+mast(i.id),0)/ITEMS.length;
 const MISS_MAX=300;
 const qKey=t=>[t.k,t.dir||'',t.id||'',t.q||t.ru||t.en||t.say||'',t.goal||''].join('|');
 function missOk(t){if(t.id&&!BY[t.id])return false;if(t.k==='card'&&!t.id)return false;return true;}
-function trackMiss(t,ok,missRun){if(!t)return;const k=qKey(t),m=S.miss[k];
+function trackMiss(t,ok,missRun){if(!t)return;const k=t.mk||qKey(t),m=S.miss[k];
  if(!ok){const e=m||{t:null,n:0,ok:0,first:Date.now()};const s={};Object.keys(t).forEach(x=>{if(!['retry','review','focus'].includes(x))s[x]=t[x];});e.t=s;e.n++;e.ok=0;e.last=Date.now();S.miss[k]=e;
   const ks=Object.keys(S.miss);if(ks.length>MISS_MAX)ks.sort((a,b)=>S.miss[a].last-S.miss[b].last).slice(0,ks.length-MISS_MAX).forEach(x=>delete S.miss[x]);}
  else if(m){m.ok++;if(missRun||m.ok>=2)delete S.miss[k];}}
@@ -3468,7 +3548,7 @@ function planSession(mins){const N=SESSION_N[mins]||24,lines=[];let ts=[];
 
 /* ---------- achievements ---------- */
 const ACH=[['first','First steps','Finish a practice session',()=>S.hist.length>=1],['les1','Lesson learned','Complete a lesson',()=>doneCount()>=1],['les5','Five lessons','Complete five lessons',()=>doneCount()>=5],['a1','A1 reached','Complete every Pre-A1 and A1 lesson',()=>LESSONS.filter(l=>l.lvl==='Pre-A1'||l.lvl==='A1').every(lessonDone)],['a2','A2 reached','Complete every A2 lesson',()=>LESSONS.filter(l=>l.lvl==='A2').every(lessonDone)],['rec50','50 recognised','Reach recognised on 50 items',()=>ITEMS.filter(i=>atLeast(i.id,'recognised')).length>=50],['pro25','25 produced','Produce 25 items by typing or building',()=>ITEMS.filter(i=>atLeast(i.id,'recalled')).length>=25],['days3','Three days','Practise on three different days',()=>Object.keys(S.days).length>=3],['clean','Clean sheet','Finish a session of 10 or more tasks with no mistakes',()=>!!S.flags.clean],['tested','Tested','Finish a test',()=>S.tests.length>=1],['ear','Good ear','Answer 20 listening tasks correctly',()=>(S.err.listen?S.err.listen.a-S.err.listen.w:0)>=20],['reader','Reader','Complete three reading passages',()=>Object.keys(S.read).length>=3],['ret100','100 words secure','Recall 100 words correctly more than once',()=>ITEMS.filter(i=>S.cards[i.id]&&S.cards[i.id].pr>=2&&S.cards[i.id].b>=3).length>=100],['talk3','Three conversations','Finish three conversations',()=>Object.keys(S.talk).length>=3],['fixer','Turned it around','Recover from a weak spot',()=>(S.flags.fixed||0)>=1],['ears','Good ears','Reach 85% on 20+ listening answers',()=>{const a=tagAcc(['listen','stress']);return a.n>=20&&a.acc>=0.85;}],['wk5','Steady week','Practise on five days in one week',()=>Object.keys(S.days).some(k=>S.days[k]>0&&Object.keys(S.days).filter(d=>S.days[d]>0&&wkOf(new Date(d+'T12:00:00').getTime())===wkOf(new Date(k+'T12:00:00').getTime())).length>=5)]];
-function checkAch(){const out=[];ACH.forEach(a=>{if(!S.ach[a[0]]&&a[3]()){S.ach[a[0]]=Date.now();out.push(a[1]);}});if(typeof buniCheck==='function'){try{const nb=buniCheck();if(nb.length)out.push('Buni: '+nb.slice(0,2).join(', ')+(nb.length>2?' +'+(nb.length-2)+' more':''));}catch(e){}}return out;}
+function checkAch(){const out=[];try{awCheck(null);}catch(e){}ACH.forEach(a=>{if(!S.ach[a[0]]&&a[3]()){S.ach[a[0]]=Date.now();out.push(a[1]);}});if(typeof buniCheck==='function'){try{const nb=buniCheck();if(nb.length)out.push('Buni: '+nb.slice(0,2).join(', ')+(nb.length>2?' +'+(nb.length-2)+' more':''));}catch(e){}}return out;}
 /* ---------- ICONS: one cohesive line-icon set that replaces default emoji in the interface ----------
    ico(name) returns an inline SVG that takes its colour from the page, so it works in day and night.
    icoSweep() swaps interface emoji in text for these icons. Emoji that are CONTENT (picture words, scene pictures)
@@ -3528,10 +3608,10 @@ function icoSweep(root){root=root||document.body;if(!root||!root.nodeType)return
 function icoStart(){let q=false;const run=()=>{q=false;icoSweep(document.body);};new MutationObserver(()=>{if(!q){q=true;requestAnimationFrame(run);}}).observe(document.body,{childList:true,subtree:true,characterData:true});icoSweep(document.body);}
 
 /* ---------- ui state ---------- */
-const ROUTES=['today','learn','study','read','test','progress','games','talk','settings','timer','session','me','edit','shop','pets','orb'];
+const ROUTES=['today','learn','study','read','test','progress','games','talk','settings','timer','session','me','edit','shop','pets','orb','awards'];
 const ui={talk:{id:null,phase:'list'},game:{src:'',phase:'menu'},route:'today',lesson:null,passage:null,pendingSay:null,confirmReset:false,run:null,res:null,
  prac:{mode:'menu',col:'all',topic:'all',dir:'auto',size:10,q:'',wcol:'all',wtopic:'all'},
- test:{col:'all',topic:'all',n:30,types:{mc:true,tr:true,li:true,rc:true,dc:false,tl:false},focus:'weak'}};
+ test:{col:'all',topic:'all',n:30,types:{mc:true,tr:true,li:true,rc:false,dc:false,tl:true},focus:'weak'}};
 const ruH=it=>S.set.ph?it.rs:it.ru;
 const vfHTML=it=>{const v=VFM[it.ru];if(!v)return '';return `<div class="vf" aria-label="Present tense forms">${v.f.map((f,i)=>`<span><i>${PERSONS[i]}</i> ${esc(f)}</span>`).join('')}</div><div class="small muted">past: ${esc(v.past)}${v.pair?' · pair: '+esc(v.pair):''}</div>`;};
 function entry(it,o){o=o||{};return `<div class="row sp top"><div class="grow"><div class="ru${o.xl?' xl':''}" lang="ru">${esc(ruH(it))}</div><div class="ph">${esc(it.ph)}</div><div class="en">${esc(it.en)}</div></div>${o.big?'':`<div class="row nowrap">${sayBtns(it.ru)}</div>`}</div>${o.big?bigSpk(it.ru):''}
@@ -3615,25 +3695,28 @@ function finishRun(){const r=ui.run;if(r.done)return;const n=r.res.length,ok=r.r
  if(r.kind==='episode'&&r.eid){const prev=S.eps[r.eid]||{};S.eps[r.eid]={s:Math.max(pct,prev.s||0),t:now,n:(prev.n||0)+1};}
  if(r.mode==='exam'){S.tests.unshift({t:now,n,score:ok,col:r.col||'all'});S.tests=S.tests.slice(0,30);}
  if(n>=10&&ok===n)S.flags.clean=true;
- S.xp+=r.xp;r.stars=starGain(r.xp,r.pct);try{if(r.xp)wkRec().xp+=r.xp;}catch(e){}logHist(r.kind||'mixed',n,ok);r.newAch=checkAch();save();r.done=true;if(r.newAch.length)toast('Unlocked: '+r.newAch.join(', '));}
+ S.xp+=r.xp;r.stars=starGain(r.xp,r.pct);try{if(r.xp)wkRec().xp+=r.xp;}catch(e){}logHist(r.kind||'mixed',n,ok);{const nd=new Date();r.newAw=awCheck({kind:r.kind,mode:r.mode,n,ok,pct,missRun:r.missRun,hour:nd.getHours(),min:nd.getMinutes(),card:1});}r.newAch=checkAch();save();r.done=true;if(r.newAw&&r.newAw.length)sfx('win');if(r.newAch.length)toast('Unlocked: '+r.newAch.join(', '));}
 function distractors(it,field,pool){const cand=shuffle(pool.filter(x=>x.id!==it.id&&x.col===it.col&&x[field]!==it[field]));cand.sort((a,b)=>(b.cat===it.cat)-(a.cat===it.cat));
  const seen=new Set([it[field]]),d=[];for(const x of cand){if(!seen.has(x[field])){seen.add(x[field]);d.push(x[field]);if(d.length===3)break;}}return shuffle(d.concat(it[field]));}
 function doneCats(){const s=new Set();LESSONS.filter(lessonDone).forEach(l=>l.v.forEach(k=>s.add(k)));return s;}
-function buildExam(){const t=ui.test;if(t.topic==='@wrong')return startMissed(t.n);const types=Object.keys(t.types).filter(k=>t.types[k]&&(!['li','dc'].includes(k)||HAS_TTS));
+/* one test question for an item. Typing questions only appear when the learner switched them on. */
+function examTask(it,ty,pool,types){
+ if(ty==='tr')return {k:'pick',id:it.id,q:it.en,opts:distractors(it,'ru',pool),ans:it.ru,optRu:1,tag:'tr',m:'r'};
+ if(ty==='li')return itemTask(it.id,'listen');if(ty==='rc')return itemTask(it.id,'type');if(ty==='dc')return itemTask(it.id,'dict');
+ if(ty==='tl'&&itemKinds(it.id).includes('tiles'))return itemTask(it.id,'tiles');
+ if(ty==='tl'&&(types.includes('rc')||types.includes('dc')))return itemTask(it.id,'type');
+ return {k:'pick',id:it.id,q:it.ru,qRu:1,opts:distractors(it,'en',pool),ans:it.en,tag:'vocab',m:'r'};}
+function buildExam(){const t=ui.test;if(t.topic==='@wrong')return startMissed(t.n);const types=thTypes();
  let pool=ITEMS;if(t.col==='p'||t.col==='v')pool=ITEMS.filter(i=>i.col===t.col);if(t.col==='done'){const dc=doneCats();pool=ITEMS.filter(i=>dc.has(i.cat));}
  if(t.topic==='@unseen')pool=pool.filter(i=>isNew(i.id));else if(t.topic==='@seen')pool=pool.filter(i=>!isNew(i.id));else if(t.topic&&t.topic!=='all'&&t.topic[0]!=='@')pool=pool.filter(i=>i.cat===t.topic);
  if(pool.length<4)return false;const n=Math.min(t.n,pool.length);
  const ord=pool.map(i=>({i,k:(t.focus==='weak'?mast(i.id)*1.2:0)+Math.random()})).sort((a,b)=>a.k-b.k).map(o=>o.i);
  const chosen=shuffle(t.focus==='weak'?ord.slice(0,Math.min(pool.length,Math.ceil(n*1.5))):ord).slice(0,n);
- const tasks=chosen.map((it,k)=>{const ty=types[k%types.length];
-  if(ty==='mc')return {k:'pick',id:it.id,q:it.ru,qRu:1,opts:distractors(it,'en',pool),ans:it.en,tag:'vocab',m:'r'};
-  if(ty==='tr')return {k:'pick',id:it.id,q:it.en,opts:distractors(it,'ru',pool),ans:it.ru,optRu:1,tag:'tr',m:'r'};
-  if(ty==='li')return itemTask(it.id,'listen');if(ty==='rc')return itemTask(it.id,'type');if(ty==='dc')return itemTask(it.id,'dict');
-  if(ty==='tl'&&itemKinds(it.id).includes('tiles'))return itemTask(it.id,'tiles');return itemTask(it.id,'type');});
+ const tasks=chosen.map((it,k)=>examTask(it,types[k%types.length],pool,types));
  return startRun({title:n+'-question test',tasks:shuffle(tasks),mode:'exam',kind:'test',col:t.col});}
 function startMissed(lim){const ks=missList();if(!ks.length){toast('No missed questions right now. Nice work!');return false;}
  const pick=shuffle(ks).sort((a,b)=>S.miss[b].n-S.miss[a].n).slice(0,lim||50);
- const tasks=pick.map(k=>{const t=Object.assign({},S.miss[k].t);if(Array.isArray(t.tiles))t.tiles=shuffle(t.tiles);if(Array.isArray(t.opts))t.opts=shuffle(t.opts);return t;});
+ const tasks=missTasks(pick);if(!tasks.length){toast('Those missed questions are typing ones. Switch typing on under Question types to retake them.');return false;}
  return startRun({title:'Missed questions',tasks:shuffle(tasks),mode:'exam',kind:'test',col:'missed',missRun:1});}
 function startPlacement(){const by={};LESSONS.forEach(l=>{(by[l.lvl]=by[l.lvl]||[]).push(...l.x.filter(a=>!['scene','stress'].includes(a[0])).map(a=>[a,l]));});
  const take={'Pre-A1':4,'A1':10,'A2':12};let ts=[];Object.keys(take).forEach(lv=>{shuffle(by[lv]||[]).slice(0,take[lv]).forEach(([a,l])=>{const t=mkX(a,l.id);if(t&&!Array.isArray(t))ts.push(Object.assign(t,{lvl:lv}));});});
@@ -3745,7 +3828,7 @@ function vSummary(){const r=ui.run,miss=r.res.filter(x=>!x.ok);const byTag={};mi
  const stars=r.pct>=90?3:r.pct>=70?2:r.pct>=40?1:0;const lesson=r.mode==='lesson'?LESSONS.find(l=>l.id===r.lid):null,nx=nextLesson();
  let head=r.mode==='lesson'?(r.pct>=70?'Lesson complete! 🎉':'Almost there'):r.mode==='exam'?'Test complete':r.mode==='place'?'Placement result':r.mode==='read'?'Passage checked':r.kind==='episode'?'Episode complete! 🎧':'Session complete';
  let sub=r.mode==='lesson'?(r.pct>=70?'You scored '+r.pct+'%. This lesson now counts as done and returns in your reviews.':'You need 70% to complete a lesson. Review the explanation and try again. The mistakes are listed below.'):r.mode==='place'?(r.placed&&r.placed.length?'You already know the '+r.placed.join(', ')+' material. Those lessons are marked complete, so your path starts at the first gap.':'Your path starts at Lesson 1. You can retake this check any time.'):r.pct>=85?'Fantastic! 🎉':r.pct>=60?'Solid progress. Missed items return in your reviews.':'A good start. The items you missed are scheduled to come back soon.';
- let h=`<div class="runner"><section class="card center"><div class="bunny-wrap">${r.pct>=60?buni('play'):buni('cheer')}</div><div class="ring" style="--p:${r.pct}"><b>${r.pct}%</b></div><h1>${head}</h1>${ratingHTML(stars,r.pct)}<div class="rewards"><span class="rw xp"><b>+${r.xp}</b><i>XP</i><small>${r.repeat?'repeat: half XP':r.bonus?'incl. +'+r.bonus+' first-pass bonus':'learning progress'}</small></span><span class="rw st">${ico('⭐')}<b>+${r.stars||0}</b><i>to spend</i><small>balance ${stars_()}</small></span><span class="rw ac"><b>${r.ok}/${r.n}</b><i>correct</i><small>${r.pct}% accuracy</small></span></div>${r.best>=3?`<div class="pills"><span>🔥 best ${r.best} in a row</span></div>`:''}<p>${sub}</p>
+ let h=`<div class="runner"><section class="card center"><div class="bunny-wrap">${r.pct>=60?buni('play'):buni('cheer')}</div><div class="ring" style="--p:${r.pct}"><b>${r.pct}%</b></div><h1>${head}</h1>${ratingHTML(stars,r.pct)}<div class="rewards"><span class="rw xp"><b>+${r.xp}</b><i>XP</i><small>${r.repeat?'repeat: half XP':r.bonus?'incl. +'+r.bonus+' first-pass bonus':'learning progress'}</small></span><span class="rw st">${ico('⭐')}<b>+${r.stars||0}</b><i>to spend</i><small>balance ${stars_()}</small></span><span class="rw ac"><b>${r.ok}/${r.n}</b><i>correct</i><small>${r.pct}% accuracy</small></span></div>${(r.newAw||[]).map(awCard).join('')}${r.best>=3?`<div class="pills"><span>🔥 best ${r.best} in a row</span></div>`:''}<p>${sub}</p>
  ${miss.length&&r.mode!=='place'?`<p class="small muted center">${r.missRun?'Questions you got right have left your missed list. The rest stay for next time.':'Your mistakes are saved. Retake them any time from Test, under Missed questions.'}</p>`:r.missRun?'<p class="small muted center">All cleared from your missed list! 🎉</p>':''}
  ${r.skips?`<p class="small muted center">You skipped ${r.skips} exercise${r.skips===1?'':'s'}. Skipping is never counted as a mistake. ${Object.keys(S.skip).length?`${Object.keys(S.skip).length} still waiting${r.mode==='exam'?'':''} for you in Review, under Skipped exercises.`:'All skipped ones were answered later.'}</p>`:''}
  <div class="row center">${r.kind==='episode'&&r.eid?`<button class="btn" data-act="gameLesson" data-id="${EPBY[r.eid].lid}">Play the match game</button>`:''}${r.mode==='lesson'&&r.passed&&r.lid&&epFor(r.lid)?`<button class="btn" data-act="epStart" data-id="${epFor(r.lid).id}">Listen to the episode</button>`:''}${r.mode==='lesson'&&r.passed&&nx?`<button class="btn" data-act="rNextLesson" data-id="${nx.id}">Next lesson</button>`:''}${miss.length&&r.mode!=='exam'?'<button class="btn alt" data-act="rAgain">Practise mistakes</button>':''}<button class="btn quiet" data-act="rDone">Done</button></div></section>`;
@@ -4278,7 +4361,7 @@ function aaSilence(ms,tok){return new Promise(resolve=>{const el=aaEl();AA.total
  if(AA.paused){AA.st='paused';aaPaint();}else play();
  el.ontimeupdate=tick;clearInterval(AA.timer);AA.timer=setInterval(tick,250);aaPaint();});}
 function aaFinish(){AA.st='done';try{planTick('audio');}catch(e){}const r=AAS.l[AA.id]||(AAS.l[AA.id]={i:0,done:false,plays:0,t:0});r.done=true;r.i=0;r.plays++;r.t=Date.now();aaSaveStore();
- try{aaEl().pause();navigator.mediaSession&&(navigator.mediaSession.playbackState='paused');}catch(e){}render();}
+ try{aaEl().pause();navigator.mediaSession&&(navigator.mediaSession.playbackState='paused');}catch(e){}try{awCheck(null);}catch(e){}render();}
 function aaToggle(play){if(!AA.id||AA.st==='idle'||AA.st==='done'||AA.st==='error')return;const want=play===undefined?!AA.paused:!play;if(want===AA.paused)return;
  AA.paused=want;const el=aaEl();
  if(AA.paused){try{el.pause();}catch(e){}AA.st='paused';aaSavePos();try{navigator.mediaSession&&(navigator.mediaSession.playbackState='paused');}catch(e){}}
@@ -4525,28 +4608,50 @@ function weakHTML(){const w=weakCounts();if(!w.n)return '';const li=tagAcc(['lis
  return `<section class="card"><h2>Weak spots</h2><p class="muted">Everything you find hard, gathered in one place and mixed together. Mixing topics is harder than drilling one, and it helps you remember more.</p>
  ${w.mk.length?row('Questions you got wrong',w.mk.length):''}${w.sk.length?row('Skipped exercises',w.sk.length):''}${w.lc.length?row('Words you keep forgetting',w.lc.length):''}${w.wt.slice(0,3).map(x=>row(esc(TAGS[x.tag][0]),Math.round(x.rate*100)+'% missed recently')).join('')}${li.n>=6&&li.acc<0.7?row('Listening and stress',Math.round(li.acc*100)+'% right recently'):''}
  <button class="btn big" data-act="weakMix">Practise a mix of my weak spots</button></section>`;}
+/* ---------- REVIEW: every way to practise as a tile with a mascot, most useful first ---------- */
+function rvTile(o){return `<button class="rvt ${o.c||''}${o.wide?' wide':''}" data-act="${o.act}"${o.data||''}><span class="rvm" aria-hidden="true">${o.m}</span><span class="rvb"><b>${o.t}</b><small>${o.s}</small></span>${o.badge?`<i class="rvbadge">${o.badge}</i>`:''}<span class="rvgo">${o.btn||'Start'}</span></button>`;}
+const rvPet=k=>{try{return petSVG(k,{sil:false});}catch(e){return buni('cheer');}};
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.rv){ui.rvOpen=ui.rvOpen||{};ui.rvOpen[d.dataset.rv]=d.open;}},true);
+const rvOp=k=>ui.rvOpen&&ui.rvOpen[k]?' open':'';
 function vStudy(){
  if(ui.prac.mode==='words')return vWords();
  const p=ui.prac,f=topicFilter(p.col,p.topic),pool=ITEMS.filter(f),due=pool.filter(i=>isDue(i.id)).length,fresh=pool.filter(i=>isNew(i.id)).length;
- const wt=weakTags(),lc=leeches(),kn=knownNotMade();
- return `<section class="card">${buniBanner('cards','Short, spaced reviews beat one long cram. Come back when cards are due.')}</section>${visualHTML()}<section class="card flat"><div class="row sp"><span><b>🗣️ Speak</b><br><span class="small muted">Role-play real conversations, out loud.</span></span><button class="btn alt sm" data-act="goRoute" data-r="talk">Talk</button></div><div class="row sp"><span><b>🔁 Shadowing</b><br><span class="small muted">Listen and repeat natural sentences.</span></span><button class="btn alt sm" data-act="shStart">Start</button></div></section><section class="card flat"><div class="row sp"><span><b>🎮 Match race</b><br><span class="small muted">A 60-second word-matching game. Beat your best score.</span></span><button class="btn alt sm" data-act="goRoute" data-r="games">Play</button></div></section><section class="card"><h1>Review</h1><div class="eyebrow">What to practise</div>
+ const wt=weakTags(),lc=leeches(),kn=knownNotMade(),wk=weakCounts(),mk=missList().length,sk=Object.keys(S.skip).length;
+ const best=due>0?{t:'Review '+Math.min(due,p.size)+' due card'+(Math.min(due,p.size)===1?'':'s'),s:'Reviewing just before you forget is the quickest way to remember.',act:'fStart',b:'Start flashcards'}:kn.length?{t:'Produce the words you recognise',s:kn.length+' words you can pick but not yet say or type. This is the fastest way to speak.',act:'pStart',b:'Start drill'}:{t:'Warm up with flashcards',s:'Nothing is due, so this is a gentle refresher of what you know.',act:'fStart',b:'Start flashcards'};
+ const tiles=[
+  rvTile({c:'t-cards',m:buni('cards'),t:'Flashcards',s:'Spaced repetition. Options are below.',act:'fStart',badge:due?due+' due':''}),
+  rvTile({c:'t-listen',m:buni('listen'),t:'Listening and dictation',s:'Hear it, then choose or type. Nothing is shown first.',act:'lStart'}),
+  rvTile({c:'t-produce',m:buni('think'),t:'Produce it',s:kn.length?kn.length+' words to say or type':'Type, build and fill gaps',act:'pStart',badge:kn.length?String(kn.length):''}),
+  rvTile({c:'t-speak',m:buni('speak'),t:'Speak',s:'Role-play real conversations out loud.',act:'goRoute',data:' data-r="talk"',btn:'Talk'}),
+  rvTile({c:'t-shadow',m:buni('cheer'),t:'Shadowing',s:'Listen and repeat natural sentences.',act:'shStart'}),
+  rvTile({c:'t-race',m:rvPet('chloe'),t:'Match race',s:'60 seconds. Beat your best score.',act:'goRoute',data:' data-r="games"',btn:'Play'}),
+  rvTile({c:'t-pic',m:buni('sister'),t:'Picture match',s:'Words and pictures, both ways. 8 items.',act:'visStart',data:' data-v="pic"'}),
+  rvTile({c:'t-scene',m:buni('babushka'),t:'Listen and find the scene',s:'Hear a sentence, choose what is happening.',act:'visStart',data:' data-v="scene"'}),
+  rvTile({c:'t-sit',m:buni('mama'),t:'What do you say?',s:'The right expression for the moment.',act:'visStart',data:' data-v="sit"'}),
+  wk.n?rvTile({c:'t-weak',m:buni('doctor'),t:'Weak-spot mix',s:'Everything you find hard, mixed together.',act:'weakMix',badge:String(wk.n),btn:'Practise'}):'',
+  mk?rvTile({c:'t-miss',m:rvPet('fred'),t:'Flagged questions',s:'Retake the ones you got wrong.',act:'missStart',badge:String(mk),btn:'Retake'}):'',
+  sk?rvTile({c:'t-skip',m:rvPet('ginger'),t:'Skipped exercises',s:'Skipping never counts as a mistake.',act:'skipStart',badge:String(sk),btn:'Try now'}):'',
+  rvTile({c:'t-words',m:buni('read'),t:'Vocabulary list',s:'All '+ITEMS.length+' entries with audio, stress and examples.',act:'wStart',btn:'Open'}),
+  rvTile({c:'t-test',m:buni('milestone'),t:'Tests',s:'By topic with mastery rings, or 30, 60 or 90 mixed.',act:'goRoute',data:' data-r="test"',btn:'Open'})
+ ].filter(Boolean).join('');
+ return `<section class="card rvhero"><div class="rvhead"><div class="bunny-wrap">${buni('cards')}</div><div class="grow"><h1>Review</h1><p class="muted">Pick a way to practise. Short, spaced sessions beat one long cram.</p></div></div>
+ <div class="pills"><span>${due} due</span><span>${fresh} not started</span>${mk?`<span>${mk} flagged</span>`:''}</div>
+ <button class="rvbest" data-act="${best.act}"><span><small>Best next step</small><b>${esc(best.t)}</b><em>${esc(best.s)}</em></span><span class="rvgo">${best.b}</span></button></section>
+ <section class="card rvfilter"><div class="eyebrow">What to practise</div>
  ${seg('setP','col',p.col,[['all','Everything'],['p','Phrases'],['v','Words']])}
  <label class="f">Topic<select data-sel="ptopic" id="selTopic">${topicOptions(p.col,p.topic)}</select></label>
- <p class="small muted">${pool.length} items · ${due} due · ${fresh} not started</p></section>
- <section class="card"><h2>Flashcards</h2><p class="muted">Spaced repetition with active recall. Automatic mode shows the word first for new items and asks you to produce it once it is familiar.</p>
+ <p class="small muted">${pool.length} items · ${due} due · ${fresh} not started. This choice applies to flashcards, listening and production.</p></section>
+ <h2 class="thh">Ways to practise</h2><div class="rvgrid">${tiles}</div>
+ <details class="card rvopt" data-rv="flash"${rvOp('flash')}><summary><span class="fsum"><b>Flashcard options</b><br><span class="small muted">Direction, number of cards and order</span></span></summary><div class="foldbody">
+ <p class="muted">Spaced repetition with active recall. Automatic mode shows the word first for new items and asks you to produce it once it is familiar.</p>
  ${seg('setP','dir',p.dir,[['auto','Automatic'],['recog','Russian to English'],['recall','English to Russian']])}
  ${seg('setP','size',p.size,[[10,'10 cards'],[20,'20 cards']])}
  <div class="eyebrow">Order</div>${seg('setFo','fo',S.set.fo,[['smart','Smart review'],['shuf','Shuffle']])}
  <p class="small muted">${S.set.fo==='shuf'?'Cards are drawn at random from the topic you picked, in a new order every time.':'Cards that are due come first, then new ones.'}</p>
- <button class="btn big" data-act="fStart">Start flashcards</button></section>
- <section class="card"><h2>Listening and dictation</h2><p class="muted">Hear the Russian, choose its meaning or type what you hear. Nothing is shown first, so you train your ear.</p><button class="btn big alt" data-act="lStart">Start listening practice</button></section>
- <section class="card"><h2>Produce it</h2><p class="muted">${kn.length?kn.length+' items you can recognise but have not yet produced. Type them, build sentences and fill gaps.':'Type, build and fill gaps for items you have started. This is the fastest way to speak and write.'}</p><button class="btn big alt" data-act="pStart">Start production drill</button></section>
+ <button class="btn big" data-act="fStart">Start flashcards</button></div></details>
  ${weakHTML()}
  <section class="card"><h2>Targeted practice</h2>${wt.length||lc.length?`<div class="list">${wt.map(w=>`<div class="row sp"><span>${esc(TAGS[w.tag][0])} <span class="small muted">· ${Math.round(w.rate*100)}% missed recently</span></span><button class="btn alt sm" data-act="targeted" data-tag="${w.tag}">Practise</button></div>`).join('')}${lc.length?`<div class="row sp"><span>${lc.length} stubborn word${lc.length>1?'s':''} <span class="small muted">· forgotten 3+ times</span></span><button class="btn alt sm" data-act="leechStart">Practise</button></div>`:''}</div>`:'<p class="muted">No weak spots yet. As you answer questions, Bunova notices repeated mistakes and lists them here.</p>'}</section>
- <section class="card"><h2>Vocabulary review</h2><p class="muted">Browse all ${ITEMS.length} entries with audio, stress, grammar notes and examples.</p><button class="btn big alt" data-act="wStart">Open word list</button></section>
- ${Object.keys(S.skip).length?`<section class="card"><h2>Skipped exercises <span class="chip static">${Object.keys(S.skip).length}</span></h2><p class="muted">Exercises you skipped wait here. Skipping never counts as a mistake, and nothing is marked as mastered.</p><button class="btn big alt" data-act="skipStart">Try them now</button></section>`:''}
- <section class="card"><h2>Tests</h2><p class="muted">Mixed tests of 30, 60 or 90 questions. A cumulative option covers everything from your completed lessons.</p><a class="btn big alt" href="#test" data-act="goTest">Set up a test</a></section>
- <section class="card"><h2>Settings</h2><p class="muted">Colours, light or dark, audio, installing the app and backing up your progress.</p><button class="btn big alt" data-act="goRoute" data-r="settings">Open settings</button></section>`;}
+ <details class="card rvopt" data-rv="scen"${rvOp('scen')}><summary><span class="fsum"><b>Choose your reply</b><br><span class="small muted">${SCENARIOS.length} short situations to talk your way through</span></span></summary><div class="foldbody"><div class="list">${SCENARIOS.map(s=>`<button class="les" data-act="scStart" data-id="${s.id}"><span class="num">🗨️</span><span class="grow"><b>${esc(s.t)}</b><br><span class="small muted">${esc(s.set)} ${s.turns.length} turns</span></span></button>`).join('')}</div></div></details>`;}
 /* ---------- SETTINGS: one place for look, learning, audio, install and backup ---------- */
 const appearanceHTML=()=>`<section class="card"><h2>Appearance</h2><p class="muted">Pick a colour scheme. It changes colours only, and switches instantly.</p>
  <div class="pals" role="group" aria-label="Colour scheme">${PALETTES.map(x=>`<button class="pal" data-act="setPal" data-v="${x[0]}" aria-pressed="${(S.set.pal||'bunova')===x[0]}"><span class="pals-sw" aria-hidden="true">${x[2].map(c=>`<i style="background:${c}"></i>`).join('')}</span><span>${x[1]}</span></button>`).join('')}</div>
@@ -4574,7 +4679,7 @@ function voiceTestHTML(){const v=ui.vt;let msg='';
   else if(a&&a.status===200)msg='<b>Azure answered but the audio was not MP3.</b> Check the voice names.';
   else msg='<b>Not working.</b> '+esc(voiceProblem({status:502,info:{error:'azure',azureStatus:a?a.status:0,detail:a&&a.detail}}))+(a&&a.status===0?' ('+esc(a.detail||'')+')':'')+' The region Cloudflare is using: '+esc(j.region||'none')+'. Key length: '+j.keyLength+' characters.';}
  return `<div class="eyebrow">Voice check</div><p class="small muted">Plays a Russian sentence and asks the voice service whether Azure is answering. It never shows your key.</p><button class="btn alt sm" data-act="voiceTest">Test the voice</button>${msg?`<div class="note small" role="status">${msg}</div>`:''}`;}
-function vSettings(){const h=`<section class="card hero settings-head"><div class="mascot"><div class="bunny-wrap">${bunny('happy')}</div><div class="speech">Make Bunova yours. Everything here is saved on this device.</div></div></section>
+function vSettings(){const h=`<div class="row"><button class="btn quiet sm" data-act="goRoute" data-r="me">‹ Profile</button></div><section class="card hero settings-head"><div class="mascot"><div class="bunny-wrap">${bunny('happy')}</div><div class="speech">Make Bunova yours. Everything here is saved on this device.</div></div></section>
  ${appearanceHTML()}
  ${xmasSetting()}
  <section class="card"><h2>Learning</h2><div class="eyebrow">Daily session length</div><div class="seg" role="group" aria-label="Session length">${[5,10,20,30].map(m=>`<button data-act="setLen" data-v="${m}" aria-pressed="${S.set.len===m}">${m} min<small>${LEN_LABEL[m]}</small></button>`).join('')}</div>
@@ -4625,18 +4730,6 @@ function vPassage(){const pg=READING.find(p=>p.id===ui.passage),hide=!!ui.hideTe
  <section class="card"><div class="eyebrow">Check understanding</div><p class="muted">${pg.q.length} questions. Answer from what you heard and read.</p><button class="btn big" data-act="passQuiz" data-id="${pg.id}">Start questions</button></section>`;}
 
 /* ---------- TEST ---------- */
-const TTYPES={mc:'Multiple choice',tr:'Translation (choose)',li:'Listening',rc:'Recall (type)',dc:'Dictation',tl:'Build the sentence'};
-function vTest(){const t=ui.test,mk=missList(),by={};mk.forEach(k=>{const g=S.miss[k].t.tag;const lab=TAGS[g]?TAGS[g][0]:'Other';by[lab]=(by[lab]||0)+1;});
- const cats=Object.keys(by).sort((a,b)=>by[b]-by[a]);
- return `<section class="card"><h2>Missed questions${mk.length?` <span class="chip static">${mk.length}</span>`:''}</h2>${mk.length?`<p class="muted">Every question you answer wrongly is saved here, from lessons, practice, listening, flashcards and tests. A question leaves the list when you get it right in this exam, or twice in a row anywhere else.</p><div class="mcats">${cats.slice(0,8).map(c=>`<span class="tag">${esc(c)} · ${by[c]}</span>`).join('')}${cats.length>8?`<span class="tag">+${cats.length-8} more</span>`:''}</div><button class="btn big" data-act="missStart">Retake ${Math.min(50,mk.length)} missed question${mk.length===1?'':'s'}</button>${mk.length>50?'<p class="small muted">The 50 you have missed most often come first. Clear them to unlock the rest.</p>':''}`:'<p class="muted">No missed questions right now. When you answer something wrongly, it is saved here so you can retake it as an exam.</p>'}</section>
- <section class="card"><h1>Test yourself</h1><p class="muted">You see whether each answer is right as you go, then your score and every mistake at the end. Results also update your reviews and weak-spot tracking.</p>
- <div class="eyebrow">Content</div>${seg('setT','col',t.col,[['all','Everything'],['p','Phrases'],['v','Words'],['done','My lessons so far']])}
- <label class="f">Topic<select data-sel="ttopic" id="selTTopic">${testTopicOptions(t.col,t.topic)}</select></label>${t.topic==='@wrong'?'<p class="small muted">Every question you have ever got wrong, from lessons, practice, listening and tests, whatever its topic. Questions you now get right leave the list.</p>':''}
- <div class="eyebrow">Questions</div>${seg('setT','n',t.n,[[30,'30'],[60,'60'],[90,'90']])}
- <div class="eyebrow">Question types</div><div class="seg">${Object.keys(TTYPES).map(k=>{const off=(k==='li'||k==='dc')&&!HAS_TTS;return `<button data-act="tType" data-k="${k}" aria-pressed="${!!t.types[k]&&!off}"${off?' disabled':''}>${TTYPES[k]}</button>`;}).join('')}</div>
- <div class="eyebrow">Which items</div>${seg('setT','focus',t.focus,[['weak','Weaker items first'],['rand','Random']])}
- <button class="btn big" data-act="tStart">${t.topic==='@wrong'?'Retake up to '+t.n+' missed questions':'Start '+t.n+'-question test'}</button></section>`;}
-
 /* ---------- PROGRESS ---------- */
 /* Progress: each card becomes a section that opens and closes; the open ones are remembered while you use the app */
 function foldCards(html){ui.fold=ui.fold||{};
@@ -5821,7 +5914,7 @@ function meRow(ic,t,sub,attrs){return `<button class="merow" ${attrs}><span clas
 function vMe(){worldAward();const n=ownedCount(),total=AV_SHOP.length,pc=Object.keys(S.me.pets).length;
  const done=doneCount(),words=ITEMS.filter(i=>atLeast(i.id,'recognised')).length;
  return `<section class="card mecard"><div class="mehead"><div class="mestage">${bgSVG(S.me.bg)}${avatarSVG(S.me.av,'full')}${S.me.pet?`<div class="mepet">${petSVG(S.me.pet)}</div>`:''}</div><div class="meinfo"><label class="eyebrow" for="meName">Your name</label><input id="meName" class="tminput nm" maxlength="20" value="${esc(S.me.name||'')}" placeholder="Learner" autocomplete="off"><div class="stars big" aria-label="${stars()} stars">⭐ <b>${stars()}</b> <small>stars</small></div><p class="small muted">Stars come from real practice. They are never sold.</p></div></div>
- <div class="melist">${meRow('✂️','Edit Character','Girl or boy, hair, face, skin and eyes','data-act="edGo" data-tab="char"')}${meRow('👗','Wardrobe','Outfits, shoes, hats and extras · '+n+' of '+total+' special items owned','data-act="edGo" data-tab="outfit"')}${meRow('🐾','Pets','Choose a companion · '+pc+' of '+PETS.length+' discovered','data-act="goRoute" data-r="pets"')}${meRow('🛍️','Boutique','Spend Stars on clothes, dyes and house decorations','data-act="goRoute" data-r="shop"')}${meRow('🔮','Pet Discovery Orb','Open an orb for '+ORB_COST+' Stars. Odds shown first','data-act="goRoute" data-r="orb"')}${meRow('🏅','Achievements','See what you have unlocked','data-act="goRoute" data-r="progress"')}</div></section>
+ <div class="melist">${meRow('✂️','Edit Character','Girl or boy, hair, face, skin and eyes','data-act="edGo" data-tab="char"')}${meRow('👗','Wardrobe','Outfits, shoes, hats and extras · '+n+' of '+total+' special items owned','data-act="edGo" data-tab="outfit"')}${meRow('🐾','Pets','Choose a companion · '+pc+' of '+PETS.length+' discovered','data-act="goRoute" data-r="pets"')}${meRow('🛍️','Boutique','Spend Stars on clothes, dyes and house decorations','data-act="goRoute" data-r="shop"')}${meRow('🔮','Pet Discovery Orb','Open an orb for '+ORB_COST+' Stars. Odds shown first','data-act="goRoute" data-r="orb"')}${meRow('🏆','Awards',awCount()+' of '+AWARDS.length+' medals collected','data-act="goRoute" data-r="awards"')}${meRow('🏅','Achievements','Your milestones in Progress','data-act="goRoute" data-r="progress"')}${meRow('⚙️','Settings','Colours, audio and voices, session length, install and backup','data-act="goRoute" data-r="settings"')}</div></section>
  <section class="card"><div class="eyebrow">Milestones</div><div class="sgrid">${statTile(done,'lessons done','of '+LESSONS.length)}${statTile(words,'words recognised','so far')}${statTile(streak(),'day streak','in a row')}</div><div class="row"><button class="btn alt grow" data-act="goRoute" data-r="session">Study history</button><button class="btn alt grow" data-act="goRoute" data-r="timer">Focus timer</button></div></section>
  <section class="card"><div class="eyebrow">Appearance</div><p class="muted small">The house, and every screen in Bunova, follows this.</p>${seg('setMode','mode',S.set.mode||'auto',[['auto','Match my device'],['light','☀ Day'],['dark','☾ Night']])}</section>`;}
 document.addEventListener('input',e=>{const a=e.target;if(a&&a.id==='meName'){S.me.name=a.value.slice(0,20);save();}});
@@ -7992,6 +8085,149 @@ function planAct(act,d){
  if(act==='planAudio'){const l=AA_BY[d.id];if(!l)return true;ui.route='read';setHash('read');ui.lesson=null;aaOpen(l.id,(AAS.l[l.id]&&AAS.l[l.id].i>0&&!AAS.l[l.id].done)?'resume':'start');return true;}
  if(act==='planSpeak'){const t=shadowTasksFromSeen(4);if(!t.length){toast('Learn a few words first.');return true;}if(startRun({title:'Say it aloud',tasks:t,mode:'mixed',kind:'shadow'})){render();top();}return true;}
  return false;}
+/* ---------- AWARDS: medals for worthwhile milestones. Kept in their own key, so progress data is never touched ---------- */
+const AW_KEY='bunova.awards.v1';
+let AW=(()=>{let o=null;try{o=JSON.parse(localStorage.getItem(AW_KEY));}catch(e){}if(!o||typeof o!=='object')o={};if(!o.got||typeof o.got!=='object')o.got={};if(!o.plans||typeof o.plans!=='object')o.plans={};return o;})();
+const awSave=()=>{try{localStorage.setItem(AW_KEY,JSON.stringify(AW));}catch(e){}};
+const AW_TIERS={bronze:['Bronze','#e0a070','#a8602a','#fff0e0'],silver:['Silver','#e4e9ef','#8d99a8','#ffffff'],gold:['Gold','#ffd84d','#d19a10','#fff6c8'],star:['Star','#c9a6ff','#7a52d6','#f1e6ff']};
+const awN=f=>ITEMS.filter(i=>S.cards[i.id]&&f(S.cards[i.id])).length;
+const awRec=()=>ITEMS.filter(i=>atLeast(i.id,'recognised')).length;
+const awCatsAt=p=>CATS.filter(c=>catMastery(c)>=p).length;
+const awToday=()=>{try{return dayLog();}catch(e){return {};}};
+const awPlans=()=>Object.keys(AW.plans).length;
+const awBestTest=()=>S.tests.reduce((m,x)=>x.n>=30?Math.max(m,x.score/x.n):m,0);
+/* [id, name, how to earn it, tier, glyph, group, test(ctx), progress()->[have,need]] */
+const AWARDS=[
+ ['first','First steps','Finish your first practice session','bronze','👣','Getting started',()=>S.hist.length>=1],
+ ['les1','Lesson learned','Complete a lesson','bronze','📘','Getting started',()=>doneCount()>=1,()=>[doneCount(),1]],
+ ['les5','Five lessons','Complete five lessons','silver','📚','Lessons',()=>doneCount()>=5,()=>[doneCount(),5]],
+ ['les12','Dozen lessons','Complete twelve lessons','gold','🎓','Lessons',()=>doneCount()>=12,()=>[doneCount(),12]],
+ ['a1','A1 explorer','Complete every Pre-A1 and A1 lesson','gold','🧭','Lessons',()=>LESSONS.filter(l=>l.lvl==='Pre-A1'||l.lvl==='A1').every(lessonDone)],
+ ['a2','A2 traveller','Complete every A2 lesson','star','🌍','Lessons',()=>LESSONS.filter(l=>l.lvl==='A2').every(lessonDone)],
+ ['w50','Word collector','Recognise 50 words and phrases','bronze','🧺','Words',()=>awRec()>=50,()=>[awRec(),50]],
+ ['w150','Word hoard','Recognise 150 words and phrases','silver','💎','Words',()=>awRec()>=150,()=>[awRec(),150]],
+ ['w400','Walking dictionary','Recognise 400 words and phrases','gold','📖','Words',()=>awRec()>=400,()=>[awRec(),400]],
+ ['p25','Speak up','Produce 25 items by typing, building or recalling','silver','🗣️','Words',()=>awN(c=>c.pr>=2)>=25,()=>[awN(c=>c.pr>=2),25]],
+ ['p100','Confident speaker','Produce 100 items correctly more than once','gold','🎤','Words',()=>awN(c=>c.pr>=2)>=100,()=>[awN(c=>c.pr>=2),100]],
+ ['cat80','Topic master','Reach 80% mastery of a whole topic','silver','🏆','Words',()=>awCatsAt(.8)>=1,()=>[Math.round(Math.max(...CATS.map(catMastery))*100),80]],
+ ['cat80x5','Five topics mastered','Reach 80% mastery in five topics','gold','🌟','Words',()=>awCatsAt(.8)>=5,()=>[awCatsAt(.8),5]],
+ ['s3','Three in a row','Practise three days in a row','bronze','🔥','Habits',()=>streak()>=3,()=>[streak(),3]],
+ ['s7','Week streak','Practise seven days in a row','silver','🔥','Habits',()=>streak()>=7,()=>[streak(),7]],
+ ['s30','Month streak','Practise thirty days in a row','gold','🔥','Habits',()=>streak()>=30,()=>[streak(),30]],
+ ['plan1','Plan done','Finish a whole Today\'s plan','bronze','✅','Habits',()=>awPlans()>=1,()=>[awPlans(),1]],
+ ['plan7','Planner','Finish Today\'s plan on seven different days','silver','🗓️','Habits',()=>awPlans()>=7,()=>[awPlans(),7]],
+ ['plan30','Plan master','Finish Today\'s plan on thirty different days','gold','🏅','Habits',()=>awPlans()>=30,()=>[awPlans(),30]],
+ ['round','All-rounder','Do a lesson, some listening and some speaking in one day','silver','🎯','Habits',()=>{const l=awToday();return (l.les||0)>0&&(l.ls||0)>0&&(l.sp||0)>0;}],
+ ['big','Big day','Answer 100 questions in one day','silver','⚡','Habits',()=>(S.days[dkey(Date.now())]||0)>=100,()=>[Math.min(100,S.days[dkey(Date.now())]||0),100]],
+ ['early','Early bird','Finish a session before 8 in the morning','bronze','🌅','Habits',c=>!!c&&c.n>0&&c.hour>=4&&c.hour<8],
+ ['owl','Night owl','Finish a session after 9:30 at night','bronze','🦉','Habits',c=>!!c&&c.n>0&&(c.hour>21||c.hour<4||(c.hour===21&&c.min>=30))],
+ ['test1','Test taker','Finish a test','bronze','📝','Tests',()=>S.tests.length>=1],
+ ['ace','Test ace','Score 90% or more on a test of 30 questions or more','gold','🥇','Tests',()=>awBestTest()>=.9,()=>[Math.round(awBestTest()*100),90]],
+ ['clean','Flawless','Finish 10 or more questions without a single mistake','silver','💯','Tests',c=>!!S.flags.clean||(!!c&&c.n>=10&&c.ok===c.n)],
+ ['fix','Fixed it','Clear a whole set of missed questions in one go','silver','🛠️','Tests',c=>!!c&&!!c.missRun&&c.n>=3&&c.ok===c.n],
+ ['ear','Good ear','Answer 50 listening questions correctly','silver','👂','Listening and speaking',()=>(S.err.listen?S.err.listen.a-S.err.listen.w:0)>=50,()=>[Math.max(0,S.err.listen?S.err.listen.a-S.err.listen.w:0),50]],
+ ['eps5','Good listener','Finish five listening episodes','silver','🎧','Listening and speaking',()=>Object.keys(S.eps).length>=5,()=>[Object.keys(S.eps).length,5]],
+ ['aa1','Academy student','Finish a guided audio lesson','bronze','🎙️','Listening and speaking',()=>Object.values(AAS.l).some(x=>x&&x.done)],
+ ['aa6','Academy graduate','Finish all six guided audio lessons','gold','🎓','Listening and speaking',()=>Object.values(AAS.l).filter(x=>x&&x.done).length>=6,()=>[Object.values(AAS.l).filter(x=>x&&x.done).length,6]],
+ ['talk3','Chatterbox','Finish three conversations','silver','💬','Listening and speaking',()=>Object.keys(S.talk).length>=3,()=>[Object.keys(S.talk).length,3]],
+ ['race','Quick hands','Match 15 pairs or more in a Match race','silver','⏱️','Listening and speaking',()=>Object.values(S.games).some(g=>g&&g.best>=15),()=>[Math.min(15,Math.max(0,...Object.values(S.games).map(g=>g.best||0))),15]],
+ ['fash','Fashionista','Own five special wardrobe items','bronze','👗','Collection',()=>ownedCount()>=5,()=>[ownedCount(),5]],
+ ['pets3','Pet friend','Discover three pets','silver','🐾','Collection',()=>Object.keys(S.me.pets).length>=3,()=>[Object.keys(S.me.pets).length,3]],
+ ['pets10','Pet collector','Discover ten pets','gold','🦄','Collection',()=>Object.keys(S.me.pets).length>=10,()=>[Object.keys(S.me.pets).length,10]],
+ ['xp1k','Thousand points','Earn 1,000 XP','bronze','⭐','Collection',()=>S.xp>=1000,()=>[Math.min(1000,S.xp),1000]],
+ ['xp5k','Five thousand points','Earn 5,000 XP','gold','🌠','Collection',()=>S.xp>=5000,()=>[Math.min(5000,S.xp),5000]]
+];
+const AWBY={};AWARDS.forEach(a=>AWBY[a[0]]=a);
+const awCount=()=>AWARDS.filter(a=>AW.got[a[0]]).length;
+function medalSVG(tier,glyph,locked){const T=AW_TIERS[tier]||AW_TIERS.bronze,g='mg'+tier+(locked?'l':'');
+ return `<svg class="medal-svg${locked?' lockd':''}" viewBox="0 0 80 96" aria-hidden="true" focusable="false"><defs><radialGradient id="${g}" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="${T[3]}"/><stop offset=".45" stop-color="${T[1]}"/><stop offset="1" stop-color="${T[2]}"/></radialGradient></defs>
+ <path d="M24 4h14l8 30H30z" fill="#e2566a"/><path d="M56 4H42l-8 30h16z" fill="#5b6ee0"/><circle cx="40" cy="56" r="30" fill="url(#${g})" stroke="${T[2]}" stroke-width="3"/><circle cx="40" cy="56" r="23" fill="none" stroke="${T[3]}" stroke-width="2" opacity=".75"/>
+ <text x="40" y="66" text-anchor="middle" font-size="26">${locked?'🔒':glyph}</text></svg>`;}
+const awCard=a=>`<div class="awcard" role="status"><div class="awm">${medalSVG(a[3],a[4])}</div><div class="grow"><div class="eyebrow">Award unlocked · ${AW_TIERS[a[3]][0]}</div><b>${esc(a[1])}</b><div class="small muted">${esc(a[2])}</div></div></div>`;
+let AW_CTX=null;
+/* Look for awards just earned. Quietly adopts everything already earned the first time, so nobody is flooded. */
+function awCheck(ctx){const out=[];let first=!AW.init;const now=Date.now();
+ AWARDS.forEach(a=>{if(AW.got[a[0]])return;let ok=false;try{ok=!!a[6](ctx||null);}catch(e){}if(ok){AW.got[a[0]]=now;if(first)AW.got[a[0]]=-now;else out.push(a);}});
+ try{const p=PLAN;if(p&&p.bonus&&p.d&&!AW.plans[p.d]){AW.plans[p.d]=1;AWARDS.filter(a=>a[0].startsWith('plan')&&!AW.got[a[0]]).forEach(a=>{try{if(a[6]()){AW.got[a[0]]=now;if(!first)out.push(a);}}catch(e){}});}}catch(e){}
+ if(first){AW.init=now;AW.old=awCount();}
+ if(out.length||first)awSave();
+ if(out.length&&!(ctx&&ctx.card)){try{toast('🏅 Award: '+out.map(a=>a[1]).join(', '));sfx('win');confetti(50);}catch(e){}}
+ return out;}
+function awDate(t){const x=Math.abs(t);try{return new Date(x).toLocaleDateString('en-GB',{day:'numeric',month:'short'});}catch(e){return '';}}
+function vAwards(){const n=awCount(),total=AWARDS.length,groups=[];AWARDS.forEach(a=>{if(!groups.includes(a[5]))groups.push(a[5]);});
+ const tile=a=>{const got=AW.got[a[0]],pr=!got&&a[7]?(()=>{try{return a[7]();}catch(e){return null;}})():null,pc=pr?Math.max(0,Math.min(100,Math.round(pr[0]/pr[1]*100))):0;
+  return `<div class="awt${got?' on':''} ${a[3]}"><div class="awm">${medalSVG(a[3],a[4],!got)}</div><b>${esc(a[1])}</b><span class="small muted">${esc(a[2])}</span>${got?`<span class="awdate">${AW_TIERS[a[3]][0]} · ${got>0?'earned '+awDate(got):'earned'}</span>`:pr?`<span class="meter" role="img" aria-label="${pc}% of the way"><i style="width:${pc}%"></i></span><span class="small muted">${Math.min(pr[0],pr[1])} of ${pr[1]}</span>`:`<span class="awdate lockt">${AW_TIERS[a[3]][0]} · locked</span>`}</div>`;};
+ return `<div class="row"><button class="btn quiet sm" data-act="goRoute" data-r="me">‹ Profile</button></div>
+ <section class="card awhero"><div class="bunny-wrap">${buni('milestone')}</div><div class="grow"><h1>Awards</h1><p class="muted">Medals for things worth being proud of. Finish a task and any award you earn pops up right there.</p><div class="hpills"><span>${n} of ${total} collected</span></div><div class="bar" role="img" aria-label="${n} of ${total} awards"><i style="width:${Math.round(n/total*100)}%"></i></div>${AW.old?`<p class="small muted">${AW.old} of these were already yours from your progress so far.</p>`:''}</div></section>
+ ${groups.map(g=>`<h2 class="thh">${esc(g)}</h2><div class="awgrid">${AWARDS.filter(a=>a[5]===g).map(tile).join('')}</div>`).join('')}`;}
+/* ---------- TEST PAGE: every topic as a row with a mastery ring; tap one to choose how to be tested ---------- */
+const TTYPES={mc:'Multiple choice',tr:'Translation (choose)',li:'Listening (choose)',tl:'Build the sentence',rc:'Recall (you type)',dc:'Dictation (you type)'};
+const TT_TYPING={rc:1,dc:1};
+/* typing questions are off unless switched on; listening needs the voice */
+function thTypes(){const t=ui.test.types;let ks=Object.keys(TTYPES).filter(k=>t[k]&&(!['li','dc'].includes(k)||HAS_TTS));if(!ks.length)ks=['mc'];return ks;}
+/* open or closed state of a folding card survives a redraw */
+const thOp=k=>ui.thOpen&&ui.thOpen[k]?' open':'';
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.th){ui.thOpen=ui.thOpen||{};ui.thOpen[d.dataset.th]=d.open;}},true);
+const thTyping=()=>thTypes().some(k=>TT_TYPING[k]);
+const TH_ICONS=[[/greet|polite/i,'👋'],[/introduc/i,'🤝'],[/help|understand/i,'🆘'],[/getting around|where is|place words|moving/i,'🧭'],[/arriv|leaving/i,'🧳'],[/café|caf|shopping|clothes shop/i,'🛍️'],[/order|restaurant|food|drink/i,'🍽️'],[/time|date|month/i,'🕒'],[/feel|opinion|like|prefer/i,'💭'],[/travel|hotel|booking|document/i,'✈️'],[/convers|discourse|connector|question/i,'💬'],[/family|people|person|appearance|character/i,'👨‍👩‍👧'],[/work|study/i,'💼'],[/doctor|health|body|appointment/i,'🩺'],[/phone|informal/i,'📱'],[/dating|social/i,'🥂'],[/amount|quantit|container|number/i,'🔢'],[/compar/i,'⚖️'],[/command|request/i,'📣'],[/verb/i,'🏃'],[/adjective|adverb/i,'🎨'],[/noun/i,'📦'],[/home|house/i,'🏠'],[/pronoun|demonstr/i,'👉'],[/modal/i,'🔑'],[/preposition/i,'📍'],[/hobb|free time/i,'🎸'],[/cloth|colour/i,'👗']];
+const thIcon=c=>{for(const [re,e] of TH_ICONS)if(re.test(c.topic))return e;return c.col==='p'?'💬':'🔤';};
+const thRing=pc=>`<span class="mring${pc>=100?' full':''}" style="--p:${pc}" role="img" aria-label="${pc}% mastered"><b>${pc}%</b></span>`;
+/* missed questions come back in the formats the learner chose: a typed one is shown again as a tap question about the same word */
+const TT_TYPED_KINDS={type:1,dict:1,cloze:1,fix:1,read:1};
+function missTasks(keys){const types=thTypes(),typing=thTyping(),out=[];
+ keys.forEach(k=>{const t=Object.assign({},S.miss[k].t);
+  if(!typing&&TT_TYPED_KINDS[t.k]){const it=t.id&&BY[t.id];if(!it)return;const tap=types.filter(x=>!TT_TYPING[x]),ty=tap[out.length%tap.length]||'mc';
+   const pool=ITEMS.filter(i=>i.col===it.col),n=examTask(it,ty,pool,tap.length?tap:['mc']);if(!n)return;n.mk=k;out.push(n);return;}
+  if(Array.isArray(t.tiles))t.tiles=shuffle(t.tiles);if(Array.isArray(t.opts))t.opts=shuffle(t.opts);t.mk=k;out.push(t);});
+ return out;}
+/* the ring counts what you can do with taps, unless typing is switched on: then production counts too */
+const thItemM=id=>{if(thTyping())return mast(id);const c=S.cards[id];return c&&c.seen?Math.min(c.b,3)/3:0;};
+const thCatM=c=>c.ids.reduce((s,id)=>s+thItemM(id),0)/c.ids.length;
+function thMissKeys(c){return missList().filter(k=>{const t=S.miss[k].t;return t.id&&c&&c.ids.includes(t.id);});}
+function thTypesNote(){const ks=thTypes();return thTyping()?'Questions: '+ks.map(k=>TTYPES[k]).join(', ')+'.':'Tap-to-answer questions only. You will not have to type.';}
+function thRow(c){const pc=Math.round(thCatM(c)*100);
+ return `<button class="throw" data-act="thCat" data-k="${esc(c.key)}"><span class="thic" aria-hidden="true">${thIcon(c)}</span><span class="thn">${esc(c.topic)} <small>(${c.ids.length})</small></span>${thRing(pc)}</button>`;}
+function thSheet(){const c=ui.thCat&&CATBY[ui.thCat];if(!c)return '';
+ const mk=thMissKeys(c).length,pc=Math.round(thCatM(c)*100),n=Math.min(90,c.ids.length);
+ return `<div class="thbg" data-act="thClose"></div><div class="thsheet" role="dialog" aria-modal="true" aria-label="Test: ${esc(c.topic)}">
+ <div class="thhead"><span class="thic lg" aria-hidden="true">${thIcon(c)}</span><span class="grow"><b>${esc(c.topic)}</b><br><span class="small muted">${c.ids.length} items · ${c.col==='p'?'phrases':'words'}</span></span>${thRing(pc)}</div>
+ <button class="btn big" data-act="thGo" data-m="all"><span>Test all in this topic</span><small>${n} question${n===1?'':'s'}</small></button>
+ <button class="btn big alt" data-act="thGo" data-m="miss"${mk?'':' disabled'}><span>Only the ones I missed</span><small>${mk?mk+' saved':'none saved yet'}</small></button>
+ <button class="btn big alt" data-act="thGo" data-m="shuf"><span>Shuffle</span><small>${Math.min(10,c.ids.length)} random questions</small></button>
+ <p class="small muted center">${esc(thTypesNote())}${thTyping()?' The ring includes typing.':' The ring counts tapping answers only.'}</p><button class="btn quiet" data-act="thClose">Cancel</button></div>`;}
+function thStart(key,m){const c=CATBY[key];if(!c)return false;
+ if(m==='miss'){const ks=thMissKeys(c);if(!ks.length){toast('No missed items in this topic yet.');return false;}
+  const tasks=missTasks(ks);if(!tasks.length){toast('Those are typing questions. Switch typing on under Question types to retake them.');return false;}
+  return startRun({title:c.topic+': missed items',tasks:shuffle(tasks),mode:'exam',kind:'test',col:'missed',missRun:1});}
+ const types=thTypes(),pool=ITEMS.filter(i=>i.col===c.col),ids=shuffle(c.ids.slice()),pick=(m==='shuf'?ids.slice(0,10):ids.slice(0,90)).map(id=>BY[id]);
+ if(!pick.length)return false;
+ const tasks=pick.map((it,k)=>examTask(it,types[k%types.length],pool,types));
+ return startRun({title:c.topic+(m==='shuf'?': shuffle':': full test'),tasks:shuffle(tasks),mode:'exam',kind:'test',col:'cat'});}
+function thAct(act,d){
+ if(act==='thCat'){ui.thCat=d.k;render();return true;}
+ if(act==='thClose'){ui.thCat=null;render();return true;}
+ if(act==='thGo'){const k=ui.thCat;ui.thCat=null;if(thStart(k,d.m)){render();top();}else render();return true;}
+ return false;}
+function vTest(){const t=ui.test,mk=missList(),by={};mk.forEach(k=>{const g=S.miss[k].t.tag;const lab=TAGS[g]?TAGS[g][0]:'Other';by[lab]=(by[lab]||0)+1;});
+ const cats=Object.keys(by).sort((a,b)=>by[b]-by[a]),ov=Math.round(overall()*100);
+ const sect=(col,name)=>`<h2 class="thh">${name}</h2><div class="thlist">${CATS.filter(c=>c.col===col).map(thRow).join('')}</div>`;
+ return `<section class="card thhero"><div class="bunny-wrap">${buni('milestone')}</div><div class="grow"><h1>Test yourself</h1><p class="muted">Tap a topic to test it. The ring shows how much you have mastered${thTyping()?', including typing':' by tapping, without typing'}.</p><div class="hpills"><span>${ov}% of everything mastered</span><span>${mk.length} flagged</span></div></div></section>
+ <details class="card thtypes" data-th="types"${thOp('types')}><summary><span class="fsum"><b>Question types</b><br><span class="small muted">${esc(thTypesNote())}</span></span></summary><div class="foldbody">
+ <div class="eyebrow">Tap to answer</div><div class="seg">${['mc','tr','li','tl'].map(k=>{const off=k==='li'&&!HAS_TTS;return `<button data-act="tType" data-k="${k}" aria-pressed="${!!t.types[k]&&!off}"${off?' disabled':''}>${TTYPES[k]}</button>`;}).join('')}</div>
+ <div class="eyebrow">Typing (off unless you choose it)</div><div class="seg">${['rc','dc'].map(k=>{const off=k==='dc'&&!HAS_TTS;return `<button data-act="tType" data-k="${k}" aria-pressed="${!!t.types[k]&&!off}"${off?' disabled':''}>⌨ ${TTYPES[k]}</button>`;}).join('')}</div>
+ <p class="small muted">Dictation means you hear a word and type it, so it counts as typing. These choices apply to every test on this page.</p></div></details>
+ <button class="throw flag" data-act="missStart"${mk.length?'':' disabled'}><span class="thic" aria-hidden="true">🚩</span><span class="thn">Flagged questions <small>${mk.length?'retake '+Math.min(50,mk.length):'none right now'}</small></span><span class="thcount">${mk.length}</span></button>
+ ${mk.length?`<details class="how thflagwhy"><summary>What are flagged questions?</summary><div class="small stack"><p>Every question you answer wrongly is saved here, from lessons, practice, listening, flashcards and tests. A question leaves the list when you get it right in this exam, or twice in a row anywhere else.</p><div class="mcats">${cats.slice(0,8).map(c=>`<span class="tag">${esc(c)} · ${by[c]}</span>`).join('')}${cats.length>8?`<span class="tag">+${cats.length-8} more</span>`:''}</div>${mk.length>50?'<p>The 50 you have missed most often come first. Clear them to unlock the rest.</p>':''}</div></details>`:''}
+ ${sect('p','Everyday phrases')}${sect('v','Words and connectors')}
+ <details class="card thcustom" data-th="custom"${thOp('custom')}><summary><span class="fsum"><b>Build your own test</b><br><span class="small muted">30, 60 or 90 mixed questions, or all your lessons so far</span></span></summary><div class="foldbody">
+ <p class="muted">You see whether each answer is right as you go, then your score and every mistake at the end. Results also update your reviews and weak-spot tracking.</p>
+ <div class="eyebrow">Content</div>${seg('setT','col',t.col,[['all','Everything'],['p','Phrases'],['v','Words'],['done','My lessons so far']])}
+ <label class="f">Topic<select data-sel="ttopic" id="selTTopic">${testTopicOptions(t.col,t.topic)}</select></label>${t.topic==='@wrong'?'<p class="small muted">Every question you have ever got wrong, from lessons, practice, listening and tests, whatever its topic. Questions you now get right leave the list.</p>':''}
+ <div class="eyebrow">Questions</div>${seg('setT','n',t.n,[[30,'30'],[60,'60'],[90,'90']])}
+ <div class="eyebrow">Which items</div>${seg('setT','focus',t.focus,[['weak','Weaker items first'],['rand','Random']])}
+ <p class="small muted">${esc(thTypesNote())} Change this under Question types above.</p>
+ <button class="btn big" data-act="tStart">${t.topic==='@wrong'?'Retake up to '+t.n+' missed questions':'Start '+t.n+'-question test'}</button></div></details>
+ ${thSheet()}`;}
 
 /* ---------- rewards: sound and confetti ---------- */
 let AC=null;
@@ -8004,8 +8240,8 @@ function confetti(n){try{const host=document.createElement('div');host.className
  for(let i=0;i<(n||60);i++){const s=document.createElement('i');s.style.cssText='left:'+Math.random()*100+'%;background:'+cols[i%6]+';animation-delay:'+Math.random()*.5+'s;animation-duration:'+(1.8+Math.random()*1.4)+'s;--x:'+Math.round(Math.random()*160-80)+'px;--r:'+Math.round(Math.random()*720)+'deg';host.appendChild(s);}
  document.body.appendChild(host);setTimeout(()=>{try{host.remove();}catch(e){}},4200);}catch(e){}}
 /* ---------- render ---------- */
-const VIEWS={timer:vTimer,session:vSession,me:vMe,edit:vEdit,shop:vShop,pets:vPets,orb:vOrb,today:vToday,learn:vCourse,study:vStudy,read:vRead,test:vTest,progress:vProgress,games:vGames,talk:vTalk,settings:vSettings};
-const NAVOF=r=>r==='test'?'study':r;
+const VIEWS={timer:vTimer,session:vSession,me:vMe,edit:vEdit,shop:vShop,pets:vPets,orb:vOrb,today:vToday,learn:vCourse,study:vStudy,read:vRead,test:vTest,progress:vProgress,games:vGames,talk:vTalk,settings:vSettings,awards:vAwards};
+const NAVOF=r=>r;
 /* the answer box: remember where the caret is so a redraw (or the Cyrillic keys) never throws it to the end */
 let ansSel=null;
 function ansKeep(){const a=document.getElementById('ans');if(a&&!a.disabled&&a.selectionStart!=null)ansSel=[a.selectionStart,a.selectionEnd,a.value];}
@@ -8015,7 +8251,7 @@ function render(){
  const ansHad=!!(document.activeElement&&document.activeElement.id==='ans');
  if(ui.route!=='read'&&typeof aaLeave==='function')aaLeave();
  const app=$('#app');document.body.classList.toggle('running',!!ui.run||langRunning());
- app.innerHTML=ui.run?vRunner():(langViewB(ui.route)||((ui.route==='learn'&&ui.lesson?sceneBanner(lessonSceneKey(LESSONS.find(x=>x.id===ui.lesson)),'Lesson scene'):areaBanner(ui.route))+(VIEWS[ui.route]||vToday)()));
+ app.innerHTML=ui.run?vRunner():(langViewB(ui.route)||((ui.route==='learn'&&ui.lesson?sceneBanner(lessonSceneKey(LESSONS.find(x=>x.id===ui.lesson)),'Lesson scene'):ui.route==='test'?'':areaBanner(ui.route))+(VIEWS[ui.route]||vToday)()));
  document.body.classList.toggle('no-ph',!S.set.ph);
  $('#hstats').innerHTML=`<span class="fire" title="Days in a row">🔥 ${streak()}</span><span class="xp" title="Stars to spend">⭐ ${stars()}</span>${medalHTML()}`;
  if(ui.run&&ui.run.done&&!ui.run.cel){ui.run.cel=1;if(ui.run.pct>=60){confetti(70);sfx('win');}}
@@ -8069,7 +8305,7 @@ document.addEventListener('click',e=>{
  if(worldAct(act,d))return;
  if(langAct(act,d))return;
  if(aaAct(act,d))return;
- if(planAct(act,d))return;
+ if(planAct(act,d))return; if(thAct(act,d))return;
  const r=ui.run;
  switch(act){
  case 'say':SAYLANG=d.l||'';try{say(d.t,!!d.slow,false,d.who||undefined);}finally{SAYLANG='';}return;
